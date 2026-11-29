@@ -6,6 +6,8 @@ typed or spoken language back into sign (text/voice → sign-video sequence).
 It supports both **American Sign Language (ASL)** and the severely
 under-resourced **Pakistan Sign Language (PSL)** in a single tool.
 
+**Project page:** https://abdu11ah11-code.github.io/Sign-language/
+
 > **Status: research prototype.** SignBridge is not a certified interpreter
 > or a medical device. See [Ethics & responsible use](#ethics--responsible-use).
 
@@ -311,8 +313,9 @@ The animations are derived from the competition data, so
 ### Landing page (v0.17)
 
 The app opens on a welcome page; press **Start signing** to go in, and **Home page** in the
-sidebar to come back. The same page is published from `docs/` (on GitHub: Settings → Pages →
-Source: `main`, folder `/docs`). After editing `src/sign_bridge/ui/landing.html`, rebuild the
+sidebar to come back. The same page is live at
+**https://abdu11ah11-code.github.io/Sign-language/**, published from `docs/` (GitHub: Settings →
+Pages → Source: `main`, folder `/docs`). After editing `src/sign_bridge/ui/landing.html`, rebuild the
 public copy with `python -m sign_bridge.ui.landing docs/index.html`.
 
 ### Webcam training data: ASL Citizen (v0.8)
