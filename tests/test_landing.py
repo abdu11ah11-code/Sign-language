@@ -14,11 +14,12 @@ from sign_bridge.ui.figure3d import PERSON_URL
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_web_page_is_a_whole_document_with_the_app_link() -> None:
+def test_web_page_is_a_whole_document_pointing_to_the_code() -> None:
     page = landing.landing_page("web")
     assert page.startswith("<!doctype html>") and page.rstrip().endswith("</html>")
     assert "<title>SignBridge</title>" in page
-    assert landing.APP_URL in page                       # Open the app
+    assert landing.REPO_URL in page and "localhost" not in page  # public page: no local app
+    assert "[VIDEO]" not in page and "[UNIVERSITY]" not in page  # no unfinished placeholders
     assert '<script type="importmap">' in page and 'fetch("person.glb")' in page
     assert "© 2026 Abdullah. All rights reserved." in page
 
@@ -39,7 +40,7 @@ def test_app_page_works_offline() -> None:
 
 def test_app_page_points_to_start_signing_instead_of_itself() -> None:
     page = landing.landing_page("app")
-    assert landing.APP_URL not in page
+    assert landing.REPO_URL + "#readme" not in page
     assert "<!--app-link-->" not in page
     assert page.count("data-start") >= 3                  # header, opening, links at the end
     assert ".st-key-start_signing button" in page

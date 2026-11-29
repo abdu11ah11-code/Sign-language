@@ -5,6 +5,15 @@
 > Anthropic), with the course instructor's permission. All reported results
 > come from runs performed and checked by the authors.
 
+## 0.17.5 — the landing page goes public
+
+- The public page (`docs/index.html`, GitHub Pages) no longer has an **Open the app** button
+  pointing at `localhost`: visitors cannot run the app from a web page (it reads a local
+  webcam), so the buttons now lead to the code and its setup guide on GitHub.
+- Unfinished placeholders removed from the public page: the demo video and report links say
+  "coming soon", and the footer no longer shows `[UNIVERSITY]`.
+- Inside the app nothing changes: those buttons still become **Start signing**.
+
 ## 0.17.4 — run D: three models answer together
 
 - **Run D** trained on Kaggle: run C's recipe with a different training seed

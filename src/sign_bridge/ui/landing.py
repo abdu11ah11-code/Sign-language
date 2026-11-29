@@ -1,8 +1,8 @@
 """The SignBridge landing page, in two forms built from one template (``landing.html``).
 
 * ``"web"``: the public page (``docs/index.html``, served by GitHub Pages). It loads three.js
-  from a CDN and the 3D person from ``person.glb`` beside it, and has an **Open the app**
-  button that points at the app on the same laptop (``http://localhost:8501``).
+  from a CDN and the 3D person from ``person.glb`` beside it. Visitors cannot run the app
+  from it (the app reads a local webcam), so its buttons point to the code on GitHub.
 * ``"app"``: the welcome screen inside the app. It works offline: three.js and its glTF
   loader are the app's own bundled copies, the 3D person comes from the app's static
   folder, the face points are written into the page, and the Open-the-app buttons become
@@ -24,7 +24,7 @@ from sign_bridge.ui.figure3d import _GLTF_LOADER, _VENDOR, PERSON_URL
 
 TEMPLATE = Path(__file__).with_name("landing.html")
 FACE_POINTS = Path(__file__).with_name("avatar") / "person_face.json"
-APP_URL = "http://localhost:8501"
+REPO_URL = "https://github.com/abdu11ah11-code/Sign-language"
 
 Mode = Literal["web", "app"]
 
@@ -78,7 +78,7 @@ def landing_page(mode: Mode = "web") -> str:
     for part in (_IMPORTS, 'fetch("person.glb")', 'fetch("person_face.json").then(r => r.json())'):
         if part not in page:
             raise ValueError(f"landing.html no longer contains {part!r}")
-    # links to the app make no sense inside it; the first becomes a pointer to Start signing
+    # links to the code make no sense inside the app; the first becomes Start signing
     page = _APP_LINK.sub(_START, page, count=1)
     page = _APP_LINK.sub(_START_CTA, page, count=1)
     page = _APP_LINK.sub("", page)
