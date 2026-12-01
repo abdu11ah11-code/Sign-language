@@ -441,7 +441,7 @@ function makeView(box, fov) {
 }
 let A, Pv;
 try { A = makeView(stageBox, 24); Pv = makeView(pointsBox, 26); }
-catch (e) { stateLab.textContent = "3D not available"; throw e; }
+catch (e) { stateLab.textContent = "This browser can’t show 3D"; throw e; }
 
 A.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 1.15));
 const key = new THREE.DirectionalLight(0xfff3e6, 2.3); key.position.set(1.4, 2.6, 3); A.scene.add(key);
@@ -656,10 +656,10 @@ modelBytes().then(buf => new GLTFLoader().parse(buf, "", g => {
       const inv = new THREE.Matrix4().compose(restPos[f[3]], restQ[f[3]], new THREE.Vector3(1, 1, 1)).invert();
       return { n: f[3], local: new THREE.Vector3(f[0], f[1], f[2]).applyMatrix4(inv) };
     });
-    ready = true; stageBox.classList.add("live"); stateLab.textContent = "Blinks · waves · follows you";
+    ready = true; stageBox.classList.add("live"); stateLab.textContent = "He waves, blinks and follows your pointer";
     paintColours();
   });
-}, () => { stateLab.textContent = "Model not loaded"; })).catch(() => { stateLab.textContent = "Model not loaded"; });
+}, () => { stateLab.textContent = "The signer didn’t load"; })).catch(() => { stateLab.textContent = "The signer didn’t load"; });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => ready && paintColours());
 new MutationObserver(() => ready && paintColours()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
