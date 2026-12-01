@@ -34,10 +34,9 @@ _IMPORTS = ('import * as THREE from "three";\n'
 _APP_LINK = re.compile(r"<!--app-link-->.*?<!--/app-link-->", re.S)
 _POSTER = re.compile(r'\s*<img src="hello\.jpg"[^>]*>')
 # inside the app, the page's own buttons press the app's (hidden) Start signing button
-_START = ('<p class="open"><a class="btn" href="#" data-start>Start signing '
-          '<span aria-hidden="true">→</span></a>'
-          '<span class="label">Opens the camera and the signing tabs</span></p>')
-_START_CTA = '<a href="#" data-start>Start signing <em>camera</em></a>'
+_START = ('<p class="actions"><a class="btn" href="#" data-start>Start signing</a>'
+          '<span class="hint">Opens the camera and the signing tabs.</span></p>')
+_START_CTA = '<a href="#" data-start>Start signing <em>Camera</em></a>'
 _START_JS = """
 document.querySelectorAll("[data-start]").forEach(a => a.addEventListener("click", e => {
   e.preventDefault();
@@ -82,8 +81,8 @@ def landing_page(mode: Mode = "web") -> str:
     page = _APP_LINK.sub(_START, page, count=1)
     page = _APP_LINK.sub(_START_CTA, page, count=1)
     page = _APP_LINK.sub("", page)
-    page = page.replace('<a class="go" href="#watch">Watch the demo →</a>',
-                        '<a class="go" href="#" data-start>Start signing →</a>')
+    page = page.replace('<a class="go" href="#watch">Demo video</a>',
+                        '<a class="go" href="#" data-start>Start signing</a>')
     page = _POSTER.sub("", page)
     page = _IMPORT_MAP.sub("", page)
     page = page.replace(_IMPORTS, "const GLTFLoader = THREE.GLTFLoader;\n")
