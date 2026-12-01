@@ -5,6 +5,21 @@
 > Anthropic), with the course instructor's permission. All reported results
 > come from runs performed and checked by the authors.
 
+## 0.17.6 — landing page redesign
+
+- New look built from the subject: an interpreter's blue-grey studio behind the 3D signer, navy
+  ink on cool paper, and caption yellow as the only accent (the signer's status shows as a
+  subtitle; the spoken sentence and best results are highlighted like captions).
+- Type is Atkinson Hyperlegible Next, made by the Braille Institute for low-vision readers.
+- The hero shows a real exchange from a webcam session: NOT DAD DAD MOM DRINK became "Dad and
+  Mom are not drinking." The glosses arrive one by one, then the sentence (off when the viewer
+  asks for reduced motion).
+- Removed the generic template parts: all-caps monospace labels, section eyebrows, arrows on
+  buttons and dot-joined lines.
+- Copy corrected: three models answer together (it said two), and the page says which steps use
+  the internet. The stale "v0.16" label is gone.
+- The in-app welcome screen gets the same design; its buttons still say Start signing.
+
 ## 0.17.5 — the landing page goes public
 
 - The public page (`docs/index.html`, GitHub Pages) no longer has an **Open the app** button

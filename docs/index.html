@@ -7,179 +7,218 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="SignBridge reads American Sign Language from a laptop webcam, speaks it, and signs back what it hears.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-/* Layout: a 12-column Swiss grid, flush left, ragged right; one red signal colour, used only for
-   what the reader should look at (the lips the model reads, the best result, the call to action). */
+/* The page borrows from the interpreter's studio: a plain blue-grey backdrop behind the signer,
+   navy ink on cool paper, and caption yellow, used only where a caption would be (the spoken
+   sentence, the signer's status line, the lips the model reads, the best results).
+   Type: Atkinson Hyperlegible, drawn by the Braille Institute for low-vision readers. */
 :root {
-  --paper: #FFFFFF;
-  --ink: #0B0B0C;
-  --ink-soft: #55555B;
-  --hair: #DCDCDF;
-  --tile: #F3F3F1;
-  --signal: #D7261E;
-  --bar-top: #3A3A3F;
-  --bar-side: #1B1B1E;
-  --bar-hi-top: #F0594F;
-  --bar-hi-side: #A51C15;
-  --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --gutter: 24px;
+  --paper: #F3F5F7;
+  --paper-2: #E7ECF0;
+  --ink: #13212E;
+  --ink-soft: #4B5967;
+  --hair: #CDD5DD;
+  --studio: #4F6D8A;
+  --studio-deep: #3D5873;
+  --caption: #FFD23F;
+  --caption-bg: rgba(10, 18, 27, 0.78);
+  --mark: rgba(255, 210, 63, 0.75);
+  --signal: #13212E;
+  --bar-f: #A9B6C3; --bar-s: #8796A5; --bar-t: #C6D0D9;
+  --bar-hi-f: #13212E; --bar-hi-s: #0A131B; --bar-hi-t: #33475A;
+  --pt: #F4F7FA; --pt-lip: #FFD23F; --pt-soft: #B7C7D6;
+  --sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: 28px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0D0D0E; --ink: #F1F1EC; --ink-soft: #A9A9AE; --hair: #2B2B2F; --tile: #18181A;
-    --signal: #FF5246; --bar-top: #D8D8D2; --bar-side: #8E8E89; --bar-hi-top: #FF7A70; --bar-hi-side: #C8362C;
+    --paper: #0F1924; --paper-2: #172431; --ink: #E7EDF3; --ink-soft: #A4B2C0; --hair: #2A3A4A;
+    --mark: rgba(255, 210, 63, 0.32); --signal: #E7EDF3;
+    --bar-f: #3A4D60; --bar-s: #2B3B4B; --bar-t: #4C6177;
+    --bar-hi-f: #E7EDF3; --bar-hi-s: #AEBBC8; --bar-hi-t: #FFFFFF;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0D0D0E; --ink: #F1F1EC; --ink-soft: #A9A9AE; --hair: #2B2B2F; --tile: #18181A;
-  --signal: #FF5246; --bar-top: #D8D8D2; --bar-side: #8E8E89; --bar-hi-top: #FF7A70; --bar-hi-side: #C8362C;
+  --paper: #0F1924; --paper-2: #172431; --ink: #E7EDF3; --ink-soft: #A4B2C0; --hair: #2A3A4A;
+  --mark: rgba(255, 210, 63, 0.32); --signal: #E7EDF3;
+  --bar-f: #3A4D60; --bar-s: #2B3B4B; --bar-t: #4C6177;
+  --bar-hi-f: #E7EDF3; --bar-hi-s: #AEBBC8; --bar-hi-t: #FFFFFF;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-body { background: var(--paper); color: var(--ink); font-family: var(--display); font-size: 17px; line-height: 1.5;
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.55;
        -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-a:focus-visible, button:focus-visible, canvas:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
-h1, h2, h3 { text-wrap: balance; }
-.wrap { max-width: 1440px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--caption); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; font-weight: 800; }
+p { text-wrap: pretty; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
         padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 @media (min-width: 720px) { .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); } }
-.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-.label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
-.label b { color: var(--signal); font-weight: 500; }
+.gloss { font-weight: 700; letter-spacing: 0.04em; }
 
 /* header */
-.bar { border-bottom: 2px solid var(--ink); }
-.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 18px; }
-.mark { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; text-decoration: none; }
-.bar nav { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 15px; font-weight: 500; }
-.bar nav a { text-decoration: none; padding-block: 10px; }
-.bar nav a:hover { color: var(--signal); }
-.bar nav .go { color: var(--signal); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding-block: 20px; }
+.mark { font-weight: 800; font-size: 21px; letter-spacing: -0.01em; text-decoration: none; margin-right: auto; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 16px; }
+.bar nav a { text-decoration: none; padding-block: 8px; }
+.bar nav a:hover { text-decoration: underline; }
+.bar nav .go { font-weight: 700; }
 .theme { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; background: transparent;
-         color: var(--ink); border: 1px solid var(--ink); font: 500 13px/1 var(--mono); letter-spacing: 0.06em;
-         text-transform: uppercase; cursor: pointer; }
-.theme:hover { color: var(--signal); border-color: var(--signal); }
+         color: var(--ink); border: 1.5px solid var(--hair); border-radius: 20px; font: 500 15px/1 var(--sans); cursor: pointer; }
+.theme:hover { border-color: var(--ink); }
 
 /* hero */
-.hero .wrap { padding-block: 40px 0; }
-.hero .grid { row-gap: 32px; align-items: end; }
-.hero-copy { grid-column: 1 / span 7; display: grid; gap: 36px; min-width: 0; padding-bottom: 40px; }
-h1.word { margin: 0; font-weight: 800; font-size: clamp(76px, 14.6vw, 212px); line-height: 0.82; letter-spacing: -0.06em; }
-h1.word span { display: block; }
-.lede { margin: 0; max-width: 21em; font-size: clamp(21px, 2vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.015em; }
-.open { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; background: var(--ink); color: var(--paper);
-       text-decoration: none; font-weight: 600; font-size: 17px; transition: background .2s ease; }
-.btn:hover { background: var(--signal); }
-.open code { font-family: var(--mono); text-transform: none; color: var(--ink); }
-.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); max-width: 620px; }
-.facts div { border-top: 2px solid var(--ink); padding: 10px 0 18px; font-size: 15px; }
-.facts dt { font-weight: 600; }
-.facts dd { margin: 0; color: var(--ink-soft); }
-.stage { grid-column: 8 / span 5; position: relative; margin: 0; min-width: 0; }
-.stage-box { position: relative; aspect-ratio: 1 / 1.1; max-width: 100%; touch-action: pan-y; cursor: grab; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px var(--gutter); align-items: center; padding-block: 32px 88px; }
+.hero-copy { min-width: 0; }
+h1 { margin: 0 0 20px; font-size: clamp(42px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -0.025em; max-width: 13em; }
+.lede { margin: 0 0 36px; max-width: 32em; font-size: 21px; line-height: 1.45; color: var(--ink-soft); }
+
+.exchange { margin: 0 0 40px; padding: 22px 24px 24px; background: var(--paper-2); border-radius: 10px; max-width: 34em; }
+.exchange ol { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.exchange li { padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 6px; font-size: 17px; line-height: 1.2; }
+.exchange .said { margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; font-weight: 700; }
+.exchange .said span { background: linear-gradient(transparent 58%, var(--mark) 58%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.exchange figcaption { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
+
+.actions { margin: 0 0 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: var(--ink); color: var(--paper);
+       border-radius: 26px; text-decoration: none; font-weight: 700; font-size: 18px; }
+.btn:hover { background: var(--studio-deep); color: #fff; }
+.hint { font-size: 15px; color: var(--ink-soft); }
+
+.facts { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px var(--gutter); max-width: 40em; }
+.facts dt { font-size: 15px; color: var(--ink-soft); }
+.facts dd { margin: 2px 0 0; font-weight: 700; font-size: 17px; line-height: 1.3; }
+
+.stage { margin: 0; min-width: 0; }
+.stage-box { position: relative; aspect-ratio: 1 / 1.1; max-width: 100%; background: #FFFFFF; border-radius: 12px; overflow: hidden;
+             touch-action: pan-y; cursor: grab; transition: background-color .9s ease; }
+.stage-box.live { background: var(--studio); }
 .stage-box:active { cursor: grabbing; }
 .stage-box img, .stage-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.stage-box img { object-fit: cover; object-position: 50% 0%; background: var(--tile); transition: opacity .6s ease; }
+.stage-box img { object-fit: cover; object-position: 50% 0%; transition: opacity .6s ease; }
 .stage-box.live img { opacity: 0; }
-.stage figcaption { display: flex; justify-content: space-between; gap: 16px; border-top: 2px solid var(--ink); padding-top: 10px; margin-top: 0; }
+.subtitle { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: calc(100% - 32px); margin: 0;
+            padding: 6px 14px; background: var(--caption-bg); color: var(--caption); border-radius: 4px;
+            font-size: 17px; font-weight: 700; line-height: 1.3; text-align: center; pointer-events: none; white-space: nowrap; }
+.stage figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-soft); }
 
 /* sections */
-.section { border-top: 2px solid var(--ink); }
-.section .wrap { padding-block: 32px 96px; }
-.sec-head { row-gap: 24px; margin-bottom: 56px; }
-.sec-head .label { grid-column: 1 / span 3; padding-top: 10px; }
-.sec-head h2 { grid-column: 4 / span 9; margin: 0; font-weight: 800; font-size: clamp(40px, 5.4vw, 80px); line-height: 0.95; letter-spacing: -0.045em; max-width: 12em; }
+.section .wrap { padding-block: 0 88px; }
+.section .wrap::before { content: ""; display: block; height: 1.5px; background: var(--hair); margin-bottom: 88px; }
+.section h2 { margin: 0 0 16px; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.08; letter-spacing: -0.02em; max-width: 18em; }
+.section .intro { margin: 0 0 56px; max-width: 36em; font-size: 20px; color: var(--ink-soft); }
 
-/* method */
-.method { row-gap: 48px; align-items: start; }
-.steps { grid-column: 1 / span 5; display: grid; gap: 40px; min-width: 0; }
-.steps h3 { margin: 0 0 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-.steps ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 0; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; padding: 12px 0; border-top: 1px solid var(--hair); color: var(--ink-soft); }
-.steps li::before { content: counter(s); font-family: var(--mono); font-size: 13px; color: var(--ink); padding-top: 3px; }
-.steps li strong { color: var(--ink); font-weight: 600; }
-.points { grid-column: 7 / span 6; margin: 0; min-width: 0; }
-.points-box { position: relative; aspect-ratio: 1 / 1; max-width: 100%; background: var(--tile); touch-action: pan-y; cursor: grab; }
+/* method: the two directions face each other */
+.directions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--gutter); margin-bottom: 72px; }
+.direction { min-width: 0; }
+.direction h3 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.01em; }
+.direction .way { margin: 0 0 18px; color: var(--ink-soft); font-size: 16px; }
+.direction ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.direction li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid var(--hair); }
+.direction li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+                        background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 700; margin-top: 1px; }
+.direction li strong { font-weight: 700; }
+.direction li span { color: var(--ink-soft); }
+.direction li span strong { color: var(--ink); }
+
+.points { margin: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px var(--gutter); align-items: end; }
+.points-box { position: relative; aspect-ratio: 1 / 1; max-width: 100%; background: var(--studio); border-radius: 12px; overflow: hidden; touch-action: pan-y; cursor: grab; }
 .points-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.points-box .count { position: absolute; left: 20px; top: 16px; font-weight: 800; font-size: clamp(56px, 7vw, 96px); letter-spacing: -0.05em; line-height: 1; pointer-events: none; }
-.points-box .count small { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-top: 6px; }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 12px; border-top: 2px solid var(--ink); margin-top: 0; font-size: 14px; }
-.legend span { display: inline-flex; align-items: center; gap: 8px; }
-.legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); display: inline-block; }
-.legend i.lip { background: var(--signal); }
-.legend i.face { background: transparent; border: 1px solid var(--ink-soft); }
-.points p { margin: 12px 0 0; font-size: 14px; color: var(--ink-soft); max-width: 40em; }
+.points-box .count { position: absolute; left: 22px; top: 16px; margin: 0; color: var(--pt); font-weight: 800; font-size: clamp(48px, 6vw, 80px); letter-spacing: -0.03em; line-height: 1; pointer-events: none; }
+.points-box .count small { display: block; font-weight: 500; font-size: 16px; letter-spacing: 0; margin-top: 6px; color: var(--pt-soft); }
+.points figcaption { min-width: 0; }
+.points figcaption h3 { margin: 0 0 12px; font-size: 24px; letter-spacing: -0.01em; }
+.points figcaption p { margin: 0 0 20px; color: var(--ink-soft); max-width: 30em; }
+.legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 16px; }
+.legend li { display: flex; align-items: center; gap: 10px; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; background: var(--ink); }
+.legend i.lip { background: var(--caption); box-shadow: 0 0 0 1.5px var(--ink); }
+.legend i.face { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-soft); }
 
 /* results */
-.results { row-gap: 56px; align-items: start; }
-.chart { grid-column: 1 / span 7; margin: 0; min-width: 0; }
+.results { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px calc(var(--gutter) * 2); align-items: start; }
+.chart { margin: 0; min-width: 0; }
 .chart-scroll { overflow-x: auto; }
 .bars { position: relative; height: 380px; min-width: 580px; perspective: 1100px; perspective-origin: 30% -20%; }
 .axis { position: absolute; inset: 0 0 46px 44px; }
-.tick { position: absolute; left: -44px; right: 0; border-top: 1px solid var(--hair); font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
-.tick span { position: absolute; left: 0; top: -8px; width: 36px; text-align: right; }
+.tick { position: absolute; left: -44px; right: 0; border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.tick span { position: absolute; left: 0; top: -10px; width: 34px; text-align: right; }
 .cols { position: absolute; inset: 0 0 0 44px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; padding-right: 8px; }
 .col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
 .prism { position: relative; height: calc((var(--v) - 50) / 50 * (380px - 46px)); margin-bottom: 46px; transform-style: preserve-3d; transform: rotateX(-8deg) rotateY(-24deg); transition: transform .5s ease; }
 .col:hover .prism { transform: rotateX(-8deg) rotateY(-36deg); }
-.prism .f { position: absolute; inset: 0; background: var(--ink); }
-.prism .s { position: absolute; top: 0; bottom: 0; right: 0; width: 22px; background: var(--bar-side); transform-origin: right center; transform: rotateY(-90deg); }
-.prism .t { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: var(--bar-top); transform-origin: center top; transform: rotateX(-90deg); }
-.col.hi .prism .f { background: var(--signal); }
-.col.hi .prism .s { background: var(--bar-hi-side); }
-.col.hi .prism .t { background: var(--bar-hi-top); }
-.col .v { position: absolute; left: 0; right: 0; font-family: var(--mono); font-size: 13px; font-weight: 500; text-align: center; bottom: calc((var(--v) - 50) / 50 * (380px - 46px) + 56px); }
-.col .n { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; font-size: 12px; line-height: 1.25; text-align: center; color: var(--ink-soft); }
-.chart figcaption { border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 6px; font-size: 14px; color: var(--ink-soft); }
-.chart figcaption b { color: var(--ink); font-weight: 600; }
-.figures { grid-column: 9 / span 4; display: grid; gap: 0; min-width: 0; }
-.figure { border-top: 1px solid var(--ink); padding: 14px 0 26px; display: grid; gap: 6px; }
-.figure strong { font-weight: 800; font-size: clamp(52px, 5vw, 76px); line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-.figure strong small { font-size: 0.42em; letter-spacing: 0; }
-.figure.hi strong { color: var(--signal); }
-.figure span { font-size: 14px; color: var(--ink-soft); }
-.note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--ink-soft); max-width: 60em; }
+.prism .f { position: absolute; inset: 0; background: var(--bar-f); }
+.prism .s { position: absolute; top: 0; bottom: 0; right: 0; width: 22px; background: var(--bar-s); transform-origin: right center; transform: rotateY(-90deg); }
+.prism .t { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: var(--bar-t); transform-origin: center top; transform: rotateX(-90deg); }
+.col.hi .prism .f { background: var(--bar-hi-f); }
+.col.hi .prism .s { background: var(--bar-hi-s); }
+.col.hi .prism .t { background: var(--bar-hi-t); }
+.col .v { position: absolute; left: 0; right: 0; font-size: 14px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; bottom: calc((var(--v) - 50) / 50 * (380px - 46px) + 56px); }
+.col .n { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; font-size: 13px; line-height: 1.25; text-align: center; color: var(--ink-soft); }
+.chart figcaption { margin-top: 8px; display: grid; gap: 8px; font-size: 15px; color: var(--ink-soft); max-width: 44em; }
+.chart figcaption b { color: var(--ink); }
+.figures { margin: 0; display: grid; gap: 0; min-width: 0; }
+.figure { padding: 18px 0 22px; border-top: 1px solid var(--hair); display: grid; gap: 4px; }
+.figure:first-child { border-top: 0; padding-top: 0; }
+.figure dd { margin: 0; font-weight: 800; font-size: clamp(44px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.figure dd small { font-size: 0.5em; letter-spacing: 0; }
+.figure.hi dd span { background: linear-gradient(transparent 62%, var(--mark) 62%); }
+.figure dt { font-size: 16px; color: var(--ink-soft); order: 2; }
 
 /* limits */
-.limits { row-gap: 0; }
-.limits li { list-style: none; }
-.limits ul { grid-column: 4 / span 9; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); }
-.limits li { border-top: 1px solid var(--hair); padding: 16px 0 22px; font-size: 17px; }
-.limits li b { display: block; font-weight: 600; margin-bottom: 4px; }
+.limits { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 calc(var(--gutter) * 2); max-width: 1000px; }
+.limits li { border-top: 1px solid var(--hair); padding: 20px 0 26px; }
+.limits li b { display: block; font-size: 20px; margin-bottom: 4px; }
 .limits li span { color: var(--ink-soft); }
 
-/* call to action */
-.cta { background: var(--ink); color: var(--paper); }
-.cta .wrap { padding-block: 72px; }
-.cta .grid { row-gap: 40px; align-items: end; }
-.cta h2 { grid-column: 1 / span 7; margin: 0; font-weight: 800; font-size: clamp(44px, 6vw, 92px); line-height: 0.92; letter-spacing: -0.05em; }
-.cta nav { grid-column: 9 / span 4; display: grid; gap: 14px; }
-.cta nav a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 2px solid var(--paper); text-decoration: none; font-size: 20px; font-weight: 500; }
-.cta nav a:hover { color: var(--signal); border-color: var(--signal); }
-.cta nav a em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--hair); }
+/* call to action: the studio colour, as a closing frame */
+.cta { background: var(--studio); color: #FFFFFF; }
+.cta .wrap { padding-block: 80px; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px var(--gutter); align-items: end; }
+.cta h2 { margin: 0; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.025em; max-width: 12em; }
+.cta nav { display: grid; gap: 0; }
+.cta nav a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1.5px solid rgba(255,255,255,.45);
+             text-decoration: none; font-size: 21px; font-weight: 700; }
+.cta nav a:last-child { border-bottom: 1.5px solid rgba(255,255,255,.45); }
+.cta nav a:hover { color: var(--caption); }
+.cta nav a em { font-style: normal; font-weight: 400; font-size: 16px; color: rgba(255,255,255,.9); }
 
 /* footer */
-footer .wrap { padding-block: 32px 40px; }
-footer .grid { row-gap: 24px; font-size: 14px; color: var(--ink-soft); }
-footer .grid > * { grid-column: span 4; min-width: 0; }
-footer b { color: var(--ink); font-weight: 600; display: block; }
-.copy { grid-column: 1 / -1 !important; border-top: 2px solid var(--ink); padding-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--ink); }
+footer .wrap { padding-block: 40px 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--gutter); font-size: 15px; color: var(--ink-soft); }
+footer .wrap > * { min-width: 0; margin: 0; }
+footer b { color: var(--ink); display: block; margin-bottom: 2px; }
+.copy { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--hair); color: var(--ink); }
 
-@media (max-width: 900px) {
-  .hero-copy, .stage, .sec-head .label, .sec-head h2, .steps, .points, .chart, .figures, .limits ul, .cta h2, .cta nav, footer .grid > * { grid-column: 1 / -1; }
+@media (max-width: 960px) {
+  .hero .wrap, .results, .points, .cta .wrap { grid-template-columns: minmax(0, 1fr); }
   .stage { max-width: 520px; }
-  .hero-copy { padding-bottom: 0; }
-  .limits ul { grid-template-columns: minmax(0, 1fr); }
-  .figures { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 var(--gutter); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .bar .wrap { gap: 6px 16px; padding-block: 14px 8px; }
+  .bar nav { order: 3; width: 100%; gap: 0 20px; font-size: 15px; }
+  .directions, .limits, footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap { padding-block: 16px 64px; }
+  .section .wrap { padding-block: 64px; }
+  .subtitle { white-space: normal; }
+}
+
+/* the one choreographed moment: the signed words arrive, then the sentence they became */
+@media (prefers-reduced-motion: no-preference) {
+  .exchange li { animation: arrive .35s ease both; }
+  .exchange li:nth-child(1) { animation-delay: .25s; } .exchange li:nth-child(2) { animation-delay: .55s; }
+  .exchange li:nth-child(3) { animation-delay: .85s; } .exchange li:nth-child(4) { animation-delay: 1.15s; }
+  .exchange li:nth-child(5) { animation-delay: 1.45s; }
+  .exchange .said { animation: arrive .5s ease 2s both; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .prism, .stage-box img { transition: none; }
+  .prism, .stage-box, .stage-box img { transition: none; }
 }
 </style>
 </head>
@@ -215,12 +254,11 @@ footer b { color: var(--ink); font-weight: 600; display: block; }
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="#top">SignBridge</a>
-    <span class="label">ASL ⇄ English · PSL letters</span>
     <nav aria-label="Sections">
       <a href="#method">How it works</a>
       <a href="#results">Results</a>
       <a href="#limits">Limits</a>
-      <a class="go" href="#watch">Watch the demo →</a>
+      <a class="go" href="#watch">Demo video</a>
     </nav>
     <button class="theme" id="theme" type="button" aria-pressed="false" aria-label="Switch to dark theme">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
@@ -231,76 +269,83 @@ footer b { color: var(--ink); font-weight: 600; display: block; }
 
 <main id="top">
   <section class="hero" aria-labelledby="title">
-    <div class="wrap grid">
+    <div class="wrap">
       <div class="hero-copy">
-        <h1 class="word" id="title"><span>Sign</span><span>Bridge</span></h1>
-        <p class="lede">Reads American Sign Language from a laptop camera, says it out loud, and signs back what it hears.</p>
-        <!--app-link--><p class="open"><a class="btn" href="https://github.com/abdu11ah11-code/Sign-language#readme">Get the code <span aria-hidden="true">→</span></a><span class="label">Runs on your own laptop · setup steps on GitHub</span></p><!--/app-link-->
+        <h1 id="title">A laptop that reads sign language and signs back.</h1>
+        <p class="lede">SignBridge watches an ordinary webcam, names American Sign Language signs, and says them as a sentence. When the other person answers out loud, a 3D signer replies in sign.</p>
+        <figure class="exchange">
+          <ol aria-label="Signs recognised, in order">
+            <li class="gloss">NOT</li><li class="gloss">DAD</li><li class="gloss">DAD</li><li class="gloss">MOM</li><li class="gloss">DRINK</li>
+          </ol>
+          <p class="said"><span>“Dad and Mom are not drinking.”</span></p>
+          <figcaption>Five signs and the sentence they became, from a real session on Abdullah’s webcam.</figcaption>
+        </figure>
+        <!--app-link--><p class="actions"><a class="btn" href="https://github.com/abdu11ah11-code/Sign-language#readme">Get the code</a><span class="hint">It runs on your own laptop. The setup steps are on GitHub.</span></p><!--/app-link-->
         <dl class="facts">
-          <div><dt>Signs it reads</dt><dd>250 in ASL, 40 Urdu letters in PSL</dd></div>
-          <div><dt>Runs on</dt><dd>A laptop and its webcam</dd></div>
-          <div><dt>Listening</dt><dd>Whisper, offline</dd></div>
-          <div><dt>Answering</dt><dd>A 3D person who signs</dd></div>
+          <div><dt>Signs it reads</dt><dd>250 in ASL</dd></div>
+          <div><dt>Also reads</dt><dd>40 Urdu letters in PSL</dd></div>
+          <div><dt>Listens with</dt><dd>Whisper, offline</dd></div>
+          <div><dt>Answers with</dt><dd>A 3D signer</dd></div>
         </dl>
       </div>
       <figure class="stage">
         <div class="stage-box" id="stage" tabindex="0" aria-label="3D signer. Drag, or use the arrow keys, to turn him.">
           <img src="hello.jpg" alt="SignBridge's 3D signer raising his right hand" width="1280" height="1170">
+          <p class="subtitle" id="stage-state" aria-live="polite">Loading the signer</p>
         </div>
-        <figcaption><span class="label">Live 3D · drag to turn</span><span class="label" id="stage-state">Loading</span></figcaption>
+        <figcaption>The same 3D signer that answers in the app. Drag to turn him.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="section" id="method" aria-labelledby="method-title">
     <div class="wrap">
-      <div class="grid sec-head">
-        <p class="label"><b>■</b> How it works</p>
-        <h2 id="method-title">Hands, body and lips in. A sentence out.</h2>
-      </div>
-      <div class="grid method">
-        <div class="steps">
-          <div>
-            <h3>When you sign</h3>
-            <ol>
-              <li><span><strong>The webcam tracks you.</strong> MediaPipe finds both hands, the upper body and the lips, 94 points in every frame.</span></li>
-              <li><span><strong>Each sign is cut out.</strong> The app watches the hands' speed to tell where a sign starts and ends.</span></li>
-              <li><span><strong>Two models name it.</strong> Two trained Conv1D-Transformers vote among 250 signs. Below 35% confidence, the app shows "not sure".</span></li>
-              <li><span><strong>It speaks.</strong> A language model turns the signs into an English sentence, and the laptop says it.</span></li>
-            </ol>
-          </div>
-          <div>
-            <h3>When they answer</h3>
-            <ol>
-              <li><span><strong>It listens.</strong> Whisper writes down what was said, without an internet connection.</span></li>
-              <li><span><strong>It reorders.</strong> The words go into ASL order.</span></li>
-              <li><span><strong>The 3D person signs it,</strong> one sign after another, with a red mark wherever a finger touches the face.</span></li>
-            </ol>
-          </div>
+      <h2 id="method-title">Two directions, one laptop.</h2>
+      <p class="intro">The camera tracking, the sign models and the speech recogniser all run on the laptop itself. Only the sentence-writing step and the online voice use the internet.</p>
+      <div class="directions">
+        <div class="direction">
+          <h3>When you sign</h3>
+          <p class="way">Sign to text, then speech</p>
+          <ol>
+            <li><span><strong>The webcam tracks you.</strong> MediaPipe finds both hands, the upper body and the lips: 94 points in every frame.</span></li>
+            <li><span><strong>Each sign is cut out.</strong> The app watches how fast the hands move to tell where a sign starts and ends.</span></li>
+            <li><span><strong>Three models name it.</strong> Three trained Conv1D-Transformers answer together, choosing among 250 signs. Below 35% confidence the app says it is not sure instead of guessing.</span></li>
+            <li><span><strong>It speaks.</strong> A language model turns the signs into an English sentence, and the laptop says it aloud.</span></li>
+          </ol>
         </div>
-        <figure class="points">
-          <div class="points-box" id="points" tabindex="0" aria-label="The tracked points in 3D. Drag to turn.">
-            <p class="count" aria-hidden="true">94<small>points per frame</small></p>
-          </div>
-          <figcaption class="legend">
-            <span><i></i>Hands, 21 each</span>
-            <span><i></i>Body, 12</span>
-            <span><i class="lip"></i>Lips, 40</span>
-            <span><i class="face"></i>Rest of the face (posing only)</span>
-          </figcaption>
-          <p>Drawn live from the 3D person above, in the same pose. The model reads the 94 solid points as 188 numbers a frame, centred on the chest and scaled by shoulder width.</p>
-        </figure>
+        <div class="direction">
+          <h3>When they answer</h3>
+          <p class="way">Speech to sign</p>
+          <ol>
+            <li><span><strong>It listens.</strong> Whisper writes down what was said, with no internet connection.</span></li>
+            <li><span><strong>It reorders.</strong> The words are put into ASL order.</span></li>
+            <li><span><strong>The 3D signer signs it,</strong> one sign after another, with a red mark wherever a finger touches the face. In ASL, a thumb at the chin and a thumb at the forehead are different words.</span></li>
+          </ol>
+        </div>
       </div>
+      <figure class="points">
+        <div class="points-box" id="points" tabindex="0" aria-label="The tracked points in 3D. Drag to turn.">
+          <p class="count" aria-hidden="true">94<small>points per frame</small></p>
+        </div>
+        <figcaption>
+          <h3>What the model actually sees</h3>
+          <p>No video reaches the model, only these points, drawn live from the signer above in the same pose. They become 188 numbers a frame, centred on the chest and scaled by shoulder width.</p>
+          <ul class="legend">
+            <li><i></i>Hands, 21 points each</li>
+            <li><i></i>Body, 12 points</li>
+            <li><i class="lip"></i>Lips, 40 points</li>
+            <li><i class="face"></i>Rest of the face, used only to pose the signer</li>
+          </ul>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section" id="results" aria-labelledby="results-title">
     <div class="wrap">
-      <div class="grid sec-head">
-        <p class="label"><b>■</b> Results</p>
-        <h2 id="results-title">Tested on people it never saw.</h2>
-      </div>
-      <div class="grid results">
+      <h2 id="results-title">Tested on people it never saw.</h2>
+      <p class="intro">Every signer in these tests was kept out of training, so the scores show how it does with a stranger.</p>
+      <div class="results">
         <figure class="chart">
           <div class="chart-scroll">
             <div class="bars" role="img" aria-label="Top-1 accuracy on unseen signers. Kaggle ASL Signs: run A 68.54%, run B 68.98%, run C 72.26%, runs B, C and D together 73.27%. ASL Citizen: run B 91.60%, run C 92.64%, runs B, C and D together 93.93%.">
@@ -324,45 +369,40 @@ footer b { color: var(--ink); font-weight: 600; display: block; }
             </div>
           </div>
           <figcaption>
-            <span><b>Top-1 accuracy, %</b>, axis from 50. Kaggle ASL Signs: 4 unseen signers, 17,651 clips. ASL Citizen: 11 unseen signers, 2,703 clips.</span>
-            <span>Run A: ASL Signs only. Run B: + 4,121 ASL Citizen clips. Run C: 200 epochs, stronger augmentation, 2-frame motion. Run D: run C again with a different random start. B + C + D: the three models' answers averaged.</span>
+            <span><b>Top-1 accuracy, %</b>, axis starting at 50. Kaggle ASL Signs: 4 unseen signers, 17,651 clips. ASL Citizen: 11 unseen signers, 2,703 clips.</span>
+            <span>Run A trained on ASL Signs only. Run B added 4,121 ASL Citizen clips. Run C trained for 200 epochs with stronger augmentation and 2-frame motion. Run D is run C again from a different random start. B + C + D averages the three models’ answers.</span>
+            <span>ASL Citizen’s style of video was part of training but its signers were not, so it is the easier of the two tests.</span>
           </figcaption>
         </figure>
-        <div class="figures">
-          <div class="figure hi"><strong>73.27<small>%</small></strong><span>Three models answering together on Kaggle's unseen signers, 250 signs</span></div>
-          <div class="figure"><strong>89.9<small>%</small></strong><span>Right through the live app, ASL Citizen clips played frame by frame</span></div>
-          <div class="figure"><strong>3.8<small>%</small></strong><span>Wrong in that same test; the rest it marks "not sure"</span></div>
-          <div class="figure"><strong>90.7<small>%</small></strong><span>Urdu letters in PSL, UAlpha40 test set</span></div>
-        </div>
-        <p class="note">ASL Citizen's style of video was part of training, its signers were not, so it is the easier of the two tests.</p>
+        <dl class="figures">
+          <div class="figure hi"><dt>Three models answering together, on Kaggle’s unseen signers, out of 250 signs</dt><dd><span>73.27<small>%</small></span></dd></div>
+          <div class="figure"><dt>Right through the live app, with ASL Citizen clips played frame by frame</dt><dd>89.9<small>%</small></dd></div>
+          <div class="figure"><dt>Wrong in that same test; for the rest it says it is not sure</dt><dd>3.8<small>%</small></dd></div>
+          <div class="figure"><dt>Urdu letters in PSL, on the UAlpha40 test set</dt><dd>90.7<small>%</small></dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
   <section class="section" id="limits" aria-labelledby="limits-title">
     <div class="wrap">
-      <div class="grid sec-head">
-        <p class="label"><b>■</b> Limits</p>
-        <h2 id="limits-title">What it can't do yet.</h2>
-      </div>
-      <div class="grid limits">
-        <ul>
-          <li><b>One sign at a time</b><span>It knows 250 isolated signs. Continuous signing is future work.</span></li>
-          <li><b>Placement matters</b><span>DAD signed at the temple is read as DONKEY, because that is where DONKEY is made.</span></li>
-          <li><b>Letters, not words, in PSL</b><span>Pakistan Sign Language covers the 40 Urdu letters only.</span></li>
-          <li><b>New rooms are harder</b><span>A camera, light or background unlike its training video can lower accuracy.</span></li>
-        </ul>
-      </div>
+      <h2 id="limits-title">What it can’t do yet.</h2>
+      <ul class="limits">
+        <li><b>One sign at a time</b><span>It knows 250 separate signs. Continuous signing, with no pause between signs, is future work.</span></li>
+        <li><b>Placement matters</b><span>DAD signed at the temple is read as DONKEY, because that is where DONKEY is made.</span></li>
+        <li><b>Letters, not words, in PSL</b><span>For Pakistan Sign Language it reads the 40 Urdu letters only.</span></li>
+        <li><b>New rooms are harder</b><span>A camera, light or background unlike its training video can lower accuracy.</span></li>
+      </ul>
     </div>
   </section>
 
   <section class="cta" id="watch" aria-labelledby="watch-title">
-    <div class="wrap grid">
-      <h2 id="watch-title">See both directions in a few minutes.</h2>
+    <div class="wrap">
+      <h2 id="watch-title">See a whole conversation, both ways.</h2>
       <nav aria-label="Project links">
-        <!--app-link--><a href="https://github.com/abdu11ah11-code/Sign-language#readme">Run it yourself <em>setup guide</em></a><!--/app-link-->
-        <a href="#watch">Demo video <em>coming soon</em></a>
-        <a href="#watch">Project report <em>coming soon</em></a>
+        <!--app-link--><a href="https://github.com/abdu11ah11-code/Sign-language#readme">Run it yourself <em>Setup guide</em></a><!--/app-link-->
+        <a href="#watch">Demo video <em>Coming soon</em></a>
+        <a href="#watch">Project report <em>Coming soon</em></a>
         <a href="https://github.com/abdu11ah11-code/Sign-language">Source code <em>GitHub</em></a>
       </nav>
     </div>
@@ -370,11 +410,11 @@ footer b { color: var(--ink); font-weight: 600; display: block; }
 </main>
 
 <footer>
-  <div class="wrap grid">
-    <div><b>SignBridge</b>Abdullah · AI course, Dr. Tariq Mahmood</div>
-    <div><b>Data</b>Google ASL Signs (Kaggle) · ASL Citizen (non-commercial research use, not redistributed) · UAlpha40</div>
-    <div><b>Credits</b>3D body: MakeHuman (CC0) · three.js (MIT) · Built with an AI assistant; every number is from a real run. The signer's face is AI-generated.</div>
-    <p class="copy"><span>© 2026 Abdullah. All rights reserved.</span><span class="label">v0.16</span></p>
+  <div class="wrap">
+    <p><b>SignBridge</b>By Abdullah, for Dr. Tariq Mahmood’s AI course.</p>
+    <p><b>Data</b>Google ASL Signs (Kaggle), ASL Citizen (non-commercial research use, not redistributed) and UAlpha40.</p>
+    <p><b>Credits</b>3D body from MakeHuman (CC0), drawn with three.js (MIT). Built with an AI assistant; every number comes from a real run. The signer’s face is AI-generated.</p>
+    <p class="copy">© 2026 Abdullah. All rights reserved.</p>
   </div>
 </footer>
 
@@ -555,7 +595,7 @@ cloud.add(new THREE.LineSegments(lineGeo, lineMat), new THREE.Points(faintGeo, f
 cloud.matrixAutoUpdate = false; Pv.scene.add(cloud);
 const invTurn = new THREE.Matrix4();
 function paintColours() {
-  const ink = new THREE.Color(css("--ink")), sig = new THREE.Color(css("--signal")), soft = new THREE.Color(css("--ink-soft"));
+  const ink = new THREE.Color(css("--pt")), sig = new THREE.Color(css("--pt-lip")), soft = new THREE.Color(css("--pt-soft"));
   for (let i = 0; i < solidN; i++) (i >= 54 ? sig : ink).toArray(solidCol, i * 3);
   solidGeo.attributes.color.needsUpdate = true; faintMat.color.copy(soft); lineMat.color.copy(ink);
 }
