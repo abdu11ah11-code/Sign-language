@@ -33,6 +33,8 @@ _IMPORTS = ('import * as THREE from "three";\n'
             'import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";\n')
 _APP_LINK = re.compile(r"<!--app-link-->.*?<!--/app-link-->", re.S)
 _POSTER = re.compile(r'\s*<img src="hello\.jpg"[^>]*>')
+# link-preview tags only matter on the public page; the app's copy is offline
+_SOCIAL = re.compile(r'<meta (?:property="og:|name="twitter:)[^>]*>\n')
 # inside the app, the page's own buttons press the app's (hidden) Start signing button
 _START = ('<p class="actions"><a class="btn" href="#" data-start>Start signing</a>'
           '<span class="hint">Opens the camera and the signing tabs.</span></p>')
@@ -84,6 +86,7 @@ def landing_page(mode: Mode = "web") -> str:
     page = page.replace('<a class="go" href="#watch">Demo video</a>',
                         '<a class="go" href="#" data-start>Start signing</a>')
     page = _POSTER.sub("", page)
+    page = _SOCIAL.sub("", page)
     page = _IMPORT_MAP.sub("", page)
     page = page.replace(_IMPORTS, "const GLTFLoader = THREE.GLTFLoader;\n")
     page = page.replace('fetch("person.glb")', f'fetch("{PERSON_URL}")')

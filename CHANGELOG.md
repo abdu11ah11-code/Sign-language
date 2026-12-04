@@ -5,6 +5,12 @@
 > Anthropic), with the course instructor's permission. All reported results
 > come from runs performed and checked by the authors.
 
+## 0.17.7 — link preview and tab icon
+
+- The landing page now has a tab icon (the signer's head over a caption bar, in the page's
+  studio blue and caption yellow) and a link preview: shared on WhatsApp, LinkedIn or
+  elsewhere, the link shows the title, a one-line description and the 3D signer's picture.
+
 ## 0.17.6 — landing page redesign
 
 - New look built from the subject: an interpreter's blue-grey studio behind the 3D signer, navy
