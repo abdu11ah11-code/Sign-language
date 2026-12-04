@@ -107,7 +107,7 @@ h1 { margin: 0 0 20px; font-size: clamp(42px, 5.6vw, 72px); line-height: 1.02; l
 .stage-box img, .stage-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stage-box img { object-fit: cover; object-position: 50% 0%; transition: opacity .6s ease; }
 .stage-box.live img { opacity: 0; }
-.subtitle { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: calc(100% - 32px); margin: 0;
+.subtitle { position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: calc(100% - 32px); margin: 0;
             padding: 6px 14px; background: var(--caption-bg); color: var(--caption); border-radius: 4px;
             font-size: 17px; font-weight: 700; line-height: 1.3; text-align: center; pointer-events: none; white-space: nowrap; }
 .stage figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-soft); }
@@ -209,7 +209,6 @@ footer b { color: var(--ink); display: block; margin-bottom: 2px; }
   .directions, .limits, footer .wrap { grid-template-columns: minmax(0, 1fr); }
   .hero .wrap { padding-block: 16px 64px; }
   .section .wrap { padding-block: 64px; }
-  .subtitle { white-space: normal; }
 }
 
 /* the one choreographed moment: the signed words arrive, then the sentence they became */
@@ -294,7 +293,7 @@ footer b { color: var(--ink); display: block; margin-bottom: 2px; }
       <figure class="stage">
         <div class="stage-box" id="stage" tabindex="0" aria-label="3D signer. Drag, or use the arrow keys, to turn him.">
           <img src="hello.jpg" alt="SignBridge's 3D signer raising his right hand" width="1280" height="1170">
-          <p class="subtitle" id="stage-state" aria-live="polite">Loading the signer</p>
+          <p class="subtitle" id="stage-state" aria-live="polite">Loading…</p>
         </div>
         <figcaption>The same 3D signer that answers in the app. Drag to turn him.</figcaption>
       </figure>
@@ -450,7 +449,7 @@ function makeView(box, fov) {
 }
 let A, Pv;
 try { A = makeView(stageBox, 24); Pv = makeView(pointsBox, 26); }
-catch (e) { stateLab.textContent = "This browser can’t show 3D"; throw e; }
+catch (e) { stateLab.textContent = "No 3D in this browser"; throw e; }
 
 A.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 1.15));
 const key = new THREE.DirectionalLight(0xfff3e6, 2.3); key.position.set(1.4, 2.6, 3); A.scene.add(key);
@@ -665,10 +664,10 @@ modelBytes().then(buf => new GLTFLoader().parse(buf, "", g => {
       const inv = new THREE.Matrix4().compose(restPos[f[3]], restQ[f[3]], new THREE.Vector3(1, 1, 1)).invert();
       return { n: f[3], local: new THREE.Vector3(f[0], f[1], f[2]).applyMatrix4(inv) };
     });
-    ready = true; stageBox.classList.add("live"); stateLab.textContent = "He waves, blinks and follows your pointer";
+    ready = true; stageBox.classList.add("live"); stateLab.textContent = "He waves and blinks";
     paintColours();
   });
-}, () => { stateLab.textContent = "The signer didn’t load"; })).catch(() => { stateLab.textContent = "The signer didn’t load"; });
+}, () => { stateLab.textContent = "Couldn’t load him"; })).catch(() => { stateLab.textContent = "Couldn’t load him"; });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => ready && paintColours());
 new MutationObserver(() => ready && paintColours()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
