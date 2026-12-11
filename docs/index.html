@@ -172,7 +172,11 @@ h1 { margin: 0 0 20px; font-size: clamp(42px, 5.6vw, 72px); line-height: 1.02; l
 .col .n { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; font-size: 13px; line-height: 1.25; text-align: center; color: var(--ink-soft); }
 .chart figcaption { margin-top: 8px; display: grid; gap: 8px; font-size: 15px; color: var(--ink-soft); max-width: 44em; }
 .chart figcaption b { color: var(--ink); }
-.figures { margin: 0; display: grid; gap: 0; min-width: 0; }
+.figures { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; min-width: 0; }
+.figure { grid-column: 1 / -1; align-content: start; }
+.figure.half { grid-column: auto; }
+.figure.half dd { font-size: clamp(34px, 3.2vw, 44px); }
+.figure dt b { display: block; color: var(--ink); font-weight: 800; font-size: 17px; margin-bottom: 2px; }
 .figure { padding: 18px 0 22px; border-top: 1px solid var(--hair); display: grid; gap: 4px; }
 .figure:first-child { border-top: 0; padding-top: 0; }
 .figure dd { margin: 0; font-weight: 800; font-size: clamp(44px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
@@ -381,11 +385,14 @@ footer b { color: var(--ink); display: block; margin-bottom: 2px; }
           </figcaption>
         </figure>
         <dl class="figures">
-          <div class="figure hi"><dt>Three models answering together, on signers it never saw, out of 250 signs</dt><dd><span>93.93<small>%</small></span></dd></div>
-          <div class="figure"><dt>F1 score of those three models, averaged over the 204 signs in that test (precision 94.58%, recall 93.94%)</dt><dd>93.97<small>%</small></dd></div>
-          <div class="figure"><dt>Right through the live app, with ASL Citizen clips played frame by frame</dt><dd>89.9<small>%</small></dd></div>
-          <div class="figure"><dt>Wrong in that same test; for the rest it says it is not sure</dt><dd>3.8<small>%</small></dd></div>
-          <div class="figure"><dt>Urdu letters in PSL, on the UAlpha40 test set (F1 89.8%)</dt><dd>90.7<small>%</small></dd></div>
+          <div class="figure hi"><dt><b>Accuracy</b>Three models answering together, on signers it never saw, out of 250 signs</dt><dd><span>93.93<small>%</small></span></dd></div>
+          <div class="figure"><dt><b>F1 score</b>Balance of precision and recall, averaged over the 204 signs in that test</dt><dd>93.97<small>%</small></dd></div>
+          <div class="figure half"><dt><b>Precision</b>When it names a sign, how often that sign is right</dt><dd>94.58<small>%</small></dd></div>
+          <div class="figure half"><dt><b>Recall</b>How often each sign is found when it is made</dt><dd>93.94<small>%</small></dd></div>
+          <div class="figure half"><dt><b>Live accuracy</b>Right through the live app, with ASL Citizen clips played frame by frame</dt><dd>89.9<small>%</small></dd></div>
+          <div class="figure half"><dt><b>Live errors</b>Wrong in that same test; for the rest it says it is not sure</dt><dd>3.8<small>%</small></dd></div>
+          <div class="figure half"><dt><b>PSL accuracy</b>Urdu letters in Pakistan Sign Language, UAlpha40 test set</dt><dd>90.7<small>%</small></dd></div>
+          <div class="figure half"><dt><b>PSL F1 score</b>The same letters, averaged over all 40</dt><dd>89.8<small>%</small></dd></div>
         </dl>
       </div>
     </div>
