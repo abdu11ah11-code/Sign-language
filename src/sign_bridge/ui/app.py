@@ -62,6 +62,7 @@ def main() -> None:
         page_title=f"{config.app.name} — Sign Translator",
         page_icon="👐",
         layout="wide",
+        initial_sidebar_state="collapsed",   # settings slide out from the left when opened
     )
 
     controls.init_state(config)
