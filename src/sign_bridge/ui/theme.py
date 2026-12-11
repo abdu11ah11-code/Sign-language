@@ -173,6 +173,16 @@ def inject_theme(high_contrast: bool = False, base_font_px: int = 18) -> None:
     @media (prefers-reduced-motion: reduce) {{
         * {{ animation:none !important; transition:none !important; }}
     }}
+    /* The settings sidebar starts closed; this button slides it open. */
+    [data-testid="stExpandSidebarButton"], [data-testid="collapsedControl"] button {{
+        display:inline-flex; align-items:center; gap:.45rem; width:auto; height:auto;
+        padding:.45rem .9rem .45rem .7rem; border:var(--rule) solid var(--ink);
+        border-radius:2px; background:var(--paper); color:var(--ink);
+        font-family:'Inter',sans-serif; font-size:.95rem; font-weight:600; }}
+    [data-testid="stExpandSidebarButton"]::after,
+    [data-testid="collapsedControl"] button::after {{ content:"Settings"; }}
+    [data-testid="stExpandSidebarButton"]:hover,
+    [data-testid="collapsedControl"] button:hover {{ background:var(--ink); color:var(--paper); }}
     </style>
     """
     st.markdown(css, unsafe_allow_html=True)

@@ -40,6 +40,15 @@ _START = ('<p class="actions"><a class="btn" href="#" data-start>Start signing</
           '<span class="hint">Opens the camera and the signing tabs.</span></p>')
 _START_CTA = '<a href="#" data-start>Start signing <em>Camera</em></a>'
 _START_JS = """
+// Inside the app the page sits in a frame whose address is the app's own: a plain "#results"
+// link would load the whole app into the frame. Scroll to the section instead.
+document.querySelectorAll('a[href^="#"]:not([data-start])').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const id = a.getAttribute("href").slice(1);
+  const target = id && id !== "top" ? document.getElementById(id) : null;
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  else window.scrollTo({ top: 0, behavior: "smooth" });
+}));
 document.querySelectorAll("[data-start]").forEach(a => a.addEventListener("click", e => {
   e.preventDefault();
   try { parent.document.querySelector(".st-key-start_signing button").click(); }

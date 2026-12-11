@@ -49,7 +49,7 @@ def test_app_page_points_to_start_signing_instead_of_itself() -> None:
 def test_numbers_on_the_page_are_the_measured_ones() -> None:
     page = landing.landing_page("web")
     for number in ("93.93", "79.58", "88.05", "91.60", "92.64", "92.79",
-                   "89.9", "3.8", "90.7"):
+                   "89.9", "3.8", "90.7", "93.97", "89.8"):
         assert number in page, number
     assert "73.27" not in page                            # only ASL Citizen scores are shown
 
