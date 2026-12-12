@@ -187,18 +187,17 @@ def _how_to_sign(slot: Any, config: AppConfig, language: str, context: str,
         return
     choices = [g for g in vocabulary if g in library] or library.glosses()
     with slot.container():
-        st.markdown('<div class="fg-label" style="margin-top:1rem">How to sign</div>',
-                    unsafe_allow_html=True)
+        st.markdown('<div class="fg-label">How to sign</div>', unsafe_allow_html=True)
+        gloss = st.selectbox("Sign", choices, key=f"{context}_howto_sign",
+                             format_func=display_name, label_visibility="collapsed")
         if library.has_depth:
-            top, mid, right, view = st.columns([2, 1, 1, 1])
+            mid, right, view = st.columns([1.15, 1, 0.85])
             solid = view.toggle("3D", value=True, key=f"{context}_howto_3d",
                                 help="A solid figure you can turn with the mouse. "
                                      "Off: the flat drawing.")
         else:
-            top, mid, right = st.columns([2, 1, 1])
+            mid, right = st.columns([1.3, 1])
             solid = False
-        gloss = top.selectbox("Sign", choices, key=f"{context}_howto_sign",
-                              format_func=display_name, label_visibility="collapsed")
         pace = mid.selectbox("Speed", ["Normal", "Slow", "Step"], key=f"{context}_howto_speed",
                              label_visibility="collapsed")
         mirror = right.toggle("Mirror", value=True, key=f"{context}_howto_mirror",
@@ -217,13 +216,13 @@ def _how_to_sign(slot: Any, config: AppConfig, language: str, context: str,
             # is escaped), so it is trusted HTML. st.iframe replaces the deprecated
             # components.v1.html; older Streamlit releases only have the latter.
             page = sign_3d_html(clip, speed=speed, mirror=mirror, frame=frame,
-                                height=420, title=title)
+                                height=440, title=title)
             if hasattr(st, "iframe"):
-                st.iframe(page, height=430)
+                st.iframe(page, height=450)
             else:
                 import streamlit.components.v1 as components
 
-                components.html(page, height=430)
+                components.html(page, height=450)
             from sign_bridge.ui.figure3d import find_touch
 
             touch = find_touch(clip)
@@ -408,7 +407,11 @@ def render(
     """
     language = st.session_state["language"]
     running = st.session_state["running"]
-    left, right = st.columns([1.35, 1], gap="large")
+    if context == "tab_sign":
+        left, howto_col, right = st.columns([1.25, 0.95, 1], gap="medium")
+    else:
+        left, right = st.columns([1.35, 1], gap="large")
+        howto_col = None
 
     with right:
         c1, c2, c3 = st.columns(3)
@@ -437,7 +440,7 @@ def render(
     with left:
         frame_slot = st.empty()
         caption_slot = st.empty()
-        howto_slot = st.empty()
+    howto_slot = howto_col.empty() if howto_col is not None else None
     with right:
         if context == "tab_sign":
             _my_signs_picker(pipeline, config, language, context)
@@ -454,7 +457,7 @@ def render(
         status=status_slot, audio=audio_slot,
     )
 
-    if context == "tab_sign":
+    if howto_slot is not None:
         _how_to_sign(howto_slot, config, language, context, pipeline.vocabulary)
 
     if not running:
