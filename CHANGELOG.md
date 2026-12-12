@@ -5,6 +5,13 @@
 > Anthropic), with the course instructor's permission. All reported results
 > come from runs performed and checked by the authors.
 
+## Unreleased — repository housekeeping
+
+- Added the MIT `LICENSE` file (already declared in `pyproject.toml`) and linked it from the README.
+- GitHub Actions CI runs `ruff check` and the 220-test `pytest` suite on every push and pull request.
+- Added `.editorconfig`; `.gitignore` now also covers coverage output and the phone server's access code.
+- CONTRIBUTING's test count is up to date.
+
 ## 0.17.8 — layout fixes, F1 scores, launcher
 
 - The settings sidebar starts closed; a **Settings** button at the top left slides it open.
