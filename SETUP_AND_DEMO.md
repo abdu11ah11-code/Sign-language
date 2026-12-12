@@ -28,7 +28,7 @@ use voice input, not at install.
 ## 2. Verify the install (no camera needed)
 
 ```bash
-pytest                    # 52 tests should pass
+pytest                    # all tests should pass (a few skip without optional packages)
 ruff check src tests      # clean
 mypy src                  # clean
 ```
@@ -42,9 +42,12 @@ Launch the UI even before training anything:
 sign-bridge
 ```
 
-Every tab renders in the Field Guide theme. The Sign→Speech tab will say
-"No trained model yet" and tell you exactly what to collect — that's expected
-on a fresh install.
+On Windows you can instead double-click `SignBridge.bat` in the project folder.
+
+The app opens on a welcome page; press **Start signing**. Settings (language, text size,
+voice, AI key) are in the sidebar, which starts closed: press **Settings** at the top left.
+On a fresh install the Sign→Speech tab will say "No trained model yet" and tell you exactly
+what to collect — that's expected.
 
 ---
 
