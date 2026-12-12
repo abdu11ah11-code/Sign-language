@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13212E">
+<meta name="color-scheme" content="light dark">
+<title>SignBridge</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1V4.5a1.5 1.5 0 0 1 3 0V12m0-1V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L3.3 15a1.6 1.6 0 0 1 2.4-2.1L8 15"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><path d="M9.5 13.5a2.5 2.5 0 0 1 4.6-1.4M14.5 13.5a2.5 2.5 0 0 1-4.6 1.4M14 10v2.2h-2.2M10 17v-2.2h2.2"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -6)"/></symbol>
+</svg>
+
+<div class="shell">
+  <nav class="rail" aria-label="Main">
+    <a class="brand" href="/" aria-label="SignBridge home">
+      <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">SignBridge</span>
+    </a>
+    <div class="rail-tabs" role="tablist" aria-label="Modes">
+      <button class="rail-tab" role="tab" data-tab="sign" aria-selected="true"><svg><use href="#i-hand"/></svg><span>Sign</span></button>
+      <button class="rail-tab" role="tab" data-tab="speak" aria-selected="false"><svg><use href="#i-voice"/></svg><span>Speak</span></button>
+      <button class="rail-tab" role="tab" data-tab="talk" aria-selected="false"><svg><use href="#i-talk"/></svg><span>Talk</span></button>
+    </div>
+    <div class="rail-foot">
+      <button class="rail-tab" id="open-phone" hidden><svg><use href="#i-phone"/></svg><span>On phone</span></button>
+      <button class="rail-tab" id="open-settings"><svg><use href="#i-gear"/></svg><span>Settings</span></button>
+    </div>
+  </nav>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="SignBridge home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">SignBridge</span></a>
+    <div class="lang-switch" role="radiogroup" aria-label="Sign language">
+      <button role="radio" data-lang="asl" aria-checked="true">ASL</button>
+      <button role="radio" data-lang="psl" aria-checked="false">PSL</button>
+    </div>
+    <button class="icon-btn" id="open-settings-m" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+  </header>
+
+  <main id="main">
+    <!-- ───────────── Sign → words ───────────── -->
+    <section class="view view-sign" id="view-sign" data-view="sign" aria-labelledby="t-sign">
+      <h1 class="sr-only" id="t-sign">Sign to speech</h1>
+      <div class="stage" id="stage">
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <div class="stage-top">
+          <span class="status" id="status" data-state="off"><i></i><span id="status-text">Camera off</span></span>
+          <div class="stage-tools">
+            <span class="lang-badge" id="lang-badge">ASL</span>
+            <button class="glass-btn" id="flip" aria-label="Switch camera" hidden><svg><use href="#i-flip"/></svg></button>
+          </div>
+        </div>
+        <div class="stage-empty" id="stage-empty">
+          <p class="stage-empty-title" id="empty-title">Sign to your camera</p>
+          <p class="stage-empty-text" id="empty-text">Stand back so your hands and shoulders are in view. Pause briefly between signs, and lower your hands to end a sentence.</p>
+          <button class="btn btn-caption" id="start-cam"><svg><use href="#i-play"/></svg>Start camera</button>
+        </div>
+        <div class="caption" id="caption" aria-hidden="true"><span id="caption-words"></span><span class="caption-live" id="caption-live"></span></div>
+      </div>
+
+      <div class="panel" id="sign-panel">
+        <div class="now" aria-live="polite" aria-atomic="true">
+          <p class="kicker">Now</p>
+          <p class="now-sign" id="now-sign">—</p>
+          <div class="meter" id="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+          <p class="now-alt" id="now-alt">Your signs appear here as you make them.</p>
+        </div>
+
+        <div class="sentence-block">
+          <div class="row-head">
+            <p class="kicker">Sentence</p>
+            <div class="row-actions">
+              <button class="chip-btn" id="undo-word" disabled><svg><use href="#i-undo"/></svg>Undo</button>
+              <button class="chip-btn" id="finish" disabled><svg><use href="#i-check"/></svg>Finish</button>
+            </div>
+          </div>
+          <ol class="words" id="words" aria-label="Signs in this sentence"></ol>
+          <p class="said" id="said" aria-live="polite"></p>
+          <div class="said-actions" id="said-actions" hidden>
+            <button class="btn btn-ink" id="speak-said"><svg><use href="#i-speaker"/></svg>Speak</button>
+            <button class="btn btn-quiet" id="copy-said"><svg><use href="#i-copy"/></svg>Copy</button>
+            <span class="said-source" id="said-source"></span>
+          </div>
+          <div class="alts" id="said-alts"></div>
+        </div>
+      </div>
+
+      <div class="dock dock-sign">
+        <button class="btn btn-ink btn-wide" id="toggle-cam"><svg><use href="#i-play"/></svg><span>Start camera</span></button>
+      </div>
+    </section>
+
+    <!-- ───────────── Words → sign ───────────── -->
+    <section class="view view-speak" id="view-speak" data-view="speak" aria-labelledby="t-speak" hidden>
+      <h1 class="sr-only" id="t-speak">Speech to sign</h1>
+      <div class="stage stage-signer" id="signer-stage">
+        <iframe id="signer" title="3D signer" loading="lazy"></iframe>
+        <div class="stage-empty" id="signer-empty">
+          <p class="stage-empty-title">Say something, and it is signed back</p>
+          <p class="stage-empty-text" id="signer-hint">Type or speak a sentence. The 3D signer performs every word it knows.</p>
+          <div class="suggest" id="suggest"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="kicker">You said</p>
+        <p class="heard" id="heard">Nothing yet.</p>
+        <p class="kicker">Signed as</p>
+        <ol class="words words-plan" id="plan"></ol>
+        <p class="note" id="plan-note"></p>
+        <div class="toggles">
+          <label class="switch"><input type="checkbox" id="slow"><span>Slow</span></label>
+          <label class="switch"><input type="checkbox" id="mirror"><span>Mirror</span></label>
+        </div>
+      </div>
+      <form class="dock composer" id="speak-form" autocomplete="off">
+        <button type="button" class="mic" id="mic" aria-label="Hold to speak" aria-pressed="false"><svg><use href="#i-voice"/></svg></button>
+        <label class="sr-only" for="speak-text">Sentence to sign</label>
+        <input id="speak-text" class="composer-input" placeholder="Type a sentence, e.g. My mother drinks water" maxlength="300" enterkeyhint="send">
+        <button class="send" aria-label="Sign it"><svg><use href="#i-send"/></svg></button>
+      </form>
+    </section>
+
+    <!-- ───────────── Conversation ───────────── -->
+    <section class="view view-talk" id="view-talk" data-view="talk" aria-labelledby="t-talk" hidden>
+      <h1 class="sr-only" id="t-talk">Conversation</h1>
+      <div class="talk-head">
+        <div class="pip" id="pip" aria-hidden="true"><canvas id="pip-canvas"></canvas><span id="pip-label">Camera off</span></div>
+        <div class="talk-intro">
+          <p class="talk-title">One screen, two people</p>
+          <p class="note">Signed sentences appear on the left and are spoken aloud. Spoken or typed replies appear on the right; tap one to see it signed.</p>
+          <button class="btn btn-quiet" id="talk-cam"><svg><use href="#i-hand"/></svg><span>Start camera</span></button>
+        </div>
+      </div>
+      <ol class="log" id="log" aria-live="polite"></ol>
+      <form class="dock composer" id="talk-form" autocomplete="off">
+        <button type="button" class="mic" id="talk-mic" aria-label="Hold to speak" aria-pressed="false"><svg><use href="#i-voice"/></svg></button>
+        <label class="sr-only" for="talk-text">Reply</label>
+        <input id="talk-text" class="composer-input" placeholder="Reply by voice or typing" maxlength="300" enterkeyhint="send">
+        <button class="send" aria-label="Send reply"><svg><use href="#i-send"/></svg></button>
+      </form>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="Modes">
+    <button role="tab" data-tab="sign" aria-selected="true"><svg><use href="#i-hand"/></svg><span>Sign</span></button>
+    <button role="tab" data-tab="speak" aria-selected="false"><svg><use href="#i-voice"/></svg><span>Speak</span></button>
+    <button role="tab" data-tab="talk" aria-selected="false"><svg><use href="#i-talk"/></svg><span>Talk</span></button>
+  </nav>
+</div>
+
+<!-- Sign overlay for replies in the conversation -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-head"><p id="sheet-title">Signed reply</p><button class="icon-btn" id="sheet-close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <iframe id="sheet-signer" title="3D signer"></iframe>
+  </div>
+</div>
+
+<dialog class="dialog" id="settings" aria-labelledby="settings-title">
+  <form method="dialog" class="dialog-body">
+    <div class="sheet-head"><h2 id="settings-title">Settings</h2><button class="icon-btn" value="close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <fieldset class="field">
+      <legend>Sign language</legend>
+      <div class="lang-switch lang-switch-lg" role="radiogroup" aria-label="Sign language">
+        <button type="button" role="radio" data-lang="asl" aria-checked="true">American (ASL)<small id="asl-info">250 signs</small></button>
+        <button type="button" role="radio" data-lang="psl" aria-checked="false">Pakistani (PSL)<small id="psl-info">40 Urdu letters</small></button>
+      </div>
+    </fieldset>
+    <fieldset class="field">
+      <legend>Reading</legend>
+      <label class="range">Text size <input type="range" id="text-size" min="16" max="24" step="1" value="18"><output id="text-size-out">18</output></label>
+      <label class="switch"><input type="checkbox" id="contrast"><span>High contrast</span></label>
+      <label class="switch"><input type="checkbox" id="theme-dark"><span>Dark theme</span></label>
+    </fieldset>
+    <fieldset class="field">
+      <legend>Voice</legend>
+      <label class="switch"><input type="checkbox" id="auto-speak" checked><span>Speak each finished sentence</span></label>
+      <label class="select">Voice <select id="voice"></select></label>
+    </fieldset>
+    <fieldset class="field">
+      <legend>Camera</legend>
+      <label class="switch"><input type="checkbox" id="show-points" checked><span>Show tracked points</span></label>
+      <label class="switch"><input type="checkbox" id="fast-mode"><span>Faster tracking (for older phones)</span></label>
+    </fieldset>
+    <fieldset class="field" id="ai-field" hidden>
+      <legend>AI sentences</legend>
+      <p class="note" id="ai-state">Signs are turned into an English sentence by an AI model. Without a key, the plain signs are used.</p>
+      <div class="key-row"><input type="password" id="ai-key" placeholder="Paste a Gemini API key" autocomplete="off"><button type="button" class="btn btn-ink" id="save-key">Save key</button></div>
+      <p class="note">Get a free key at aistudio.google.com/apikey. Only the sign words are sent, never video.</p>
+    </fieldset>
+    <p class="note fine">Prototype, not a certified interpreter. Everything except the AI sentence and the online font runs on your own computer.</p>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="phone" aria-labelledby="phone-title">
+  <form method="dialog" class="dialog-body">
+    <div class="sheet-head"><h2 id="phone-title">Open on your phone</h2><button class="icon-btn" value="close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <div class="qr-wrap"><div class="qr" id="qr"></div>
+      <div>
+        <p id="phone-text">Scan this with your phone camera. The phone uses its own camera; this laptop does the recognizing.</p>
+        <p class="link" id="phone-link"></p>
+        <p class="note" id="phone-note"></p>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/static/vendor/qrcode.js"></script>
+<script src="/static/app.js" type="module"></script>
+</body>
+</html>

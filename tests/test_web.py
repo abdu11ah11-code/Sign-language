@@ -1,0 +1,230 @@
+"""The phone/PC web app: frame format, access rules and the live WebSocket.
+
+A fake engine stands in for the trained models, so these tests need no
+TensorFlow, MediaPipe or camera.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
+
+import numpy as np
+import pytest
+
+from sign_bridge.capture.holistic import LIP_LANDMARK_INDICES, POSE_LANDMARK_INDICES, RAW_DIM
+from sign_bridge.web.engine import (
+    FRAME_BYTES,
+    BadFrame,
+    RecognizerSession,
+    decode_frame,
+    encode_frame,
+)
+
+STATIC = Path(__file__).resolve().parents[1] / "src" / "sign_bridge" / "web" / "static"
+
+
+# ── frame format ─────────────────────────────────────────────────────────────
+def test_frame_round_trip() -> None:
+    feats = np.linspace(0, 1, RAW_DIM, dtype=np.float32)
+    t, res = decode_frame(encode_frame(12.25, feats, left=False, right=True))
+    assert t == pytest.approx(12.25)
+    assert np.allclose(res.features, feats)
+    assert res.hands_visible and res.right_hand_visible and not res.left_hand_visible
+
+
+@pytest.mark.parametrize("data", [b"", b"x" * (FRAME_BYTES - 4),
+                                  np.full(FRAME_BYTES // 4, np.nan, "<f4").tobytes()])
+def test_bad_frames_are_refused(data: bytes) -> None:
+    with pytest.raises(BadFrame):
+        decode_frame(data)
+
+
+def test_browser_uses_the_same_landmark_layout() -> None:
+    """app.js must pick the same pose and lip points as capture/holistic.py."""
+    js = (STATIC / "app.js").read_text(encoding="utf-8")
+    pose = [int(v) for v in re.search(r"const POSE = \[([^\]]*)\]", js).group(1).split(",")]
+    lips = [int(v) for v in re.search(r"const LIPS = \[([^\]]*)\]", js, re.S).group(1).split(",")]
+    assert tuple(pose) == POSE_LANDMARK_INDICES
+    assert tuple(lips) == LIP_LANDMARK_INDICES
+    assert "selfieMode: true" in js            # flipped like the desktop webcam
+
+
+# ── fake engine ──────────────────────────────────────────────────────────────
+class _Builder:
+    current_word = ""
+    pending_sentence = ""
+    last_tokens: list[str] = []
+
+
+class _Pipeline:
+    """Locks the sign DOG on the 3rd frame with hands, ends the sentence when hands drop."""
+
+    mode = "segment"
+
+    def __init__(self) -> None:
+        self.builder = _Builder()
+        self.n = 0
+
+    def process_frame(self, result: Any, now: float) -> Any:
+        self.n += 1
+        locked = "DOG" if self.n == 3 else None
+        sentence = "DOG" if (not result.hands_visible and self.n > 3) else None
+        return SimpleNamespace(
+            hands_visible=result.hands_visible, phase="signing" if result.hands_visible else "idle",
+            current_sign=locked, confidence=0.9 if locked else 0.0, unsure=False, live_sign=None,
+            top_predictions=(("DOG", 0.9),) if locked else (), current_word="",
+            pending_sentence="", locked_sign=locked, finalized_sentence=sentence)
+
+    def force_end_sentence(self) -> str:
+        return "DOG"
+
+    def reset(self) -> None:
+        self.n = 0
+
+
+class FakeEngine:
+    def __init__(self, tmp: Path) -> None:
+        self.cfg = SimpleNamespace(resolve=lambda p: tmp / p, ai=SimpleNamespace(provider="gemini"))
+        self.saved: list[str] = []
+
+    def model_status(self, lang: str) -> dict[str, Any]:
+        return {"ready": True, "signs": 250, "models": 3, "error": None}
+
+    def model(self, lang: str) -> Any:
+        return SimpleNamespace(labels=["DOG"] * 250, count=3)
+
+    def new_session(self, lang: str) -> RecognizerSession:
+        return RecognizerSession(_Pipeline(), lang)
+
+    def signer_ready(self, lang: str) -> bool:
+        return True
+
+    def library(self, lang: str) -> list[str]:
+        return ["DOG"]
+
+    def sample_signs(self, lang: str, n: int = 24) -> list[str]:
+        return ["DOG"]
+
+    def ai_ready(self) -> bool:
+        return False
+
+    def compose(self, signs: list[str], lang: str) -> dict[str, Any]:
+        return {"signs": signs, "sentences": [" ".join(signs).capitalize() + "."],
+                "source": "plain", "error": None}
+
+    def plan(self, text: str, lang: str) -> dict[str, Any]:
+        return {"words": [{"word": text, "sign": "DOG"}], "playable": 1, "missing": [], "known": 1}
+
+    def sign_page(self, text: str, lang: str, slow: bool, mirror: bool, height: int) -> str:
+        return f"<!doctype html><p>{text}</p>"
+
+    def save_key(self, key: str) -> None:
+        self.saved.append(key)
+
+
+@pytest.fixture()
+def server(tmp_path: Path) -> Any:
+    pytest.importorskip("httpx")
+    from sign_bridge.web.server import Share, create_app
+
+    engine = FakeEngine(tmp_path)
+    share = Share("secret-code-123456789", 8765)
+    return engine, share, create_app(engine, share)
+
+
+def _client(app: Any, host: str) -> Any:
+    from starlette.testclient import TestClient
+
+    return TestClient(app, client=(host, 50000))
+
+
+# ── access ───────────────────────────────────────────────────────────────────
+def test_laptop_opens_the_app_without_a_code(server: Any) -> None:
+    _, _, app = server
+    with _client(app, "127.0.0.1") as c:
+        assert c.get("/").status_code == 200
+        assert c.get("/api/status").json()["local"] is True
+
+
+def test_phone_needs_the_code_then_keeps_it(server: Any) -> None:
+    _, share, app = server
+    with _client(app, "192.168.1.20") as c:
+        assert c.get("/api/status").status_code == 403
+        r = c.get(f"/?k={share.token}", follow_redirects=False)
+        assert r.status_code == 303 and "sb_access" in r.headers["set-cookie"]
+        c.cookies.set("sb_access", share.token)
+        status = c.get("/api/status").json()
+        assert status["local"] is False and status["models"]["asl"]["ready"]
+
+
+def test_tunnel_traffic_is_not_treated_as_the_laptop(server: Any) -> None:
+    _, _, app = server
+    with _client(app, "127.0.0.1") as c:
+        r = c.get("/api/status", headers={"cf-connecting-ip": "8.8.8.8"})
+        assert r.status_code == 403
+        assert c.post("/api/key", json={"key": "abcdefghijk"},
+                      headers={"cf-ray": "x"}).status_code == 403
+
+
+def test_only_the_laptop_can_save_the_ai_key(server: Any) -> None:
+    engine, _, app = server
+    with _client(app, "127.0.0.1") as c:
+        assert c.post("/api/key", json={"key": "AIza-test-key"}).json()["ok"] is True
+    assert engine.saved == ["AIza-test-key"]
+
+
+def test_vendor_route_only_serves_mediapipe_files(server: Any) -> None:
+    _, _, app = server
+    with _client(app, "127.0.0.1") as c:
+        assert c.get("/vendor/holistic/..%2Fsecrets.toml").status_code == 404
+        assert c.get("/vendor/holistic/evil.js").status_code == 404
+
+
+# ── the API ──────────────────────────────────────────────────────────────────
+def test_compose_plan_and_signer(server: Any) -> None:
+    _, _, app = server
+    with _client(app, "127.0.0.1") as c:
+        reply = c.post("/api/compose", json={"signs": ["DOG"], "lang": "asl"}).json()
+        assert reply["sentences"] == ["Dog."]
+        assert c.get("/api/plan", params={"text": "dog"}).json()["playable"] == 1
+        assert "<p>dog</p>" in c.get("/api/signer", params={"text": "dog"}).text
+
+
+def test_websocket_streams_signs_and_sentences(server: Any) -> None:
+    _, share, app = server
+    hands = np.full(RAW_DIM, 0.5, np.float32)
+    with _client(app, "127.0.0.1") as c, c.websocket_connect("/ws?lang=asl") as ws:
+        assert ws.receive_json()["type"] == "loading"
+        ready = ws.receive_json()
+        assert ready["type"] == "ready" and ready["models"] == 3
+        for i in range(3):
+            ws.send_bytes(encode_frame(i / 10, hands, True, True))
+        msgs = [json.loads(ws.receive_text()) for _ in range(2)]
+        assert msgs[-1]["event"] == "sign" and msgs[-1]["locked"] == "DOG"
+        ws.send_bytes(encode_frame(0.4, np.zeros(RAW_DIM, np.float32), False, False))
+        end = json.loads(ws.receive_text())
+        assert end["event"] == "sentence" and end["sentence"] == "DOG"
+        ws.send_text(json.dumps({"cmd": "ping"}))
+        assert json.loads(ws.receive_text())["type"] == "pong"
+
+
+def test_websocket_refuses_strangers(server: Any) -> None:
+    from starlette.websockets import WebSocketDisconnect
+
+    _, _, app = server
+    with (_client(app, "10.0.0.5") as c, pytest.raises(WebSocketDisconnect),
+          c.websocket_connect("/ws") as ws):
+        ws.receive_json()
+
+
+def test_share_links_carry_the_code(server: Any) -> None:
+    _, share, _ = server
+    share.lan_ip = "192.168.1.9"
+    assert share.links()["phone"] == f"http://192.168.1.9:8765/?k={share.token}"
+    share.tunnel_url = "https://abc.trycloudflare.com"
+    links = share.links()
+    assert links["secure"] and links["phone"].startswith("https://abc.trycloudflare.com/?k=")
