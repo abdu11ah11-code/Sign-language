@@ -310,10 +310,21 @@ The animations are derived from the competition data, so
    test clips, B + C + D is right 89.9% of the time and wrong 3.8% (the rest "not
    sure"), taking about 24 ms a guess for the three models (measured on a cloud CPU, not on the project laptop).
 
+   Other scores for B + C + D on the same ASL Citizen test (2,703 clips, 204 of the 250 signs
+   occur in it; macro scores average those 204 signs equally):
+
+   | top-5 | macro F1 | macro precision | macro recall |
+   |---|---|---|---|
+   | 99.15% | **93.97%** | 94.58% | 93.94% |
+
+   Reproduce them with `sign-score-aslcitizen` (needs the ASL Citizen import and
+   `sign-check-aslcitizen` first).
+
 ### Landing page (v0.17)
 
+On Windows, double-click `SignBridge.bat` to start the app (it uses the project's `.venv`).
 The app opens on a welcome page; press **Start signing** to go in, and **Home page** in the
-sidebar to come back. The same page is live at
+sidebar to come back. The sidebar starts closed: press **Settings** at the top left to open it. The same page is live at
 **https://abdu11ah11-code.github.io/Sign-language/**, published from `docs/` (GitHub: Settings →
 Pages → Source: `main`, folder `/docs`). After editing `src/sign_bridge/ui/landing.html`, rebuild the
 public copy with `python -m sign_bridge.ui.landing docs/index.html`.
