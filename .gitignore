@@ -35,3 +35,8 @@ assets/sign_videos/*/letters/*.mp4
 
 # Stale pre-0.2 copy of the project kept locally for reference
 /sign_bridge/
+
+# Test coverage output
+.coverage
+coverage.xml
+htmlcov/
