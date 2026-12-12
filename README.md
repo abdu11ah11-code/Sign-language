@@ -513,5 +513,5 @@ performed.
 
 ## License
 
-MIT. Note that sign-video assets you record and any third-party datasets you
+MIT — see [LICENSE](LICENSE). Note that sign-video assets you record and any third-party datasets you
 add carry their own licenses and community norms — respect them.
