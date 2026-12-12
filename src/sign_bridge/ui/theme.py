@@ -60,7 +60,7 @@ def inject_theme(high_contrast: bool = False, base_font_px: int = 18) -> None:
     .stApp {{ background:var(--paper); color:var(--ink);
         font-family:'Inter',sans-serif; font-size:var(--base); }}
     .main .block-container, [data-testid="stMainBlockContainer"] {{
-        max-width:1180px; padding-top:3.6rem; }}
+        max-width:1640px; padding-top:3.6rem; }}
 
     /* Masthead */
     .fg-masthead {{ display:flex; align-items:baseline; justify-content:space-between;
