@@ -6,6 +6,8 @@ typed or spoken language back into sign (text/voice → sign-video sequence).
 It supports both **American Sign Language (ASL)** and the severely
 under-resourced **Pakistan Sign Language (PSL)** in a single tool.
 
+[![CI](https://github.com/abdu11ah11-code/Sign-language/actions/workflows/ci.yml/badge.svg)](https://github.com/abdu11ah11-code/Sign-language/actions/workflows/ci.yml)
+
 **Project page:** https://abdu11ah11-code.github.io/Sign-language/
 
 > **Status: research prototype.** SignBridge is not a certified interpreter
