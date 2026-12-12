@@ -89,3 +89,22 @@ def test_both_pages_have_the_theme_switch() -> None:
         assert 'id="theme"' in page and 'localStorage.getItem("signbridge-theme")' in page
         # both palettes exist, and the switch sets the attribute they key on
         assert ':root[data-theme="dark"]' in page and "root.dataset.theme = next" in page
+
+
+def test_app_page_section_links_scroll_instead_of_reloading_the_app() -> None:
+    """Inside the app the page sits in a frame whose address is the app's own, so a bare
+    "#results" link would load the whole app into the frame; the app page scrolls instead."""
+    page = landing.landing_page("app")
+    links = set(re.findall(r'href="#([a-z]+)"', page))
+    assert {"method", "results", "limits"} <= links
+    for section in links - {"top"}:
+        assert f'id="{section}"' in page, section
+    assert 'a[href^="#"]:not([data-start])' in page and "preventDefault" in page
+    assert "scrollIntoView" in page
+
+
+def test_results_name_every_score() -> None:
+    page = landing.landing_page("web")
+    for name in ("Accuracy", "F1 score", "Precision", "Recall", "Live accuracy",
+                 "Live errors", "PSL accuracy", "PSL F1 score"):
+        assert f"<b>{name}</b>" in page, name
