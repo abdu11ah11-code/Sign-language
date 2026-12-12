@@ -5,6 +5,19 @@
 > Anthropic), with the course instructor's permission. All reported results
 > come from runs performed and checked by the authors.
 
+## 0.17.8 — layout fixes, F1 scores, launcher
+
+- The settings sidebar starts closed; a **Settings** button at the top left slides it open.
+- On the welcome page inside the app, **How it works**, **Results** and **Limits** scroll to
+  their section. Before, the links loaded the whole app into the page's frame.
+- Sign → Speech: **How to sign** has its own column between the camera and the readout, so
+  the 3D signer is fully on screen; the page can use up to 1640 px of a wide screen.
+- Results page: every score is named. New, measured on the ASL Citizen test (2,703 clips,
+  11 unseen signers, 204 signs): macro F1 **93.97%**, precision 94.58%, recall 93.94% for
+  runs B + C + D; PSL letters macro F1 89.8%.
+- `sign-score-aslcitizen` reproduces those numbers from the ASL Citizen import.
+- `SignBridge.bat` starts the app with a double-click on Windows.
+
 ## 0.17.7 — link preview and tab icon
 
 - The landing page now has a tab icon (the signer's head over a caption bar, in the page's
