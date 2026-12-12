@@ -51,6 +51,7 @@ sign-eval    = "sign_bridge.models.evaluator:main"
 sign-import  = "sign_bridge.data.importer:main"
 sign-import-aslcitizen = "sign_bridge.data.asl_citizen:main"
 sign-check-aslcitizen = "sign_bridge.data.asl_citizen_check:main"
+sign-score-aslcitizen = "sign_bridge.models.score_aslcitizen:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
