@@ -190,6 +190,7 @@ class HandPhotoReader:
         )
 
     def close(self) -> None:
+        """Release the MediaPipe Hands detector."""
         self._hands.close()
 
     def _detect(self, rgb: NDArray) -> NDArray | None:
@@ -309,6 +310,7 @@ class LabelReport:
     sources: set[str] = field(default_factory=set)
 
     def as_dict(self) -> dict[str, Any]:
+        """The counts as a JSON-ready dict, with sources sorted."""
         d = {k: v for k, v in self.__dict__.items() if k != "sources"}
         d["sources"] = sorted(self.sources)
         return d

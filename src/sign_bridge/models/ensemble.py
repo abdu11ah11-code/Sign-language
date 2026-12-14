@@ -24,6 +24,7 @@ class IdentityScaler:
     """A scaler that leaves the input as it is (the members scale for themselves)."""
 
     def transform(self, x: NDArray) -> NDArray:
+        """Return x unchanged."""
         return x
 
 
