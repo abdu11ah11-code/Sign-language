@@ -140,6 +140,8 @@ class AugmentationSection(_Strict):
 
 
 class InferenceSection(_Strict):
+    """``inference:`` live prediction cadence, confidence gates and sign segmentation."""
+
     predict_every_n_frames: int = Field(5, ge=1)
     confidence_threshold: float = Field(0.80, ge=0, le=1)
     lock_frames: int = Field(10, ge=1)
@@ -164,6 +166,8 @@ class InferenceSection(_Strict):
 
 
 class CollectorSection(_Strict):
+    """``collector:`` how many clips to record per label and how long each one is."""
+
     samples_per_label: int = Field(50, ge=1)
     clip_seconds: float = Field(2.0, gt=0)
     countdown_seconds: int = Field(3, ge=0)
@@ -171,17 +175,23 @@ class CollectorSection(_Strict):
 
 
 class SttSection(_Strict):
+    """``stt:`` Whisper model size and spoken language for speech-to-text."""
+
     whisper_model: Literal["tiny", "base", "small", "medium"] = "base"
     language: str = "en"
 
 
 class TtsSection(_Strict):
+    """``tts:`` text-to-speech engine and its language or speaking rate."""
+
     engine: Literal["gtts", "pyttsx3"] = "gtts"
     gtts_lang: str = "en"
     pyttsx3_rate: int = Field(170, ge=80, le=400)
 
 
 class UiSection(_Strict):
+    """``ui:`` theme, font size, contrast and on-screen readouts."""
+
     theme: str = "field_guide"
     high_contrast_default: bool = False
     base_font_px: int = Field(18, ge=12, le=32)
