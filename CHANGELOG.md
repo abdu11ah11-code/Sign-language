@@ -11,6 +11,7 @@
 - GitHub Actions CI runs `ruff check` and the 220-test `pytest` suite on every push and pull request.
 - Added `.editorconfig`; `.gitignore` now also covers coverage output and the phone server's access code.
 - CONTRIBUTING's test count is up to date.
+- Added docstrings to every subpackage, every config section and several small public helpers.
 
 ## 0.17.8 — layout fixes, F1 scores, launcher
 
