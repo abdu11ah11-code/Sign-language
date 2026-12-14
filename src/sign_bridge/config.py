@@ -78,6 +78,8 @@ class LandmarksSection(_Strict):
 
 
 class TransformerSection(_Strict):
+    """``model.transformer:`` size of the plain Transformer classifier."""
+
     d_model: int = Field(96, ge=8)
     num_heads: int = Field(4, ge=1)
     ff_dim: int = Field(192, ge=8)
@@ -85,6 +87,8 @@ class TransformerSection(_Strict):
 
 
 class ConvTransformerSection(_Strict):
+    """``model.conv_transformer:`` size and regularisation of the Conv-Transformer."""
+
     dim: int = Field(192, ge=8)
     kernel_size: int = Field(17, ge=3)
     num_stacks: int = Field(2, ge=1)
@@ -98,6 +102,8 @@ class ConvTransformerSection(_Strict):
 
 
 class ModelSection(_Strict):
+    """``model:`` which architecture to train and its LSTM/dense layer sizes."""
+
     architecture: Architecture = "lstm"
     lstm_units: tuple[int, ...] = (128, 64)
     dense_units: int = Field(64, ge=4)
@@ -107,6 +113,8 @@ class ModelSection(_Strict):
 
 
 class TrainingSection(_Strict):
+    """``training:`` batch size, epochs, splits, early stopping and LR schedule."""
+
     batch_size: int = Field(32, ge=1)
     epochs: int = Field(120, ge=1)
     learning_rate: float = Field(1e-3, gt=0)
@@ -122,6 +130,8 @@ class TrainingSection(_Strict):
 
 
 class AugmentationSection(_Strict):
+    """``augmentation:`` random rotation, scale, mirroring and time jitter."""
+
     rotation_deg: float = Field(15.0, ge=0)
     scale_pct: float = Field(10.0, ge=0)
     mirror: bool = True
