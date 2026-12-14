@@ -32,12 +32,16 @@ class _Strict(BaseModel):
 
 
 class AppSection(_Strict):
+    """``app:`` display name, version string and the default sign language."""
+
     name: str = "SignBridge"
     version: str = "0.7.1"
     default_language: Language = "asl"
 
 
 class PathsSection(_Strict):
+    """``paths:`` where data, trained models, sign videos, recordings and logs live."""
+
     data_dir: Path = Path("data")
     models_dir: Path = Path("models")
     video_dir: Path = Path("assets/sign_videos")
@@ -46,6 +50,8 @@ class PathsSection(_Strict):
 
 
 class CaptureSection(_Strict):
+    """``capture:`` webcam index, frame size, target frame rate and mirroring."""
+
     camera_index: int = Field(0, ge=0)
     frame_width: int = Field(640, ge=160)
     frame_height: int = Field(480, ge=120)
@@ -54,12 +60,16 @@ class CaptureSection(_Strict):
 
 
 class AudioSection(_Strict):
+    """``audio:`` microphone sample rate, channel count and recording time limit."""
+
     sample_rate: int = Field(16_000, ge=8_000)
     channels: int = Field(1, ge=1, le=2)
     max_record_seconds: float = Field(15.0, gt=0)
 
 
 class LandmarksSection(_Strict):
+    """``landmarks:`` window length, feature size and MediaPipe Holistic thresholds."""
+
     window_size: int = Field(30, ge=5)
     feature_dim: int = Field(162, ge=6)
     min_detection_confidence: float = Field(0.5, ge=0, le=1)
