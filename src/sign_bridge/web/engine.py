@@ -108,6 +108,7 @@ class LoadedModel:
 
     @property
     def count(self) -> int:
+        """Number of ensemble members (1 for a single model)."""
         return len(self.model) if hasattr(self.model, "__len__") else 1
 
 
@@ -202,6 +203,7 @@ class Engine:
 
     # ── sentences ────────────────────────────────────────────────────────
     def secrets_path(self) -> Path:
+        """Where the AI provider's API key is stored."""
         return self.cfg.resolve(Path(self.cfg.ai.secrets_file))
 
     def writer(self, language: str) -> Any:
@@ -234,6 +236,7 @@ class Engine:
         self._writers.clear()
 
     def ai_ready(self) -> bool:
+        """True when the AI sentence writer has a usable API key."""
         return bool(self.writer("asl").available)
 
     # ── speech → text ────────────────────────────────────────────────────
@@ -266,6 +269,7 @@ class Engine:
         return self._libraries[language]
 
     def signer_ready(self, language: str) -> bool:
+        """True when the 3D signer can play signs (library with depth and a person model)."""
         from sign_bridge.ui.figure3d import person_model
 
         lib = self.library(language)
@@ -332,6 +336,7 @@ class RecognizerSession:
                 "word": b.current_word, "pending": b.pending_sentence}
 
     def reset(self) -> None:
+        """Forget the current sign, word and sentence."""
         self.pipeline.reset()
         self._last = None
 
