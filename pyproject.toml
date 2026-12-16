@@ -41,6 +41,12 @@ dependencies = [
     "matplotlib>=3.8",
 ]
 
+[project.urls]
+Homepage = "https://github.com/abdu11ah11-code/sign-language"
+Repository = "https://github.com/abdu11ah11-code/sign-language"
+Issues = "https://github.com/abdu11ah11-code/sign-language/issues"
+Changelog = "https://github.com/abdu11ah11-code/sign-language/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
