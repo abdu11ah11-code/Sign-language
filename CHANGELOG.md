@@ -12,6 +12,9 @@
 - Added `.editorconfig`; `.gitignore` now also covers coverage output and the phone server's access code.
 - CONTRIBUTING's test count is up to date.
 - Added docstrings to every subpackage, every config section and several small public helpers.
+- `with`-block and `len()`/`in` methods on the camera, tracker, clip and library classes are documented.
+- `pyproject.toml` lists classifiers and project URLs; the README has a table of contents.
+- CI cancels superseded runs and has job timeouts.
 
 ## 0.17.8 — layout fixes, F1 scores, launcher
 
