@@ -201,7 +201,9 @@ class HolisticTracker:
         self._holistic.close()
 
     def __enter__(self) -> HolisticTracker:
+        """Use the tracker in a ``with`` block; it is closed on exit."""
         return self
 
     def __exit__(self, *exc: object) -> None:
+        """Close the MediaPipe graph."""
         self.close()
