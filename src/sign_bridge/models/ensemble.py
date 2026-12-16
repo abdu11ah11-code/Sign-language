@@ -55,6 +55,7 @@ class AveragedModel:
         self.input_shape = next(iter(shapes))
 
     def __len__(self) -> int:
+        """Number of member models."""
         return len(self._members)
 
     def _scaled(self, x: NDArray, scaler: Any) -> NDArray:
