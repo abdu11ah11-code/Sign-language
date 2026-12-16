@@ -633,6 +633,7 @@ class TrainingClips:
     glosses: list[str]
 
     def __len__(self) -> int:
+        """Number of clips."""
         return len(self.labels)
 
 
