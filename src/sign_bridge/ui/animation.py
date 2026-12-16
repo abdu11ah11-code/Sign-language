@@ -158,9 +158,11 @@ class SignLibrary:
         self.source = source
 
     def __len__(self) -> int:
+        """Number of sign clips in the library."""
         return len(self._clips)
 
     def __contains__(self, gloss: object) -> bool:
+        """True if ``gloss`` has a clip (case-insensitive, surrounding spaces ignored)."""
         return isinstance(gloss, str) and gloss.strip().upper() in self._clips
 
     def get(self, gloss: str) -> SignClip | None:
