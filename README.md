@@ -15,6 +15,23 @@ under-resourced **Pakistan Sign Language (PSL)** in a single tool.
 
 ---
 
+## Contents
+
+- [Why this exists](#why-this-exists)
+- [What it does](#what-it-does)
+- [Architecture](#architecture)
+- [Setup](#setup)
+- [Quick start](#quick-start)
+- [The CLI workflow in detail](#the-cli-workflow-in-detail)
+- [Accessibility](#accessibility)
+- [PSL vocabulary & the novel contribution](#psl-vocabulary--the-novel-contribution)
+- [Ethics & responsible use](#ethics--responsible-use)
+- [Limitations](#limitations)
+- [Citations](#citations)
+- [Contributing](#contributing)
+- [AI assistance](#ai-assistance)
+- [License](#license)
+
 ## Why this exists
 
 Hearing loss is one of the largest and least-served disability burdens in
