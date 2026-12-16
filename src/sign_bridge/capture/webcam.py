@@ -165,6 +165,7 @@ class ThreadedCamera:
         log.info("camera_released", index=self._index)
 
     def __enter__(self) -> ThreadedCamera:
+        """Start the capture thread (if not running) and return the camera."""
         return self if self._thread is not None else self.start()
 
     def __exit__(
@@ -173,4 +174,5 @@ class ThreadedCamera:
         exc: BaseException | None,
         tb: TracebackType | None,
     ) -> None:
+        """Stop the capture thread and release the device."""
         self.release()
