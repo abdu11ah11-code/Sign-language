@@ -8,13 +8,16 @@
 ## Unreleased — repository housekeeping
 
 - Added the MIT `LICENSE` file (already declared in `pyproject.toml`) and linked it from the README.
-- GitHub Actions CI runs `ruff check` and the 220-test `pytest` suite on every push and pull request.
+- GitHub Actions CI runs `ruff check` and the 242-test `pytest` suite on every push and pull request.
 - Added `.editorconfig`; `.gitignore` now also covers coverage output and the phone server's access code.
 - CONTRIBUTING's test count is up to date.
 - Added docstrings to every subpackage, every config section and several small public helpers.
 - `with`-block and `len()`/`in` methods on the camera, tracker, clip and library classes are documented.
 - `pyproject.toml` lists classifiers and project URLs; the README has a table of contents.
 - CI cancels superseded runs and has job timeouts.
+- `urdu_for` now finds words given in label form (`THANK_YOU`), not only the lexicon form (`THANK YOU`).
+- New tests for augmentation, the ASL/PSL lexicons and the phone tunnel helpers.
+- CI jobs get read-only repository access.
 
 ## 0.17.8 — layout fixes, F1 scores, launcher
 
