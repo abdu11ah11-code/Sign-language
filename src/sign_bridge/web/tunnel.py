@@ -84,6 +84,7 @@ class Tunnel:
         return self.url
 
     def _read(self) -> None:
+        """Read cloudflared's log until the link appears or the program exits."""
         assert self._proc is not None and self._proc.stdout is not None
         for line in self._proc.stdout:
             if self.url is None:
@@ -97,5 +98,6 @@ class Tunnel:
         self._ready.set()
 
     def stop(self) -> None:
+        """Close the tunnel if it is still running (safe to call twice)."""
         if self._proc and self._proc.poll() is None:
             self._proc.terminate()
