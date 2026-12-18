@@ -92,8 +92,12 @@ def known_signs() -> set[str]:
 
 
 def urdu_for(gloss: str) -> str | None:
-    """Return the Urdu transliteration for a gloss, if known."""
-    entry = PSL_WORDS.get(gloss.upper())
+    """Return the Urdu transliteration for a gloss, if known.
+
+    Accepts both the lexicon form (``"THANK YOU"``) and the label form used
+    for class names and folders (``"THANK_YOU"``).
+    """
+    entry = PSL_WORDS.get(gloss.strip().upper().replace("_", " "))
     return entry.urdu if entry else None
 
 
