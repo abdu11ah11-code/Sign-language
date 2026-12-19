@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+# Jobs only read the repository.
+permissions:
+  contents: read
+
 # A newer push to the same branch or PR cancels the run still in progress.
 concurrency:
   group: ci-${{ github.ref }}
@@ -16,6 +20,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -27,6 +33,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -35,6 +43,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libportaudio2 libsndfile1 ffmpeg
       - name: Install (CPU-only PyTorch keeps the download small)
         run: |
+          # PyPI no longer serves mediapipe 0.10.14 for Linux; 0.10.21 is the last
+          # release that still has mp.solutions.holistic, so CI pins that instead.
+          sed -i 's/"mediapipe==0.10.14"/"mediapipe==0.10.21"/' pyproject.toml
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev]"
       - run: pytest
