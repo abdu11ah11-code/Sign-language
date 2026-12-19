@@ -43,6 +43,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libportaudio2 libsndfile1 ffmpeg
       - name: Install (CPU-only PyTorch keeps the download small)
         run: |
+          # PyPI no longer serves mediapipe 0.10.14 for Linux; 0.10.21 is the last
+          # release that still has mp.solutions.holistic, so CI pins that instead.
+          sed -i 's/"mediapipe==0.10.14"/"mediapipe==0.10.21"/' pyproject.toml
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev]"
       - run: pytest
