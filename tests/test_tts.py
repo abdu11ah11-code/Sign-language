@@ -45,3 +45,25 @@ def test_gtts_returns_mp3_and_switches_to_urdu_voice(fake_gtts: type[_FakeGTTS])
     assert tts.to_mp3_bytes("hello") == b"mp3"
     assert tts.to_mp3_bytes("سلام") == b"mp3"
     assert fake_gtts.langs == ["en", "ur"]
+
+
+def test_gtts_errors_return_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    def broken(text: str, lang: str) -> None:
+        raise ConnectionError("offline")
+
+    monkeypatch.setitem(sys.modules, "gtts", types.SimpleNamespace(gTTS=broken))
+    assert TextToSpeech().to_mp3_bytes("hello") is None
+
+
+def test_speak_blocking_reports_process_failures(monkeypatch: pytest.MonkeyPatch) -> None:
+    def failed(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+        return subprocess.CompletedProcess(args, 1, "", "no voice installed")
+
+    def hung(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+        raise subprocess.TimeoutExpired("python", 1)
+
+    tts = TextToSpeech(engine="pyttsx3")
+    monkeypatch.setattr(subprocess, "run", failed)
+    assert tts.speak_blocking("hello") is False
+    monkeypatch.setattr(subprocess, "run", hung)
+    assert tts.speak_blocking("hello") is False
