@@ -295,7 +295,7 @@ def test_holistic_error_names_the_fix(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(ac, "_holistic", REAL_HOLISTIC)    # undo the autouse stand-in
     fake = types.SimpleNamespace(__version__="1.2.3", solutions=types.SimpleNamespace())
     monkeypatch.setitem(__import__("sys").modules, "mediapipe", fake)
-    with pytest.raises(RuntimeError, match="mediapipe==0.10.14"):
+    with pytest.raises(RuntimeError, match=r"mediapipe==0\.10\.14"):
         ac._holistic()
 
 

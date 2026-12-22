@@ -69,6 +69,7 @@ class Share:
         self.lan_ip = lan_address()
 
     def links(self) -> dict[str, Any]:
+        """Links for the share panel; the phone link prefers the HTTPS tunnel over Wi-Fi."""
         lan = f"http://{self.lan_ip}:{self.port}" if self.lan_ip else None
         best = self.tunnel_url or lan
         return {

@@ -63,7 +63,7 @@ def test_unknown_mode_and_broken_template_are_refused(
     text = landing.TEMPLATE.read_text(encoding="utf-8").replace('fetch("person.glb")', "x")
     broken.write_text(text, encoding="utf-8")
     monkeypatch.setattr(landing, "TEMPLATE", broken)
-    with pytest.raises(ValueError, match="person.glb"):
+    with pytest.raises(ValueError, match=r"person\.glb"):
         landing.landing_page("app")
 
 
