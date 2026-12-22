@@ -36,3 +36,17 @@ def test_config_is_frozen() -> None:
     cfg = AppConfig()
     with pytest.raises(ValidationError):
         cfg.ui.show_fps = False  # type: ignore[misc]
+
+
+def test_env_variable_points_at_config_and_resolves_paths(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg_path = _write(tmp_path, "paths:\n  models_dir: trained\n")
+    monkeypatch.setenv("SIGN_BRIDGE_CONFIG", str(cfg_path))
+    load_config.cache_clear()
+    try:
+        cfg = load_config()
+        assert cfg.paths.models_dir == Path("trained")
+        assert cfg.resolve(cfg.paths.models_dir) == (tmp_path / "trained").resolve()
+    finally:
+        load_config.cache_clear()
