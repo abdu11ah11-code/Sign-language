@@ -116,7 +116,7 @@ def test_untracked_parts_are_not_drawn() -> None:
 def test_no_zero_coordinates_leak_into_drawn_hand() -> None:
     """An untracked point must never pull a drawn line to the corner."""
     svg = sign_svg(_clip(left_hand=False), mirror=False)
-    hand_lines = [m for m in re.findall(r'<polyline class="sa-hand"[^>]*points="([^"]*)"', svg)]
+    hand_lines = re.findall(r'<polyline class="sa-hand"[^>]*points="([^"]*)"', svg)
     assert hand_lines
     for points in hand_lines:
         assert "0.0,0.0" not in points
