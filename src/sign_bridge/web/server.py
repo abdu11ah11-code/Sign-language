@@ -19,7 +19,8 @@ code). Routes:
 
 Access: pages opened on this laptop itself need nothing. Anyone else (a phone on
 Wi-Fi or through the HTTPS link) needs the access code, which the QR code
-carries; it is then kept in a cookie.
+carries; it is then kept in a cookie. A hosted copy (``create_app(..., public=True)``,
+see ``deploy/huggingface``) is open to everyone, and nobody counts as "this laptop".
 """
 
 from __future__ import annotations
@@ -103,8 +104,15 @@ def access_token(cfg: AppConfig) -> str:
     return code
 
 
-def create_app(engine: Engine, share: Share) -> Any:
-    """The Starlette application."""
+def create_app(engine: Engine, share: Share, public: bool = False) -> Any:
+    """The Starlette application.
+
+    Args:
+        engine: Models, speech and signing.
+        share: Phone link and access code (unused when ``public``).
+        public: Hosted website: no access code, and the laptop-only routes
+            (AI key, phone link) are closed to everyone.
+    """
     from starlette.applications import Starlette
     from starlette.requests import Request
     from starlette.responses import (
@@ -124,13 +132,15 @@ def create_app(engine: Engine, share: Share) -> Any:
 
     def is_local(conn: Any) -> bool:
         """Opened on this laptop directly (not through the tunnel or the network)."""
+        if public:      # behind the host's proxy a visitor can look local
+            return False
         host = conn.client.host if conn.client else ""
         forwarded = any(h in conn.headers for h in ("cf-ray", "cf-connecting-ip",
                                                    "x-forwarded-for"))
         return host in ("127.0.0.1", "::1", "localhost") and not forwarded
 
     def allowed(conn: Any) -> bool:
-        if is_local(conn):
+        if public or is_local(conn):
             return True
         code = conn.cookies.get(COOKIE) or conn.query_params.get("k") or ""
         return secrets.compare_digest(code, share.token)
@@ -205,6 +215,7 @@ def create_app(engine: Engine, share: Share) -> Any:
                 "examples": engine.sample_signs(lang, 40),
                 "ai": engine.ai_ready(),
                 "local": is_local(request),
+                "hosted": public,
                 "aiProvider": engine.cfg.ai.provider,
             }
         return no_store(JSONResponse(await asyncio.to_thread(build)))

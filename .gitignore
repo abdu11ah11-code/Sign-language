@@ -32,6 +32,8 @@ assets/sign_videos/*/letters/*.mp4
 
 # Private access code for the phone/web server
 .streamlit/web_access_code
+# Key for the encrypted models in the Hugging Face Space
+.streamlit/space_bundle_key
 
 # Stale pre-0.2 copy of the project kept locally for reference
 /sign_bridge/

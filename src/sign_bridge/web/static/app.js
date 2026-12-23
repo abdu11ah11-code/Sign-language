@@ -117,6 +117,9 @@ async function refreshStatus() {
   }
   const st = app.status;
   const m = st.models[S.lang];
+  if (st.hosted) {
+    $("#privacy-note").textContent = "Prototype, not a certified interpreter. Your video stays in your browser: only hand, body and lip points are sent to the server. Voice recordings are sent to be written down and are not kept.";
+  }
   $("#asl-info").textContent = st.models.asl.error ? "Not installed" : "250 signs";
   $("#psl-info").textContent = st.models.psl.error ? "Not installed" : "40 Urdu letters";
   $("#open-phone").hidden = !st.local;
@@ -551,12 +554,29 @@ function micButton(btn, onText) {
     btn.dataset.busy = "1";
     try {
       const wav = encodeWav(r.chunks, rate, 16000);
-      const out = await api("/api/transcribe", { method: "POST", headers: { "content-type": "audio/wav" }, body: wav });
+      const out = await transcribe(wav);
       if (out.text) onText(out.text); else toast("No speech heard. Try again a bit closer.");
     } catch (e) { toast(e.message || "Couldn't write down the speech.", 5000); }
     finally { btn.dataset.busy = "0"; }
   };
   btn.addEventListener("click", start);
+}
+
+let gradio = null;   // the hosted copy's GPU connection, opened on first use
+async function transcribe(wav) {
+  if (app.status && app.status.hosted) {
+    try {
+      // Hugging Face lends a GPU per visitor, which only its own client can ask for.
+      gradio = gradio || import("https://cdn.jsdelivr.net/npm/@gradio/client@2/dist/index.min.js")
+        .then(({ Client }) => Client.connect(location.origin));
+      const client = await gradio;
+      const bytes = new Uint8Array(await wav.arrayBuffer());
+      let bin = ""; for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode(...bytes.subarray(i, i + 32768));
+      const res = await client.predict("/transcribe", { wav_base64: btoa(bin) });
+      return { text: res.data[0] };
+    } catch (e) { gradio = null; console.warn("GPU transcription unavailable, using the CPU", e); }
+  }
+  return api("/api/transcribe", { method: "POST", headers: { "content-type": "audio/wav" }, body: wav });
 }
 
 function encodeWav(chunks, rate, target) {

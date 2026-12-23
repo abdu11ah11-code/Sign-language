@@ -228,3 +228,32 @@ def test_share_links_carry_the_code(server: Any) -> None:
     share.tunnel_url = "https://abc.trycloudflare.com"
     links = share.links()
     assert links["secure"] and links["phone"].startswith("https://abc.trycloudflare.com/?k=")
+
+
+# ── the public website ───────────────────────────────────────────────────────
+@pytest.fixture()
+def public_app(tmp_path: Path) -> Any:
+    pytest.importorskip("httpx")
+    from sign_bridge.web.server import Share, create_app
+
+    engine = FakeEngine(tmp_path)
+    return engine, create_app(engine, Share("secret-code-123456789", 7860), public=True)
+
+
+def test_public_site_needs_no_code(public_app: Any) -> None:
+    _, app = public_app
+    with _client(app, "10.0.0.5") as c:
+        assert c.get("/").status_code == 200
+        status = c.get("/api/status").json()
+        assert status["hosted"] is True and status["local"] is False
+        with c.websocket_connect("/ws?lang=asl") as ws:
+            assert ws.receive_json()["type"] == "loading"
+
+
+def test_public_site_never_trusts_a_local_looking_visitor(public_app: Any) -> None:
+    """Behind the host's proxy every visitor can look like 127.0.0.1."""
+    engine, app = public_app
+    with _client(app, "127.0.0.1") as c:
+        assert c.post("/api/key", json={"key": "AIza-test-key"}).status_code == 403
+        assert c.get("/api/share").status_code == 403
+    assert engine.saved == []
