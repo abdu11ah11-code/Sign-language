@@ -229,7 +229,13 @@ class AppConfig(_Strict):
     ai: AiSection = AiSection()
 
     def resolve(self, relative: Path) -> Path:
-        """Resolve a configured path against the project root (config.yaml's dir)."""
+        """Resolve a configured path against the project root (config.yaml's dir).
+
+        The root is the folder of the *discovered* config file
+        (``SIGN_BRIDGE_CONFIG``, then the upward search, then the editable
+        install), or the current directory when none is found. A path passed
+        explicitly to :func:`load_config` does not change it.
+        """
         root = _find_config_path()
         base = root.parent if root is not None else Path.cwd()
         return (base / relative).resolve()
