@@ -1,0 +1,18 @@
+{
+  "about": "Corrections made by hand after comparing each failed sign with the reference recording's tracked hands. Every entry closes or straightens fingers the camera could not see, following the sign's coded handshape in ASL-LEX 2.0. Nothing here invents a movement, a place or a palm direction.",
+  "signs": {
+    "BATH": {"hands": "lr", "closed": ["index", "middle", "ring", "pinky"], "why": "Only the backs of the fists are visible while they rub the chest."},
+    "CUTE2": {"hands": "r", "closed": ["ring", "pinky"], "why": "The two folded fingers are hidden behind the hand."},
+    "DANCE": {"hands": "r", "open": ["index", "middle"], "closed": ["ring", "pinky"], "why": "The hand points down and hides its folded fingers."},
+    "DRYER": {"hands": "r", "closed": ["middle", "ring", "pinky"], "why": "The folded fingers are hidden under the chin."},
+    "FACE": {"hands": "r", "open": ["index"], "closed": ["middle", "ring", "pinky"], "why": "The folded fingers are blurred while the hand circles the face."},
+    "GUM": {"hands": "r", "closed": ["ring", "pinky"], "why": "The folded fingers are hidden behind the hand."},
+    "JUMP": {"hands": "r", "closed": ["ring", "pinky"], "why": "The hand points down and hides its folded fingers."},
+    "LATER": {"hands": "r", "open": ["index"], "closed": ["middle", "ring", "pinky"], "why": "The hand is seen from its edge."},
+    "READ": {"hands": "r", "open": ["index", "middle"], "closed": ["ring", "pinky"], "why": "The hand points at the other palm and hides its folded fingers."},
+    "RED": {"hands": "r", "closed": ["middle", "ring", "pinky"], "why": "The folded fingers are hidden behind the hand."},
+    "STUCK": {"hands": "r", "open": ["index", "middle"], "closed": ["ring", "pinky"], "why": "The fingertips point at the throat, straight away from the camera."},
+    "TRASH": {"hands": "r", "open": ["index"], "closed": ["middle", "ring", "pinky"], "why": "The folded fingers are hidden behind the hand."},
+    "WATER": {"hands": "r", "open": ["index", "middle", "ring"], "closed": ["pinky"], "thumb": "pinky", "why": "The hand is seen from its edge, so the thumb holding the little finger is hidden."}
+  }
+}

@@ -40,3 +40,15 @@ assets/sign_videos/*/letters/*.mp4
 .coverage
 coverage.xml
 htmlcov/
+
+# Tools and source assets used to build the 3D instructor (large, re-downloadable)
+.build/
+
+# The 3D instructor's movements are made from ASL Citizen recordings (no passing on), and
+# reviews name people: both stay on this computer
+assets/instructor/motion/
+assets/instructor/reviews.json
+
+# Bench pages for the 3D instructor (built by esbuild)
+tools/instructor/viewer/look.js
+tools/instructor/viewer/sheet.js

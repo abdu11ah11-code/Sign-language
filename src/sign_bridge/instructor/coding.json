@@ -1,0 +1,7490 @@
+{
+"source": "ASL-LEX 2.0 (asl-lex.org), CC BY 4.0; Caselli et al. 2017; Sevcikova Sehyr et al. 2021",
+"signs": {
+"AFTER": {
+"code": "B_02_030",
+"entry": "after",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Curved",
+"repeated": false,
+"major": "Hand",
+"minor": "FingerRadial",
+"second_minor": "FingerBack",
+"contact": false,
+"other_handshape": "open_b",
+"twist": true
+}
+]
+},
+"AIRPLANE": {
+"code": "D_03_068",
+"entry": "airplane",
+"parts": [
+{
+"handshape": "ily",
+"fingers": "ip",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"ALL": {
+"code": "C_03_088",
+"entry": "all",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Circular",
+"repeated": false,
+"major": "Hand",
+"minor": "HandAway",
+"second_minor": "FingerFront",
+"contact": true,
+"other_handshape": "open_b",
+"twist": true
+}
+]
+},
+"ANIMAL": {
+"code": "B_03_002",
+"entry": "animal",
+"parts": [
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "TorsoTop",
+"contact": true,
+"other_handshape": "flat_b",
+"twist": false
+}
+]
+},
+"ANY": {
+"code": "G_01_016",
+"entry": "any",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": true
+}
+]
+},
+"APPLE": {
+"code": "A_03_054",
+"entry": "apple",
+"parts": [
+{
+"handshape": "bent_1",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"contact": true,
+"twist": true
+}
+]
+},
+"ARM1": {
+"code": "C_03_043",
+"entry": "arm",
+"parts": [
+{
+"handshape": "c",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Arm",
+"minor": "UpperArm",
+"second_minor": "ForearmBack",
+"contact": true,
+"twist": false
+}
+]
+},
+"ARM2": {
+"code": "K_01_095",
+"entry": "arm_2",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Arm",
+"minor": "ForearmBack",
+"second_minor": "ForearmBack",
+"contact": true,
+"twist": false
+}
+]
+},
+"ARM3": {
+"code": "K_02_002",
+"entry": "arm_3",
+"parts": [
+{
+"handshape": "c",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Arm",
+"minor": "ForearmUlnar",
+"second_minor": "ElbowBack",
+"contact": true,
+"twist": false
+}
+]
+},
+"AUNT": {
+"code": "E_02_027",
+"entry": "aunt",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "HeadAway",
+"contact": false,
+"twist": true
+}
+]
+},
+"AWAKE": {
+"code": "G_01_078",
+"entry": "awake",
+"parts": [
+{
+"handshape": "g",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Eye",
+"second_minor": "HeadAway",
+"contact": true,
+"other_handshape": "f",
+"twist": false
+}
+]
+},
+"BACKYARD": {
+"code": "F_03_003",
+"entry": "backyard",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Body",
+"minor": "BodyAway",
+"second_minor": "BodyAway",
+"contact": false,
+"twist": false
+},
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Circular",
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"BAD": {
+"code": "B_02_082",
+"entry": "bad",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": true
+}
+]
+},
+"BALLOON": {
+"code": "A_02_086",
+"entry": "balloon",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": true,
+"spread_change": true,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": true,
+"other_handshape": "s",
+"twist": false
+}
+]
+},
+"BATH": {
+"code": "B_01_019",
+"entry": "bath",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "TorsoTop",
+"second_minor": "TorsoTop",
+"contact": true,
+"other_handshape": "a",
+"twist": false
+}
+]
+},
+"BATHROOM": {
+"code": "A_02_051",
+"entry": "bathroom",
+"parts": [
+{
+"handshape": "t",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"BECAUSE": {
+"code": "B_01_049",
+"entry": "because",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"BED1": {
+"code": "A_03_037",
+"entry": "bed",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Other",
+"contact": true,
+"twist": false
+}
+]
+},
+"BED2": {
+"code": "K_03_004",
+"entry": "bed_2",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Other",
+"contact": true,
+"other_handshape": "open_b",
+"twist": false
+}
+]
+},
+"BEDROOM": {
+"code": "D_01_056",
+"entry": "bedroom",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": false,
+"major": "Head",
+"minor": "Other",
+"contact": true,
+"other_handshape": "open_b",
+"twist": false
+},
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "open_b",
+"twist": false
+},
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "flat_b",
+"twist": false
+}
+]
+},
+"BEE1": {
+"code": "J_02_101",
+"entry": "bee_2",
+"parts": [
+{
+"handshape": "f",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "CheekNose",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"major": "Head",
+"minor": "CheekNose",
+"contact": true,
+"twist": false
+}
+]
+},
+"BEE2": {
+"code": "E_03_018",
+"entry": "bee_1",
+"parts": [
+{
+"handshape": "f",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "CheekNose",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "closed_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "Other",
+"contact": true,
+"twist": false
+}
+]
+},
+"BEFORE": {
+"code": "G_02_053",
+"entry": "before",
+"parts": [
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Curved",
+"repeated": false,
+"major": "Hand",
+"minor": "FingerFront",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "flat_b",
+"twist": false
+}
+]
+},
+"BETTER": {
+"code": "F_01_062",
+"entry": "better",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"BIRD": {
+"code": "A_01_041",
+"entry": "bird",
+"parts": [
+{
+"handshape": "g",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": false
+}
+]
+},
+"BLACK": {
+"code": "B_02_006",
+"entry": "black",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": true
+}
+]
+},
+"BLOW": {
+"code": "E_02_096",
+"entry": "blow",
+"parts": [
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": true,
+"spread": false,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Mouth",
+"second_minor": "HeadAway",
+"contact": true,
+"other_handshape": "o",
+"twist": false
+}
+]
+},
+"BLUE": {
+"code": "C_02_062",
+"entry": "blue",
+"parts": [
+{
+"handshape": "closed_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": true
+}
+]
+},
+"BOAT": {
+"code": "D_01_055",
+"entry": "boat",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": true,
+"other_handshape": "open_b",
+"twist": false
+}
+]
+},
+"BOOK": {
+"code": "A_01_027",
+"entry": "book",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "open_b",
+"twist": true
+}
+]
+},
+"BOY": {
+"code": "B_02_090",
+"entry": "boy",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Forehead",
+"contact": false,
+"twist": false
+}
+]
+},
+"BROTHER": {
+"code": "B_01_065",
+"entry": "brother",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "l",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Straight",
+"major": "Hand",
+"minor": "FingerRadial",
+"contact": true,
+"other_handshape": "l",
+"twist": false
+}
+]
+},
+"BROWN": {
+"code": "D_03_045",
+"entry": "brown",
+"parts": [
+{
+"handshape": "closed_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "Chin",
+"contact": true,
+"twist": false
+}
+]
+},
+"BUG": {
+"code": "B_01_067",
+"entry": "bug",
+"parts": [
+{
+"handshape": "3",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"contact": true,
+"twist": false
+}
+]
+},
+"BYE": {
+"code": "E_01_058",
+"entry": "bye",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"CALL1": {
+"code": "C_02_061",
+"entry": "call",
+"parts": [
+{
+"handshape": "y",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"CALL2": {
+"code": "J_02_048",
+"entry": "call_2",
+"parts": [
+{
+"handshape": "h",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "DominanceViolation",
+"movement": "Straight",
+"repeated": false,
+"major": "Hand",
+"minor": "FingerRadial",
+"contact": false,
+"other_handshape": "DominanceConditionViolation",
+"twist": false
+}
+]
+},
+"CAN1": {
+"code": "D_03_027",
+"entry": "can",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "s",
+"twist": false
+}
+]
+},
+"CAN2": {
+"code": "K_02_027",
+"entry": "can_2",
+"parts": [
+{
+"handshape": "spread_open_e",
+"fingers": "imrp",
+"flexion": "Bent",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Curved",
+"repeated": true,
+"major": "Hand",
+"minor": "FingerRadial",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "S",
+"twist": true
+}
+]
+},
+"CAR": {
+"code": "D_02_043",
+"entry": "car",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "s",
+"twist": false
+}
+]
+},
+"CARROT1": {
+"code": "A_02_083",
+"entry": "carrot",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"contact": false,
+"twist": true
+}
+]
+},
+"CARROT2": {
+"code": "K_03_075",
+"entry": "carrot_3",
+"parts": [
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Mouth",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"CARROT3": {
+"code": "K_01_105",
+"entry": "carrot_2",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "Mouth",
+"contact": true,
+"twist": false
+}
+]
+},
+"CAT1": {
+"code": "A_01_023",
+"entry": "cat",
+"parts": [
+{
+"handshape": "f",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"CAT2": {
+"code": "K_02_047",
+"entry": "cat_2",
+"parts": [
+{
+"handshape": "g",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": true,
+"other_handshape": "g",
+"twist": false
+}
+]
+},
+"CAT3": {
+"code": "K_03_087",
+"entry": "cat_3",
+"parts": [
+{
+"handshape": "8",
+"fingers": "m",
+"flexion": "Flat",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": true,
+"other_handshape": "8",
+"twist": false
+}
+]
+},
+"CEREAL": {
+"code": "A_02_014",
+"entry": "cereal",
+"parts": [
+{
+"handshape": "bent_1",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "Chin",
+"contact": true,
+"twist": false
+}
+]
+},
+"CHAIR": {
+"code": "A_01_017",
+"entry": "chair",
+"parts": [
+{
+"handshape": "h",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "DominanceViolation",
+"movement": "Straight",
+"repeated": true,
+"major": "Hand",
+"minor": "FingerBack",
+"contact": true,
+"other_handshape": "DominanceConditionViolation",
+"twist": false
+}
+]
+},
+"CHEEK": {
+"code": "G_03_052",
+"entry": "cheek",
+"parts": [
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"contact": true,
+"twist": false
+}
+]
+},
+"CHILD": {
+"code": "F_03_101",
+"entry": "child",
+"parts": [
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"CHIN": {
+"code": "F_02_070",
+"entry": "chin_2",
+"parts": [
+{
+"handshape": "flat_1",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"contact": true,
+"twist": false
+}
+]
+},
+"CHOCOLATE": {
+"code": "B_01_002",
+"entry": "chocolate",
+"parts": [
+{
+"handshape": "c",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Circular",
+"repeated": true,
+"major": "Hand",
+"minor": "PalmBack",
+"second_minor": "PalmBack",
+"contact": true,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"CLEAN": {
+"code": "E_03_082",
+"entry": "clean",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Curved",
+"repeated": true,
+"major": "Hand",
+"minor": "Palm",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "open_b",
+"twist": false
+}
+]
+},
+"CLOSE": {
+"code": "G_03_084",
+"entry": "close ",
+"parts": [
+{
+"handshape": "closed_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "closed_b",
+"twist": true
+}
+]
+},
+"CLOSET1": {
+"code": "F_03_097",
+"entry": "closet_1",
+"parts": [
+{
+"handshape": "curved_1",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Straight",
+"repeated": false,
+"major": "Hand",
+"minor": "FingerBack",
+"second_minor": "FingerTip",
+"contact": true,
+"other_handshape": "1",
+"twist": false
+}
+]
+},
+"CLOSET2": {
+"code": "E_01_091",
+"entry": "closet_2",
+"parts": [
+{
+"handshape": "h",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Other",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "h",
+"twist": false
+}
+]
+},
+"CLOUD1": {
+"code": "D_01_092",
+"entry": "cloud_2",
+"parts": [
+{
+"handshape": "curved_5",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Circular",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "curved_5",
+"twist": false
+}
+]
+},
+"CLOUD2": {
+"code": "A_01_077",
+"entry": "cloud_1",
+"parts": [
+{
+"handshape": "spread_open_e",
+"fingers": "imrp",
+"flexion": "Bent",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Circular",
+"repeated": true,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"other_handshape": "spread_open_e",
+"twist": false
+}
+]
+},
+"CLOUD3": {
+"code": "K_03_059",
+"entry": "cloud_4",
+"parts": [
+{
+"handshape": "curved_5",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Circular",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "curved_5",
+"twist": false
+}
+]
+},
+"CLOUD4": {
+"code": "K_02_071",
+"entry": "cloud_3",
+"parts": [
+{
+"handshape": "curved_5",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "curved_5",
+"twist": true
+}
+]
+},
+"CLOWN": {
+"code": "A_03_026",
+"entry": "clown",
+"parts": [
+{
+"handshape": "curved_5",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "HeadAway",
+"contact": false,
+"twist": true
+}
+]
+},
+"COW": {
+"code": "A_01_033",
+"entry": "cow",
+"parts": [
+{
+"handshape": "y",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Forehead",
+"contact": true,
+"twist": true
+}
+]
+},
+"COWBOY": {
+"code": "F_01_018",
+"entry": "cowboy",
+"parts": [
+{
+"handshape": "3",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Circular",
+"repeated": true,
+"major": "Body",
+"minor": "Hips",
+"second_minor": "BodyAway",
+"contact": false,
+"other_handshape": "3",
+"twist": false
+}
+]
+},
+"CROCODILE": {
+"code": "D_01_081",
+"entry": "crocodile",
+"parts": [
+{
+"handshape": "curved_5",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "curved_5",
+"twist": false
+}
+]
+},
+"CRY1": {
+"code": "B_03_028",
+"entry": "cry",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Eye",
+"second_minor": "CheekNose",
+"contact": true,
+"other_handshape": "1",
+"twist": false
+}
+]
+},
+"CRY2": {
+"code": "K_01_003",
+"entry": "cry_2",
+"parts": [
+{
+"handshape": "curved_1",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Eye",
+"second_minor": "HeadAway",
+"contact": true,
+"other_handshape": "curved_1",
+"twist": false
+}
+]
+},
+"CRY3": {
+"code": "K_03_060",
+"entry": "cry_4",
+"parts": [
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Eye",
+"contact": true,
+"twist": true
+}
+]
+},
+"CRY4": {
+"code": "K_02_040",
+"entry": "cry_3",
+"parts": [
+{
+"handshape": "4",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": true,
+"major": "Head",
+"minor": "Eye",
+"second_minor": "HeadAway",
+"contact": true,
+"other_handshape": "4",
+"twist": false
+}
+]
+},
+"CUT": {
+"code": "E_02_046",
+"entry": "cut_1",
+"parts": [
+{
+"handshape": "v",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": true,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"CUTE1": {
+"code": "C_01_045",
+"entry": "cute_2",
+"parts": [
+{
+"handshape": "h",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"CUTE2": {
+"code": "B_03_087",
+"entry": "cute_1",
+"parts": [
+{
+"handshape": "h",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"DANCE": {
+"code": "B_02_063",
+"entry": "dance",
+"parts": [
+{
+"handshape": "v",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Straight",
+"repeated": true,
+"major": "Hand",
+"minor": "HandAway",
+"second_minor": "HandAway",
+"contact": false,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"DIRTY": {
+"code": "C_03_026",
+"entry": "dirty",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "UnderChin",
+"contact": true,
+"twist": false
+}
+]
+},
+"DOG1": {
+"code": "A_01_056",
+"entry": "dog",
+"parts": [
+{
+"handshape": "d",
+"fingers": "mrp",
+"flexion": "Curved",
+"spread": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"DOG2": {
+"code": "J_02_068",
+"entry": "dog_3",
+"parts": [
+{
+"handshape": "d",
+"fingers": "mrp",
+"flexion": "Stacked",
+"spread": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"DOG3": {
+"code": "K_01_055",
+"entry": "dog_2",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "Hips",
+"contact": true,
+"twist": false
+}
+]
+},
+"DOG4": {
+"code": "H_02_103",
+"entry": "dog_4",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Body",
+"minor": "Hips",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "8",
+"fingers": "m",
+"flexion": "Flat",
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"DOLL": {
+"code": "C_02_049",
+"entry": "doll",
+"parts": [
+{
+"handshape": "bent_1",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"DONKEY": {
+"code": "J_01_012",
+"entry": "donkey",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": true,
+"major": "Head",
+"minor": "Other",
+"second_minor": "Other",
+"contact": true,
+"other_handshape": "open_b",
+"twist": false
+}
+]
+},
+"DOWN": {
+"code": "G_03_055",
+"entry": "down",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"DRAWER": {
+"code": "A_01_082",
+"entry": "drawer",
+"parts": [
+{
+"handshape": "curved_5",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": true,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "curved_5",
+"twist": false
+}
+]
+},
+"DRINK1": {
+"code": "B_02_012",
+"entry": "drink",
+"parts": [
+{
+"handshape": "c",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": true
+}
+]
+},
+"DRINK2": {
+"code": "K_03_092",
+"entry": "drink_2",
+"parts": [
+{
+"handshape": "y",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": true
+}
+]
+},
+"DROP": {
+"code": "C_03_052",
+"entry": "drop",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": true,
+"spread_change": true,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "s",
+"twist": false
+}
+]
+},
+"DRY": {
+"code": "F_03_005",
+"entry": "dry",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"DRYER": {
+"code": "C_01_007",
+"entry": "dryer",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Circular",
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"DUCK1": {
+"code": "K_02_068",
+"entry": "duck_2",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": false
+}
+]
+},
+"DUCK2": {
+"code": "D_01_079",
+"entry": "duck",
+"parts": [
+{
+"handshape": "flat_h",
+"fingers": "im",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": false
+}
+]
+},
+"EACH": {
+"code": "F_02_059",
+"entry": "each",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Z-shaped",
+"repeated": false,
+"major": "Hand",
+"minor": "Heel",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "a",
+"twist": false
+}
+]
+},
+"EAR": {
+"code": "D_02_071",
+"entry": "ear",
+"parts": [
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Other",
+"contact": true,
+"twist": false
+}
+]
+},
+"EAT1": {
+"code": "B_02_002",
+"entry": "eat_1",
+"parts": [
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": false
+}
+]
+},
+"EAT2": {
+"code": "B_03_082",
+"entry": "eat_2",
+"parts": [
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": false
+}
+]
+},
+"ELEPHANT": {
+"code": "A_02_059",
+"entry": "elephant",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Z-shaped",
+"repeated": false,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"EMPTY1": {
+"code": "E_02_072",
+"entry": "empty_1",
+"parts": [
+{
+"handshape": "open_8",
+"fingers": "m",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Straight",
+"repeated": false,
+"major": "Hand",
+"minor": "PalmBack",
+"second_minor": "FingerBack",
+"contact": true,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"EMPTY2": {
+"code": "J_01_077",
+"entry": "empty_2",
+"parts": [
+{
+"handshape": "c",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "c",
+"twist": false
+}
+]
+},
+"ENTER": {
+"code": "E_02_076",
+"entry": "enter",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Curved",
+"repeated": false,
+"major": "Hand",
+"minor": "Palm",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "open_b",
+"twist": false
+}
+]
+},
+"EYES": {
+"code": "C_01_062",
+"entry": "eyes",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Eye",
+"second_minor": "Eye",
+"contact": true,
+"twist": false
+}
+]
+},
+"FACE": {
+"code": "E_01_053",
+"entry": "face",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Circular",
+"repeated": true,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"FALL1": {
+"code": "B_03_074",
+"entry": "fall_1",
+"parts": [
+{
+"handshape": "closed_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Arm",
+"minor": "ForearmUlnar",
+"second_minor": "ArmAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"FALL2": {
+"code": "C_03_007",
+"entry": "fall_2",
+"parts": [
+{
+"handshape": "v",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": true
+}
+]
+},
+"FARM": {
+"code": "B_01_086",
+"entry": "farm",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "Chin",
+"contact": true,
+"twist": false
+}
+]
+},
+"FAST": {
+"code": "C_03_016",
+"entry": "fast",
+"parts": [
+{
+"handshape": "l",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "l",
+"twist": false
+}
+]
+},
+"FATHER": {
+"code": "B_01_077",
+"entry": "father",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Forehead",
+"contact": true,
+"twist": false
+}
+]
+},
+"FIND": {
+"code": "B_03_076",
+"entry": "find",
+"parts": [
+{
+"handshape": "f",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"FINE1": {
+"code": "C_01_043",
+"entry": "fine_1",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "TorsoTop",
+"contact": true,
+"twist": false
+}
+]
+},
+"FINE2": {
+"code": "D_02_067",
+"entry": "fine_2",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "TorsoTop",
+"contact": true,
+"twist": false
+}
+]
+},
+"FINGER": {
+"code": "G_02_097",
+"entry": "finger",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"FINISH": {
+"code": "B_03_025",
+"entry": "finish",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "5",
+"twist": true
+}
+]
+},
+"FIREMAN1": {
+"code": "A_02_039",
+"entry": "fireman",
+"parts": [
+{
+"handshape": "4",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Forehead",
+"contact": true,
+"twist": false
+}
+]
+},
+"FIREMAN2": {
+"code": "K_03_052",
+"entry": "fireman_2",
+"parts": [
+{
+"handshape": "curved_l",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Forehead",
+"contact": true,
+"twist": false
+}
+]
+},
+"FIRST": {
+"code": "C_01_033",
+"entry": "first",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": true
+}
+]
+},
+"FISH": {
+"code": "A_03_040",
+"entry": "fish",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"repeated": true,
+"major": "Hand",
+"minor": "FingerTip",
+"contact": true,
+"other_handshape": "open_b",
+"twist": false
+}
+]
+},
+"FLAG1": {
+"code": "B_01_036",
+"entry": "flag",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"FLAG2": {
+"code": "G_02_092",
+"entry": "flag_2",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"FLOWER": {
+"code": "A_03_017",
+"entry": "flower",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "CheekNose",
+"contact": true,
+"twist": true
+}
+]
+},
+"FOR": {
+"code": "B_03_049",
+"entry": "for",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": true
+}
+]
+},
+"FRENCHFRIES": {
+"code": "A_01_085",
+"entry": "frenchfries",
+"parts": [
+{
+"handshape": "f",
+"fingers": "i",
+"flexion": "Curved",
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+},
+{
+"handshape": "f",
+"fingers": "i",
+"flexion": "Curved",
+"thumb_open": true,
+"thumb_contact": true
+}
+]
+},
+"FROG": {
+"code": "D_03_059",
+"entry": "frog",
+"parts": [
+{
+"handshape": "s",
+"fingers": "im",
+"flexion": "FullyClosed",
+"flexion_change": true,
+"spread_change": true,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "UnderChin",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"GIFT": {
+"code": "E_01_055",
+"entry": "gift",
+"parts": [
+{
+"handshape": "bent_1",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "bent_1",
+"twist": false
+}
+]
+},
+"GIRAFFE": {
+"code": "A_03_049",
+"entry": "giraffe",
+"parts": [
+{
+"handshape": "c",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Straight",
+"repeated": false,
+"major": "Body",
+"minor": "BodyAway",
+"second_minor": "BodyAway",
+"contact": false,
+"other_handshape": "c",
+"twist": false
+}
+]
+},
+"GIRL": {
+"code": "C_03_073",
+"entry": "girl",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": true
+}
+]
+},
+"GIVE": {
+"code": "F_01_023",
+"entry": "give",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": true
+}
+]
+},
+"GLOVE": {
+"code": "A_02_087",
+"entry": "glove",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Other",
+"repeated": false,
+"major": "Hand",
+"minor": "FingerBack",
+"second_minor": "PalmBack",
+"contact": true,
+"other_handshape": "5",
+"twist": false
+}
+]
+},
+"GLOVES1": {
+"code": "A_02_026",
+"entry": "gloves",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Other",
+"repeated": true,
+"major": "Hand",
+"minor": "FingerBack",
+"second_minor": "PalmBack",
+"contact": true,
+"other_handshape": "5",
+"twist": false
+}
+]
+},
+"GLOVES2": {
+"code": "K_01_012",
+"entry": "gloves_3",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Straight",
+"repeated": false,
+"major": "Hand",
+"minor": "Other",
+"second_minor": "Other",
+"contact": true,
+"other_handshape": "C",
+"twist": false
+}
+]
+},
+"GLOVES3": {
+"code": "K_02_105",
+"entry": "gloves_4",
+"parts": [
+{
+"handshape": "flatspread_5",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Straight",
+"repeated": true,
+"major": "Hand",
+"minor": "PalmBack",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "flatspread_5",
+"twist": false
+}
+]
+},
+"GLOVES4": {
+"code": "K_03_049",
+"entry": "gloves_2",
+"parts": [
+{
+"handshape": "spread_open_e",
+"fingers": "imrp",
+"flexion": "Bent",
+"flexion_change": true,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Straight",
+"repeated": false,
+"major": "Hand",
+"minor": "FingerFront",
+"second_minor": "Palm",
+"contact": true,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"GO": {
+"code": "C_03_056",
+"entry": "go",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "1",
+"twist": false
+}
+]
+},
+"GRANDFATHER": {
+"code": "B_02_036",
+"entry": "grandfather",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"major": "Head",
+"minor": "HeadAway",
+"contact": false,
+"twist": false
+},
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"major": "Head",
+"minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"GRANDMOTHER": {
+"code": "C_02_027",
+"entry": "grandmother",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"contact": false,
+"twist": false
+},
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"major": "Head",
+"minor": "HeadAway",
+"contact": false,
+"twist": false
+},
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"major": "Head",
+"minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"GRASS": {
+"code": "A_03_031",
+"entry": "grass",
+"parts": [
+{
+"handshape": "curved_5",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": true,
+"major": "Head",
+"minor": "UnderChin",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"GREEN": {
+"code": "B_02_085",
+"entry": "green",
+"parts": [
+{
+"handshape": "g",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": true
+}
+]
+},
+"GUM": {
+"code": "G_02_010",
+"entry": "gum",
+"parts": [
+{
+"handshape": "v",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": false
+}
+]
+},
+"HAIR1": {
+"code": "A_02_056",
+"entry": "hair",
+"parts": [
+{
+"handshape": "f",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Other",
+"second_minor": "Other",
+"contact": false,
+"twist": false
+}
+]
+},
+"HAIR2": {
+"code": "K_02_053",
+"entry": "hair_2",
+"parts": [
+{
+"handshape": "curved_5",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Other",
+"repeated": false,
+"major": "Head",
+"minor": "HeadTop",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"HAPPY": {
+"code": "C_03_078",
+"entry": "happy",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": true,
+"major": "Body",
+"minor": "TorsoTop",
+"second_minor": "BodyAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"HAT1": {
+"code": "A_02_045",
+"entry": "hat",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "HeadTop",
+"contact": true,
+"twist": false
+}
+]
+},
+"HAT2": {
+"code": "K_03_099",
+"entry": "hat_2",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"other_handshape": "flat_o",
+"twist": false
+}
+]
+},
+"HATE": {
+"code": "F_02_078",
+"entry": "hate",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "HeadAway",
+"contact": true,
+"other_handshape": "5",
+"twist": false
+}
+]
+},
+"HAVE": {
+"code": "B_03_057",
+"entry": "have",
+"parts": [
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Body",
+"minor": "TorsoTop",
+"contact": true,
+"other_handshape": "flat_b",
+"twist": false
+}
+]
+},
+"HE": {
+"code": "F_02_044",
+"entry": "he",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"HEAD": {
+"code": "E_03_044",
+"entry": "head",
+"parts": [
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"second_minor": "Chin",
+"contact": true,
+"twist": false
+}
+]
+},
+"HEAR1": {
+"code": "E_01_097",
+"entry": "hear_1",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "Other",
+"contact": true,
+"twist": false
+}
+]
+},
+"HEAR2": {
+"code": "J_02_006",
+"entry": "hear_2",
+"parts": [
+{
+"handshape": "c",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Other",
+"contact": true,
+"twist": false
+}
+]
+},
+"HELICOPTER1": {
+"code": "K_02_004",
+"entry": "helicopter_2",
+"parts": [
+{
+"handshape": "3",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "DominanceViolation",
+"repeated": true,
+"major": "Hand",
+"minor": "FingerTip",
+"contact": true,
+"other_handshape": "DominanceConditionViolation",
+"twist": true
+}
+]
+},
+"HELICOPTER2": {
+"code": "D_02_042",
+"entry": "helicopter",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Curved",
+"repeated": true,
+"major": "Hand",
+"minor": "FingerTip",
+"contact": true,
+"other_handshape": "1",
+"twist": false
+}
+]
+},
+"HELICOPTER3": {
+"code": "K_03_063",
+"entry": "helicopter_3",
+"parts": [
+{
+"handshape": "3",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"repeated": true,
+"major": "Hand",
+"minor": "FingerTip",
+"contact": true,
+"other_handshape": "1",
+"twist": true
+}
+]
+},
+"HELLO": {
+"code": "D_02_055",
+"entry": "hello",
+"parts": [
+{
+"handshape": "closed_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"HEN": {
+"code": "G_02_041",
+"entry": "hen",
+"parts": [
+{
+"handshape": "h",
+"fingers": "im",
+"flexion": "FullyOpen",
+"spread": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": true
+},
+{
+"handshape": "bent_v",
+"fingers": "im",
+"flexion": "Bent",
+"spread": false,
+"thumb_open": false,
+"thumb_contact": false
+},
+{
+"handshape": "n",
+"fingers": "im",
+"flexion": "Curved",
+"spread": false,
+"thumb_open": false,
+"thumb_contact": true
+}
+]
+},
+"HIDE": {
+"code": "G_02_025",
+"entry": "hide",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "AsymmetricalDifferentHandshape",
+"repeated": false,
+"major": "Hand",
+"minor": "Palm",
+"contact": true,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"HIGH": {
+"code": "C_02_045",
+"entry": "high",
+"parts": [
+{
+"handshape": "h",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"HOME": {
+"code": "B_03_063",
+"entry": "home",
+"parts": [
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"major": "Head",
+"minor": "CheekNose",
+"contact": true,
+"twist": false
+}
+]
+},
+"HORSE": {
+"code": "A_01_029",
+"entry": "horse",
+"parts": [
+{
+"handshape": "open_h",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Forehead",
+"contact": true,
+"twist": false
+}
+]
+},
+"HOT": {
+"code": "F_02_093",
+"entry": "hot",
+"parts": [
+{
+"handshape": "flatspread_5",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": true
+}
+]
+},
+"HUNGRY": {
+"code": "C_01_010",
+"entry": "hungry",
+"parts": [
+{
+"handshape": "c",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Body",
+"minor": "TorsoTop",
+"second_minor": "TorsoMid",
+"contact": true,
+"twist": false
+}
+]
+},
+"HURT": {
+"code": "E_01_002",
+"entry": "hurt",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Circular",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "1",
+"twist": false
+}
+]
+},
+"ICECREAM": {
+"code": "A_02_013",
+"entry": "icecream",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": true,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"IF": {
+"code": "G_03_017",
+"entry": "if",
+"parts": [
+{
+"handshape": "i",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Eye",
+"contact": true,
+"twist": false
+}
+]
+},
+"IN": {
+"code": "E_03_062",
+"entry": "in",
+"parts": [
+{
+"handshape": "flatspread_5",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Straight",
+"repeated": false,
+"major": "Hand",
+"minor": "Palm",
+"contact": true,
+"other_handshape": "C",
+"twist": false
+}
+]
+},
+"JACKET1": {
+"code": "C_02_008",
+"entry": "jacket",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Body",
+"minor": "Shoulder",
+"second_minor": "TorsoMid",
+"contact": false,
+"other_handshape": "a",
+"twist": false
+}
+]
+},
+"JACKET2": {
+"code": "K_02_079",
+"entry": "jacket_3",
+"parts": [
+{
+"handshape": "y",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Body",
+"minor": "Clavicle",
+"second_minor": "Hips",
+"contact": true,
+"other_handshape": "y",
+"twist": true
+}
+]
+},
+"JACKET3": {
+"code": "K_01_116",
+"entry": "jacket_2",
+"parts": [
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Body",
+"minor": "Shoulder",
+"second_minor": "TorsoMid",
+"contact": true,
+"other_handshape": "o",
+"twist": false
+}
+]
+},
+"JACKET4": {
+"code": "K_03_053",
+"entry": "jacket_4",
+"parts": [
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Body",
+"minor": "BodyAway",
+"second_minor": "TorsoMid",
+"contact": true,
+"other_handshape": "baby_o",
+"twist": true
+},
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Straight",
+"repeated": false,
+"major": "Body",
+"minor": "TorsoMid",
+"second_minor": "TorsoTop",
+"contact": true,
+"other_handshape": "baby_o",
+"twist": false
+}
+]
+},
+"JIGSAWPUZZLE": {
+"code": "C_02_084",
+"entry": "jigsaw_puzzle",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "a",
+"twist": false
+}
+]
+},
+"JUMP": {
+"code": "C_02_089",
+"entry": "jump",
+"parts": [
+{
+"handshape": "v",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "BackAndForth",
+"repeated": false,
+"major": "Hand",
+"minor": "Palm",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"KISS1": {
+"code": "D_02_014",
+"entry": "kiss",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "CheekNose",
+"contact": true,
+"twist": false
+}
+]
+},
+"KISS2": {
+"code": "K_01_005",
+"entry": "kiss_3",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "BackAndForth",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "flat_o",
+"twist": false
+}
+]
+},
+"KISS3": {
+"code": "E_03_088",
+"entry": "kiss_2",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "AsymmetricalSameHandshape",
+"major": "Hand",
+"minor": "FingerTip",
+"contact": true,
+"other_handshape": "flat_o",
+"twist": false
+}
+]
+},
+"LAMP1": {
+"code": "D_03_037",
+"entry": "lamp",
+"parts": [
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": true,
+"spread": false,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"LAMP2": {
+"code": "K_01_004",
+"entry": "lamp_2",
+"parts": [
+{
+"handshape": "8",
+"fingers": "m",
+"flexion": "Curved",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": true,
+"spread": false,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"LATER": {
+"code": "D_01_077",
+"entry": "later",
+"parts": [
+{
+"handshape": "l",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"LIKE": {
+"code": "F_03_063",
+"entry": "like",
+"parts": [
+{
+"handshape": "8",
+"fingers": "m",
+"flexion": "Flat",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Body",
+"minor": "TorsoTop",
+"second_minor": "BodyAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"LION": {
+"code": "A_03_012",
+"entry": "lion",
+"parts": [
+{
+"handshape": "spread_open_e",
+"fingers": "imrp",
+"flexion": "Bent",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"LIPS": {
+"code": "G_02_043",
+"entry": "lips",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Circular",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"second_minor": "Mouth",
+"contact": true,
+"twist": false
+}
+]
+},
+"LISTEN": {
+"code": "K_01_117",
+"entry": "listen",
+"parts": [
+{
+"handshape": "curved_v",
+"fingers": "im",
+"flexion": "Curved",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Other",
+"contact": true,
+"twist": false
+}
+]
+},
+"LOOKAT": {
+"code": "B_01_041",
+"entry": "look_at",
+"parts": [
+{
+"handshape": "flat_v",
+"fingers": "im",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Eye",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"LOUD": {
+"code": "D_02_007",
+"entry": "loud",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": false,
+"major": "Head",
+"minor": "Other",
+"contact": true,
+"other_handshape": "1",
+"twist": false
+},
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "s",
+"twist": false
+}
+]
+},
+"MAD": {
+"code": "F_01_084",
+"entry": "mad",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"MAKE": {
+"code": "C_01_032",
+"entry": "make",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "s",
+"twist": false
+}
+]
+},
+"MAN": {
+"code": "C_01_040",
+"entry": "man",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"major": "Body",
+"minor": "TorsoTop",
+"contact": true,
+"twist": false
+}
+]
+},
+"MANY": {
+"code": "D_03_065",
+"entry": "many",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": true,
+"spread_change": true,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "s",
+"twist": false
+}
+]
+},
+"MILK1": {
+"code": "A_01_051",
+"entry": "milk",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"MILK2": {
+"code": "K_03_070",
+"entry": "milk_2",
+"parts": [
+{
+"handshape": "curved_5",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": true,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "curved_5",
+"twist": false
+}
+]
+},
+"MINE": {
+"code": "K_01_030",
+"entry": "mine",
+"parts": [
+{
+"handshape": "bent_1",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Curved",
+"repeated": true,
+"major": "Hand",
+"minor": "Palm",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"MOON": {
+"code": "A_01_036",
+"entry": "moon",
+"parts": [
+{
+"handshape": "curved_l",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Eye",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"MORNING": {
+"code": "C_02_012",
+"entry": "morning",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"MOTHER": {
+"code": "B_02_008",
+"entry": "mother",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Chin",
+"contact": true,
+"twist": false
+}
+]
+},
+"MOUSE": {
+"code": "A_03_009",
+"entry": "mouse",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"MOUTH": {
+"code": "C_02_087",
+"entry": "mouth",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Circular",
+"repeated": true,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"MUST": {
+"code": "F_02_004",
+"entry": "must",
+"parts": [
+{
+"handshape": "bent_1",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"MY": {
+"code": "C_01_060",
+"entry": "my",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Body",
+"minor": "TorsoTop",
+"contact": true,
+"twist": false
+}
+]
+},
+"NAPKIN": {
+"code": "A_03_019",
+"entry": "napkin",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Circular",
+"repeated": true,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"NEAR": {
+"code": "G_01_014",
+"entry": "near",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Straight",
+"repeated": true,
+"major": "Hand",
+"minor": "FingerBack",
+"contact": true,
+"other_handshape": "open_b",
+"twist": false
+}
+]
+},
+"NEXTTO": {
+"code": "F_03_008",
+"entry": "next_to",
+"parts": [
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Curved",
+"repeated": false,
+"major": "Hand",
+"minor": "FingerBack",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "flat_b",
+"twist": false
+}
+]
+},
+"NIGHT1": {
+"code": "A_01_003",
+"entry": "night",
+"parts": [
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Straight",
+"repeated": true,
+"major": "Hand",
+"minor": "PalmBack",
+"contact": true,
+"other_handshape": "flat_b",
+"twist": false
+}
+]
+},
+"NIGHT2": {
+"code": "D_02_047",
+"entry": "evening",
+"parts": [
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Straight",
+"repeated": true,
+"major": "Hand",
+"minor": "PalmBack",
+"contact": true,
+"other_handshape": "flat_b",
+"twist": false
+}
+]
+},
+"NO": {
+"code": "C_03_041",
+"entry": "no",
+"parts": [
+{
+"handshape": "flat_h",
+"fingers": "im",
+"flexion": "Flat",
+"spread": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"NOISE": {
+"code": "E_02_031",
+"entry": "noise",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": true,
+"major": "Head",
+"minor": "Other",
+"second_minor": "HeadAway",
+"contact": true,
+"other_handshape": "5",
+"twist": true
+}
+]
+},
+"NOSE": {
+"code": "G_03_075",
+"entry": "nose",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"contact": true,
+"twist": false
+}
+]
+},
+"NOT": {
+"code": "E_01_100",
+"entry": "not",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "UnderChin",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"NOW": {
+"code": "C_03_062",
+"entry": "now",
+"parts": [
+{
+"handshape": "y",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "y",
+"twist": false
+}
+]
+},
+"NUT1": {
+"code": "D_02_073",
+"entry": "nut",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"NUT2": {
+"code": "K_02_066",
+"entry": "nut_2",
+"parts": [
+{
+"handshape": "curved_v",
+"fingers": "im",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"repeated": true,
+"major": "Hand",
+"minor": "HandAway",
+"contact": false,
+"other_handshape": "1",
+"twist": true
+}
+]
+},
+"OLD": {
+"code": "D_01_007",
+"entry": "old",
+"parts": [
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"ON": {
+"code": "E_03_004",
+"entry": "on",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Straight",
+"repeated": false,
+"major": "Hand",
+"minor": "PalmBack",
+"contact": true,
+"other_handshape": "open_b",
+"twist": false
+}
+]
+},
+"OPEN": {
+"code": "G_03_088",
+"entry": "open",
+"parts": [
+{
+"handshape": "closed_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "closed_b",
+"twist": true
+}
+]
+},
+"ORANGE": {
+"code": "A_02_020",
+"entry": "orange",
+"parts": [
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": false
+}
+]
+},
+"OTHER": {
+"code": "B_02_043",
+"entry": "other",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": true
+}
+]
+},
+"OUTSIDE": {
+"code": "E_03_071",
+"entry": "outside",
+"parts": [
+{
+"handshape": "flatspread_5",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"OWL": {
+"code": "D_01_087",
+"entry": "owl",
+"parts": [
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": true,
+"major": "Head",
+"minor": "Eye",
+"contact": false,
+"other_handshape": "o",
+"twist": true
+}
+]
+},
+"PAIN": {
+"code": "C_03_033",
+"entry": "pain",
+"parts": [
+{
+"handshape": "flat_1",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "flat_1",
+"twist": true
+}
+]
+},
+"PANTS1": {
+"code": "A_01_058",
+"entry": "pants",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Z-shaped",
+"repeated": false,
+"major": "Body",
+"minor": "BodyAway",
+"second_minor": "BodyAway",
+"contact": false,
+"other_handshape": "open_b",
+"twist": false
+}
+]
+},
+"PANTS2": {
+"code": "K_02_104",
+"entry": "pants_2",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "Hips",
+"second_minor": "BodyAway",
+"contact": true,
+"other_handshape": "open_b",
+"twist": false
+}
+]
+},
+"PEN": {
+"code": "E_02_097",
+"entry": "pen",
+"parts": [
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Z-shaped",
+"repeated": false,
+"major": "Hand",
+"minor": "Palm",
+"second_minor": "FingerFront",
+"contact": true,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"PENCIL": {
+"code": "A_02_053",
+"entry": "pencil",
+"parts": [
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "f",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Straight",
+"major": "Hand",
+"minor": "Palm",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"PENNY": {
+"code": "D_01_049",
+"entry": "penny",
+"parts": [
+{
+"handshape": "flat_1",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"PERSON": {
+"code": "B_01_066",
+"entry": "person",
+"parts": [
+{
+"handshape": "p",
+"fingers": "im",
+"flexion": "Stacked",
+"flexion_change": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "p",
+"twist": false
+}
+]
+},
+"PHONE": {
+"code": "A_02_040",
+"entry": "telephone",
+"parts": [
+{
+"handshape": "y",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"contact": true,
+"twist": false
+}
+]
+},
+"PIG": {
+"code": "A_02_032",
+"entry": "pig",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "UnderChin",
+"contact": true,
+"twist": false
+}
+]
+},
+"PIZZA1": {
+"code": "G_01_013",
+"entry": "pizza_1",
+"parts": [
+{
+"handshape": "l",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "l",
+"twist": true
+}
+]
+},
+"PIZZA2": {
+"code": "E_02_085",
+"entry": "pizza_2",
+"parts": [
+{
+"handshape": "p",
+"fingers": "im",
+"flexion": "Stacked",
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+},
+{
+"handshape": "i",
+"fingers": "p",
+"flexion": "FullyOpen",
+"thumb_open": false,
+"thumb_contact": false
+},
+{
+"handshape": "v",
+"fingers": "im",
+"flexion": "FullyOpen",
+"spread": true,
+"thumb_open": false,
+"thumb_contact": false
+},
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true
+}
+]
+},
+"PJS": {
+"code": "E_03_102",
+"entry": "pjs",
+"parts": [
+{
+"handshape": "p",
+"fingers": "im",
+"flexion": "Stacked",
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": true
+},
+{
+"handshape": "i",
+"fingers": "p",
+"flexion": "FullyOpen",
+"thumb_open": false,
+"thumb_contact": false
+}
+]
+},
+"PLEASE": {
+"code": "B_02_007",
+"entry": "please",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Circular",
+"repeated": true,
+"major": "Body",
+"minor": "TorsoTop",
+"second_minor": "TorsoTop",
+"contact": true,
+"twist": false
+}
+]
+},
+"POLICEMAN1": {
+"code": "A_01_052",
+"entry": "policeman",
+"parts": [
+{
+"handshape": "curved_l",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "Clavicle",
+"contact": true,
+"twist": false
+}
+]
+},
+"POLICEMAN2": {
+"code": "K_03_104",
+"entry": "policeman_2",
+"parts": [
+{
+"handshape": "c",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "TorsoTop",
+"contact": true,
+"twist": false
+}
+]
+},
+"PRETEND": {
+"code": "D_03_062",
+"entry": "pretend",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"PRETTY": {
+"code": "C_01_022",
+"entry": "pretty",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"QUIET": {
+"code": "C_01_037",
+"entry": "quiet",
+"parts": [
+{
+"handshape": "closed_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "HeadAway",
+"contact": true,
+"other_handshape": "closed_b",
+"twist": false
+}
+]
+},
+"RADIO": {
+"code": "A_01_075",
+"entry": "radio",
+"parts": [
+{
+"handshape": "curved_5",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "HeadAway",
+"contact": false,
+"twist": true
+}
+]
+},
+"RAIN": {
+"code": "A_03_061",
+"entry": "rain",
+"parts": [
+{
+"handshape": "spread_open_e",
+"fingers": "imrp",
+"flexion": "Bent",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "spread_open_e",
+"twist": false
+}
+]
+},
+"READ": {
+"code": "A_01_022",
+"entry": "read",
+"parts": [
+{
+"handshape": "v",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Straight",
+"repeated": true,
+"major": "Hand",
+"minor": "HandAway",
+"second_minor": "HandAway",
+"contact": false,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"RED": {
+"code": "C_02_090",
+"entry": "red",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"REFRIGERATOR": {
+"code": "G_01_001",
+"entry": "refrigerator",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "BodyAway",
+"second_minor": "BodyAway",
+"contact": false,
+"other_handshape": "a",
+"twist": false
+},
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Curved",
+"repeated": true,
+"major": "Hand",
+"minor": "FingerBack",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "a",
+"twist": false
+}
+]
+},
+"RIDE1": {
+"code": "J_03_026",
+"entry": "ride_2",
+"parts": [
+{
+"handshape": "3",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Straight",
+"repeated": false,
+"major": "Hand",
+"minor": "FingerRadial",
+"contact": true,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"RIDE2": {
+"code": "F_03_023",
+"entry": "ride_1",
+"parts": [
+{
+"handshape": "curved_v",
+"fingers": "im",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Straight",
+"repeated": false,
+"major": "Hand",
+"minor": "FingerUlnar",
+"contact": true,
+"other_handshape": "C",
+"twist": false
+}
+]
+},
+"ROOM": {
+"code": "A_01_024",
+"entry": "room",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "open_b",
+"twist": false
+},
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "flat_b",
+"twist": false
+}
+]
+},
+"SAD": {
+"code": "B_02_053",
+"entry": "sad",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"other_handshape": "5",
+"twist": false
+}
+]
+},
+"SAME1": {
+"code": "B_02_009",
+"entry": "same_1",
+"parts": [
+{
+"handshape": "y",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"SAME2": {
+"code": "B_02_013",
+"entry": "same_2",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "1",
+"twist": false
+}
+]
+},
+"SCISSORS": {
+"code": "A_01_038",
+"entry": "scissors",
+"parts": [
+{
+"handshape": "v",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": true,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"SEE": {
+"code": "C_02_030",
+"entry": "see",
+"parts": [
+{
+"handshape": "p",
+"fingers": "im",
+"flexion": "Stacked",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Eye",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"SHIRT1": {
+"code": "A_01_028",
+"entry": "shirt",
+"parts": [
+{
+"handshape": "f",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "TorsoTop",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"major": "Body",
+"minor": "TorsoTop",
+"second_minor": "TorsoBottom",
+"contact": true,
+"other_handshape": "5",
+"twist": false
+}
+]
+},
+"SHIRT2": {
+"code": "K_01_108",
+"entry": "shirt_2",
+"parts": [
+{
+"handshape": "f",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "Clavicle",
+"second_minor": "BodyAway",
+"contact": true,
+"other_handshape": "f",
+"twist": false
+}
+]
+},
+"SHOES": {
+"code": "A_02_057",
+"entry": "shoes",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "s",
+"twist": false
+}
+]
+},
+"SHOP1": {
+"code": "D_03_058",
+"entry": "shop_2",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "flat_o",
+"twist": true
+}
+]
+},
+"SHOP2": {
+"code": "C_03_075",
+"entry": "shop_1",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Z-shaped",
+"repeated": false,
+"major": "Hand",
+"minor": "Palm",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "B",
+"twist": false
+}
+]
+},
+"SHOWER": {
+"code": "A_02_001",
+"entry": "shower",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": true,
+"spread_change": true,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"SICK": {
+"code": "B_01_072",
+"entry": "sick",
+"parts": [
+{
+"handshape": "open_8",
+"fingers": "m",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"contact": true,
+"other_handshape": "open_8",
+"twist": false
+}
+]
+},
+"SLEEP": {
+"code": "B_03_037",
+"entry": "sleep",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"SMILE1": {
+"code": "D_01_031",
+"entry": "smile",
+"parts": [
+{
+"handshape": "flat_1",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Mouth",
+"second_minor": "HeadAway",
+"contact": true,
+"other_handshape": "flat_1",
+"twist": true
+}
+]
+},
+"SMILE2": {
+"code": "K_03_023",
+"entry": "smile_2",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"other_handshape": "flat_o",
+"twist": false
+}
+]
+},
+"SNOW1": {
+"code": "A_01_057",
+"entry": "snow",
+"parts": [
+{
+"handshape": "flatspread_5",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Body",
+"minor": "TorsoTop",
+"second_minor": "BodyAway",
+"contact": true,
+"twist": false
+},
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "5",
+"twist": false
+}
+]
+},
+"SNOW2": {
+"code": "K_03_081",
+"entry": "snow_2",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "5",
+"twist": false
+}
+]
+},
+"STAIRS": {
+"code": "A_03_048",
+"entry": "stairs",
+"parts": [
+{
+"handshape": "bent_v",
+"fingers": "im",
+"flexion": "Bent",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"STAY": {
+"code": "F_02_050",
+"entry": "stay",
+"parts": [
+{
+"handshape": "y",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "y",
+"twist": false
+}
+]
+},
+"STICKY": {
+"code": "F_02_089",
+"entry": "sticky",
+"parts": [
+{
+"handshape": "8",
+"fingers": "m",
+"flexion": "Flat",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "8",
+"twist": false
+}
+]
+},
+"STORY1": {
+"code": "H_03_007",
+"entry": "story_3",
+"parts": [
+{
+"handshape": "f",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "g",
+"twist": false
+}
+]
+},
+"STORY2": {
+"code": "E_01_015",
+"entry": "story_1",
+"parts": [
+{
+"handshape": "8",
+"fingers": "m",
+"flexion": "Flat",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "8",
+"twist": true
+}
+]
+},
+"STORY3": {
+"code": "J_01_007",
+"entry": "story_2",
+"parts": [
+{
+"handshape": "o",
+"fingers": "imrp",
+"flexion": "Curved",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": true,
+"other_handshape": "o",
+"twist": true
+}
+]
+},
+"STUCK": {
+"code": "E_01_019",
+"entry": "stuck",
+"parts": [
+{
+"handshape": "v",
+"fingers": "im",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Body",
+"minor": "Neck",
+"contact": false,
+"twist": false
+}
+]
+},
+"SUN": {
+"code": "C_02_003",
+"entry": "sun",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": false,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Circular",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"contact": false,
+"twist": true
+}
+]
+},
+"SWIM1": {
+"code": "E_03_053",
+"entry": "swim",
+"parts": [
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "flat_b",
+"twist": false
+}
+]
+},
+"SWIM2": {
+"code": "K_03_106",
+"entry": "swim_2",
+"parts": [
+{
+"handshape": "flat_b",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "flat_b",
+"twist": false
+}
+]
+},
+"TABLE": {
+"code": "A_03_025",
+"entry": "table",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Arm",
+"minor": "ForearmBack",
+"contact": true,
+"twist": false
+}
+]
+},
+"TALK1": {
+"code": "C_01_008",
+"entry": "talk",
+"parts": [
+{
+"handshape": "4",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Chin",
+"contact": true,
+"twist": false
+}
+]
+},
+"TALK2": {
+"code": "H_01_023",
+"entry": "talk_2",
+"parts": [
+{
+"handshape": "flat_o",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"contact": false,
+"twist": false
+}
+]
+},
+"TASTE": {
+"code": "J_01_081",
+"entry": "taste",
+"parts": [
+{
+"handshape": "open_8",
+"fingers": "m",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Chin",
+"contact": true,
+"twist": false
+}
+]
+},
+"TEETH": {
+"code": "D_01_040",
+"entry": "teeth",
+"parts": [
+{
+"handshape": "bent_1",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": true,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"THANKYOU": {
+"code": "H_02_053",
+"entry": "thank_you",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Mouth",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"THAT": {
+"code": "C_03_059",
+"entry": "that",
+"parts": [
+{
+"handshape": "y",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"THERE": {
+"code": "D_02_060",
+"entry": "there",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"THINK": {
+"code": "C_03_053",
+"entry": "think",
+"parts": [
+{
+"handshape": "flat_1",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"contact": true,
+"twist": false
+}
+]
+},
+"THIRSTY": {
+"code": "C_03_071",
+"entry": "thirsty",
+"parts": [
+{
+"handshape": "flat_1",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Body",
+"minor": "Neck",
+"second_minor": "Neck",
+"contact": true,
+"twist": false
+}
+]
+},
+"TIGER": {
+"code": "A_01_050",
+"entry": "tiger",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": false,
+"other_handshape": "5",
+"twist": false
+}
+]
+},
+"TIME": {
+"code": "B_02_080",
+"entry": "time",
+"parts": [
+{
+"handshape": "bent_1",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Arm",
+"minor": "WristBack",
+"contact": true,
+"twist": false
+}
+]
+},
+"TOILET": {
+"code": "A_02_038",
+"entry": "toilet",
+"parts": [
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"TOMORROW": {
+"code": "F_02_040",
+"entry": "tomorrow",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"TONGUE": {
+"code": "G_03_057",
+"entry": "tongue",
+"parts": [
+{
+"handshape": "flat_h",
+"fingers": "im",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Mouth",
+"contact": true,
+"twist": false
+}
+]
+},
+"TOOTHBRUSH": {
+"code": "D_03_073",
+"entry": "toothbrush",
+"parts": [
+{
+"handshape": "flat_1",
+"fingers": "i",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"TOUCH": {
+"code": "G_03_063",
+"entry": "touch",
+"parts": [
+{
+"handshape": "open_8",
+"fingers": "m",
+"flexion": "Flat",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "BackAndForth",
+"repeated": false,
+"major": "Hand",
+"minor": "PalmBack",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "5",
+"twist": false
+}
+]
+},
+"TOY1": {
+"code": "H_03_070",
+"entry": "toy_3",
+"parts": [
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "baby_o",
+"twist": true
+}
+]
+},
+"TOY2": {
+"code": "J_01_056",
+"entry": "toy_2",
+"parts": [
+{
+"handshape": "curved_1",
+"fingers": "i",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"TOY3": {
+"code": "E_01_064",
+"entry": "toy_1",
+"parts": [
+{
+"handshape": "y",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "y",
+"twist": true
+}
+]
+},
+"TRASH": {
+"code": "A_01_035",
+"entry": "trash",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Arm",
+"minor": "ForearmUlnar",
+"second_minor": "ElbowBack",
+"contact": true,
+"twist": true
+}
+]
+},
+"TREE": {
+"code": "A_01_002",
+"entry": "tree",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": true
+}
+]
+},
+"TV": {
+"code": "C_02_038",
+"entry": "TV",
+"parts": [
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Bent",
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+},
+{
+"handshape": "v",
+"fingers": "im",
+"flexion": "FullyOpen",
+"spread": true,
+"thumb_open": false,
+"thumb_contact": false
+}
+]
+},
+"UNCLE": {
+"code": "D_02_011",
+"entry": "uncle",
+"parts": [
+{
+"handshape": "h",
+"fingers": "im",
+"flexion": "FullyOpen",
+"spread": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Forehead",
+"contact": false,
+"twist": false
+}
+]
+},
+"UNDERWEAR1": {
+"code": "A_03_023",
+"entry": "underwear",
+"parts": [
+{
+"handshape": "l",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "Hips",
+"second_minor": "BodyAway",
+"contact": true,
+"other_handshape": "l",
+"twist": false
+}
+]
+},
+"UNDERWEAR2": {
+"code": "K_02_112",
+"entry": "underwear_2",
+"parts": [
+{
+"handshape": "e",
+"fingers": "imrp",
+"flexion": "Bent",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Chin",
+"contact": true,
+"twist": false
+}
+]
+},
+"UP": {
+"code": "E_01_069",
+"entry": "up",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"US": {
+"code": "H_03_055",
+"entry": "us",
+"parts": [
+{
+"handshape": "flat_h",
+"fingers": "im",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Body",
+"minor": "Clavicle",
+"second_minor": "Clavicle",
+"contact": true,
+"twist": false
+}
+]
+},
+"VACUUM": {
+"code": "D_03_084",
+"entry": "vacuum",
+"parts": [
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Z-shaped",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"WAIT": {
+"code": "B_02_016",
+"entry": "wait",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"other_handshape": "5",
+"twist": false
+}
+]
+},
+"WATER": {
+"code": "A_02_031",
+"entry": "water",
+"parts": [
+{
+"handshape": "w",
+"fingers": "p",
+"flexion": "Curved",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Head",
+"minor": "Chin",
+"contact": true,
+"twist": false
+}
+]
+},
+"WE": {
+"code": "G_03_019",
+"entry": "we",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Body",
+"minor": "Clavicle",
+"second_minor": "Clavicle",
+"contact": true,
+"twist": true
+}
+]
+},
+"WET": {
+"code": "B_02_065",
+"entry": "wet",
+"parts": [
+{
+"handshape": "5",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "5",
+"twist": false
+}
+]
+},
+"WHERE": {
+"code": "B_02_035",
+"entry": "where",
+"parts": [
+{
+"handshape": "1",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"WHITE": {
+"code": "E_03_046",
+"entry": "white",
+"parts": [
+{
+"handshape": "flatspread_5",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": true,
+"spread_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "TorsoTop",
+"second_minor": "BodyAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"WHO": {
+"code": "C_01_041",
+"entry": "who",
+"parts": [
+{
+"handshape": "l",
+"fingers": "i",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Head",
+"minor": "Chin",
+"contact": true,
+"twist": false
+}
+]
+},
+"WHY": {
+"code": "D_01_067",
+"entry": "why",
+"parts": [
+{
+"handshape": "y",
+"fingers": "imr",
+"flexion": "FullyOpen",
+"flexion_change": true,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": false,
+"major": "Head",
+"minor": "Forehead",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"WILL": {
+"code": "F_03_025",
+"entry": "will",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "CheekNose",
+"second_minor": "HeadAway",
+"contact": false,
+"twist": false
+}
+]
+},
+"WINDOW": {
+"code": "A_03_042",
+"entry": "window",
+"parts": [
+{
+"handshape": "open_b",
+"fingers": "imrp",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"spread": false,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "AsymmetricalSameHandshape",
+"movement": "Straight",
+"repeated": true,
+"major": "Hand",
+"minor": "FingerRadial",
+"second_minor": "HandAway",
+"contact": true,
+"other_handshape": "open_b",
+"twist": false
+}
+]
+},
+"WOLF": {
+"code": "A_01_049",
+"entry": "wolf",
+"parts": [
+{
+"handshape": "flatspread_5",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": true,
+"spread": true,
+"spread_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "HeadAway",
+"second_minor": "HeadAway",
+"contact": true,
+"twist": false
+}
+]
+},
+"YELLOW": {
+"code": "D_01_020",
+"entry": "yellow",
+"parts": [
+{
+"handshape": "y",
+"fingers": "p",
+"flexion": "FullyOpen",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": false,
+"sign_type": "OneHanded",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": true
+}
+]
+},
+"YES": {
+"code": "G_03_074",
+"entry": "yes",
+"parts": [
+{
+"handshape": "s",
+"fingers": "imrp",
+"flexion": "FullyClosed",
+"flexion_change": false,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": true,
+"sign_type": "OneHanded",
+"movement": "Straight",
+"repeated": true,
+"major": "Neutral",
+"minor": "Neutral",
+"contact": false,
+"twist": false
+}
+]
+},
+"YESTERDAY": {
+"code": "D_01_024",
+"entry": "yesterday",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "OneHanded",
+"movement": "Curved",
+"repeated": false,
+"major": "Head",
+"minor": "Chin",
+"second_minor": "CheekNose",
+"contact": true,
+"twist": false
+}
+]
+},
+"YOURSELF": {
+"code": "E_02_081",
+"entry": "yourself",
+"parts": [
+{
+"handshape": "a",
+"fingers": "t",
+"thumb_open": true,
+"sign_type": "AsymmetricalDifferentHandshape",
+"movement": "Straight",
+"repeated": true,
+"major": "Hand",
+"minor": "FingerRadial",
+"contact": true,
+"other_handshape": "1",
+"twist": false
+}
+]
+},
+"YUCKY": {
+"code": "E_01_011",
+"entry": "yucky",
+"parts": [
+{
+"handshape": "1",
+"fingers": "m",
+"flexion": "Curved",
+"flexion_change": true,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Curved",
+"repeated": false,
+"major": "Neutral",
+"minor": "Neutral",
+"second_minor": "Neutral",
+"contact": false,
+"other_handshape": "1",
+"twist": false
+}
+]
+},
+"ZEBRA": {
+"code": "G_02_003",
+"entry": "zebra",
+"parts": [
+{
+"handshape": "flat_4",
+"fingers": "imrp",
+"flexion": "Flat",
+"flexion_change": false,
+"spread": true,
+"spread_change": false,
+"thumb_open": false,
+"thumb_contact": false,
+"sign_type": "SymmetricalOrAlternating",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "TorsoTop",
+"second_minor": "TorsoMid",
+"contact": true,
+"other_handshape": "flat_4",
+"twist": false
+}
+]
+},
+"ZIPPER": {
+"code": "D_01_034",
+"entry": "zipper",
+"parts": [
+{
+"handshape": "baby_o",
+"fingers": "i",
+"flexion": "Bent",
+"flexion_change": false,
+"thumb_open": true,
+"thumb_contact": true,
+"sign_type": "DominanceViolation",
+"movement": "Straight",
+"repeated": true,
+"major": "Body",
+"minor": "Waist",
+"second_minor": "TorsoTop",
+"contact": false,
+"other_handshape": "DominanceConditionViolation",
+"twist": false
+}
+]
+}
+}
+}

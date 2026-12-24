@@ -2,7 +2,7 @@
 
 Run via the console script ``sign-bridge`` (see :mod:`sign_bridge.main`) or
 directly with ``streamlit run src/sign_bridge/ui/app.py``. Wires the theme,
-global sidebar, and the three tabs together; all heavy ML work is lazy-loaded
+global sidebar, and the four tabs together; all heavy ML work is lazy-loaded
 inside the tabs so the page paints immediately. The app opens on a welcome screen
 (the landing page, :mod:`sign_bridge.ui.landing`); **Start signing** goes to the tabs
 and **Home page** in the sidebar comes back.
@@ -16,7 +16,13 @@ from __future__ import annotations
 import streamlit as st
 
 from sign_bridge.config import load_config
-from sign_bridge.ui.components import camera_view, controls, conversation, sign_player
+from sign_bridge.ui.components import (
+    camera_view,
+    controls,
+    conversation,
+    instructor,
+    sign_player,
+)
 from sign_bridge.ui.theme import inject_theme, masthead
 
 #: The welcome page fills the whole window: Streamlit's header, margins and column width are
@@ -78,8 +84,8 @@ def main() -> None:
     st.sidebar.button("Home page", key="go_home", width="stretch", on_click=_show, args=("home",))
     masthead(st.session_state["language"])
 
-    tab_sign, tab_speech, tab_conv = st.tabs(
-        ["Sign → Speech", "Speech → Sign", "Conversation"]
+    tab_sign, tab_speech, tab_conv, tab_learn = st.tabs(
+        ["Sign → Speech", "Speech → Sign", "Conversation", "Learn a sign"]
     )
     views: list[camera_view.LiveView] = []
     with tab_sign:
@@ -92,6 +98,8 @@ def main() -> None:
         conv_view = conversation.render(config)
         if conv_view is not None:
             views.append(conv_view)
+    with tab_learn:
+        instructor.render()
 
     camera_view.run_live_loop(config, views)
 

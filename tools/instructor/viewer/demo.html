@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Viewer check</title>
+<style>html,body{margin:0;height:100%}#v{height:100%;padding:12px;box-sizing:border-box;background:#F7F5F0}</style><div id="v"></div>
+<script src="viewer.js"></script><script>
+const q=new URLSearchParams(location.hash.slice(1));
+Promise.all(q.get("clip").split(",").map(c=>fetch(`/clips/${c}.json`).then(r=>r.json()))).then(signs=>{
+  const options=JSON.parse(q.get("o")||"{}");
+  window.v=SignInstructor.mount(document.getElementById("v"),{signs,options});
+});
+</script>
