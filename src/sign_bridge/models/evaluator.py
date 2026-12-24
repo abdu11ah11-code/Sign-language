@@ -127,6 +127,18 @@ def load_latest_model(language: str, config_path: str | None = None) -> tuple[An
     return load_ensemble(stems, meta.get("ensemble_weights"))
 
 
+def warm_up(model: Any) -> None:
+    """Make one throwaway guess, so that the first real one is as quick as the rest.
+
+    TensorFlow prepares a model at its first guess. For three models together that takes
+    about two seconds, against about 25 ms afterwards; in a live loop the camera stands
+    still meanwhile and the first signs are lost.
+    """
+    shape = tuple(model.input_shape)[1:]
+    if all(isinstance(n, int) for n in shape):  # (any length: nothing to prepare)
+        model.predict_on_batch(np.zeros((1, *shape), dtype=np.float32))
+
+
 def load_ensemble(stems: list[Path], weights: list[float] | None = None
                   ) -> tuple[Any, list[str], Any]:
     """Several saved models answering together (see :mod:`sign_bridge.models.ensemble`).

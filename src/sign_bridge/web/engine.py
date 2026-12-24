@@ -152,10 +152,11 @@ class Engine:
                 return got
             if isinstance(got, str):
                 raise RuntimeError(got)
-            from sign_bridge.models.evaluator import load_latest_model, load_model_meta
+            from sign_bridge.models.evaluator import load_latest_model, load_model_meta, warm_up
 
             try:
                 model, labels, scaler = load_latest_model(language)
+                warm_up(model)
                 meta = load_model_meta(language)
             except FileNotFoundError:
                 raise
