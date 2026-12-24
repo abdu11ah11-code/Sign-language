@@ -101,20 +101,35 @@ _KEY_HELP = {
 }
 
 
-def _save_key(provider: str, secrets_path: str) -> None:
-    from sign_bridge.language.sentence_ai import save_api_key
+def _save_key(provider: str, secrets_path: str, model: str) -> None:
+    """Keep the pasted key only if the AI answers with it, and say what happened."""
+    from sign_bridge.language.sentence_ai import SentenceAI, key_problem, save_api_key
 
     key = str(st.session_state.get("_ai_key_input") or "").strip()
-    if key:
-        save_api_key(provider, key, Path(secrets_path))
-        st.session_state["_ai_key_input"] = ""
-        st.session_state["_ai_key_saved"] = True
-        st.session_state.pop("_ai_writer", None)
+    problem = key_problem(provider, key)
+    if problem is None:
+        test = SentenceAI(provider, key, model=model, retries=0, timeout=8).compose(["Hello"])
+        if test.rejected:
+            problem = (f"{_KEY_HELP[provider][0]} does not accept this key. "
+                       "Copy it again, or make a new one.")
+        else:
+            save_api_key(provider, key, Path(secrets_path))
+            st.session_state.pop("_ai_writer", None)
+            st.session_state["_ai_key_change"] = False
+            st.session_state["_ai_key_saved"] = (
+                "Key saved. The AI answered, so sentences will work."
+                if test.error is None else f"Key saved, but the test did not work: {test.error}.")
+    st.session_state["_ai_key_problem"] = problem
+    st.session_state["_ai_key_input"] = ""
+
+
+def _change_key() -> None:
+    st.session_state["_ai_key_change"] = True
 
 
 def _ai_settings(config: AppConfig) -> None:
     """Sidebar block: AI sentence writer on/off and API key."""
-    from sign_bridge.language.sentence_ai import find_api_key
+    from sign_bridge.language.sentence_ai import find_api_key, key_problem
 
     provider = config.ai.provider
     st.markdown('<div class="fg-label">AI sentences</div>', unsafe_allow_html=True)
@@ -128,13 +143,22 @@ def _ai_settings(config: AppConfig) -> None:
              "\"Mom and Dad don't drink.\" Only the sign words are sent to the AI.")
     name, url, cost = _KEY_HELP[provider]
     secrets_path = config.resolve(Path(config.ai.secrets_file))
-    if find_api_key(provider, secrets_path):
+    saved = find_api_key(provider, secrets_path)
+    broken = key_problem(provider, saved) if saved else None
+    problem = st.session_state.pop("_ai_key_problem", None)
+    if saved and not broken and not st.session_state.get("_ai_key_change"):
         st.caption(f"{name} key: saved ✓")
-        if st.session_state.pop("_ai_key_saved", False):
-            st.success("Key saved. Finish a sentence to try it.")
+        if done := st.session_state.pop("_ai_key_saved", None):
+            st.success(done)
+        st.button("Change key", key="_ai_key_new", on_click=_change_key)
         return
+    if problem:
+        st.error(problem)
+    elif broken:
+        st.error(f"The saved {name} key is not a key, so the AI cannot write sentences. "
+                 "Paste the right one here.")
     st.caption(f"Needs a {name} API key ({cost}). Get one at [{url}]({url}), then paste it here.")
     st.text_input(f"{name} API key", type="password", key="_ai_key_input",
                   placeholder="paste your key", label_visibility="collapsed")
     st.button("Save key", key="_ai_key_save", on_click=_save_key,
-              args=(provider, str(secrets_path)))
+              args=(provider, str(secrets_path), config.ai.model))

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -67,6 +68,34 @@ def _load_pipeline(language: str, _cfg_id: int) -> tuple[Any, str | None]:
         return None, str(exc)
     except Exception as exc:  # noqa: BLE001 — surface any load error to UI
         return None, f"Could not load the recognizer: {exc}"
+
+
+_PRELOADED: set[tuple[str, int]] = set()
+
+
+def preload(config: AppConfig, language: str) -> None:
+    """Load the recognizer in the background while the person is still on the home page.
+
+    The first load takes about ten seconds (TensorFlow and the models). Started here, most
+    or all of it is over by the time the signing screen opens; the screen waits for the rest.
+    """
+    job = (language, id(config))
+    if job in _PRELOADED or os.environ.get("SIGN_BRIDGE_NO_PRELOAD"):
+        return
+    _PRELOADED.add(job)
+    threading.Thread(target=_load_pipeline, args=job, name="preload", daemon=True).start()
+
+
+def _vocabulary(config: AppConfig, language: str) -> list[str]:
+    """The signs the recognizer will answer with, known before it is loaded."""
+    folder = config.resolve(config.paths.models_dir)
+    try:
+        stem = json.loads((folder / f"{language}_latest.json").read_text(encoding="utf-8"))["stem"]
+        labels = json.loads((folder / f"{stem}.labels.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError, KeyError):
+        return []
+    mine = {s.upper() for s in load_my_signs(config, language)}
+    return [x for x in labels if x.upper() in mine] or labels
 
 
 @st.cache_resource(show_spinner="Opening camera…")
@@ -201,7 +230,7 @@ def _instructor_box(slot: Any, signs: Any, context: str, vocabulary: list[str]) 
             st.info(f"There is no reference recording of {display_name(gloss)}, so the instructor "
                     "does not show it. Ask a signer, or look it up in an ASL dictionary.")
             return
-        instructor.show([clip], height=640, panel=False)
+        instructor.show([clip], height=640, panel=False, key=f"{context}_howto_viewer")
         st.caption(f"{clip['about']}. {clip['record']['label']}. {clip['record']['reviewer']} "
                    "The tab Learn a sign explains it step by step.")
 
@@ -454,6 +483,10 @@ def render(
         c3.button("Speak", width="stretch", key=f"{context}_speak",
                   on_click=_speak_last, help="Speak the last signed sentence aloud.")
 
+    # The instructor comes first: it does not have to wait for the recognizer.
+    if howto_col is not None:
+        _how_to_sign(howto_col, config, language, context, _vocabulary(config, language))
+
     pipeline, err = _load_pipeline(language, id(config))
     entries = st.session_state["transcript"]
     if err or pipeline is None:
@@ -471,7 +504,6 @@ def render(
     with left:
         frame_slot = st.empty()
         caption_slot = st.empty()
-    howto_slot = howto_col.empty() if howto_col is not None else None
     with right:
         if context == "tab_sign":
             _my_signs_picker(pipeline, config, language, context)
@@ -487,9 +519,6 @@ def render(
         transcript=own_transcript, transcript_title=transcript_title,
         status=status_slot, audio=audio_slot,
     )
-
-    if howto_slot is not None:
-        _how_to_sign(howto_slot, config, language, context, pipeline.vocabulary)
 
     if not running:
         frame_slot.markdown(

@@ -13,10 +13,18 @@ the app can say so instead of making a movement up.
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from sign_bridge.instructor.records import FOLDER, SignRecord, Status, load_records
+from sign_bridge.instructor.records import (
+    FOLDER,
+    RECORDS_FILE,
+    REVIEWS_FILE,
+    SignRecord,
+    Status,
+    load_records,
+)
 from sign_bridge.language.psl_lexicon import display_name
 
 STATIC = Path(__file__).resolve().parents[1] / "ui" / "static"
@@ -39,9 +47,17 @@ class InstructorLibrary:
 
     @classmethod
     def load(cls, language: str = "asl", folder: Path | None = None) -> InstructorLibrary:
-        """The library of a language; empty when nothing has been built for it."""
+        """The library of a language; empty when nothing has been built for it.
+
+        The app asks for it several times on every click, so it is read again only after the
+        records or the reviews were written.
+        """
         base = folder or FOLDER
-        return cls(language, load_records(language, base), base)
+        stamp = tuple(
+            (f.stat().st_mtime_ns, f.stat().st_size) if f.is_file() else None
+            for f in (base / RECORDS_FILE, base / REVIEWS_FILE)
+        )
+        return _load(cls, language, base, stamp)
 
     def __len__(self) -> int:
         return len(self._signs)
@@ -76,6 +92,14 @@ class InstructorLibrary:
         data["about"] = about(record)
         data["record"] = summary(record)
         return data
+
+
+@lru_cache(maxsize=8)
+def _load(
+    cls: type[InstructorLibrary], language: str, base: Path, stamp: tuple[Any, ...]
+) -> InstructorLibrary:
+    del stamp  # only there to notice new files
+    return cls(language, load_records(language, base), base)
 
 
 def about(r: SignRecord) -> str:

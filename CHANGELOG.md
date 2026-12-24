@@ -16,6 +16,20 @@
 - `pyproject.toml` lists classifiers and project URLs; the README has a table of contents.
 - CI cancels superseded runs and has job timeouts.
 
+## 0.18.1 — the instructor is there at once, and wrong AI keys are caught
+
+- **Start signing** to the first picture of the instructor: about 2 s instead of 16 s. The recognizer
+  now loads in the background while the welcome page is open, and the instructor, **Speech → Sign**
+  and **Learn a sign** no longer wait for it.
+- Choosing another sign takes about 0.2 s instead of 1 to 2 s. The viewer stays open and only the
+  movement changes; the learner's camera, speed and marks stay as they were.
+- The viewer builds its shaders side by side and unpacks the skin's pictures on other threads.
+  Rendered frames are identical to those of 0.18.0.
+- AI sentences: a key is tested when it is saved. Text that cannot be a key, or a key the provider
+  refuses, is not kept, and the message says what to do. Google answers `400` to a wrong key; this
+  used to be shown as "gemini error 400".
+- Settings has a **Change key** button.
+
 ## 0.18.0 — a 3D instructor to learn signs from
 
 - New tab **Learn a sign**: a realistic 3D instructor whose hands, arms, head and face follow a

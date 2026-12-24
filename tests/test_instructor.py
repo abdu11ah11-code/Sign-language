@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import re
 from dataclasses import replace
 from pathlib import Path
@@ -21,6 +22,7 @@ from sign_bridge.instructor import library as lib_module
 from sign_bridge.instructor.library import InstructorLibrary
 from sign_bridge.instructor.phonology import coding, steps
 from sign_bridge.instructor.records import (
+    RECORDS_FILE,
     Check,
     SignRecord,
     Status,
@@ -28,7 +30,7 @@ from sign_bridge.instructor.records import (
     load_records,
     save_records,
 )
-from sign_bridge.instructor.viewer import BUNDLE, instructor_html
+from sign_bridge.instructor.viewer import BUNDLE, PAGE, instructor_html
 
 GOOD = Check("Handshape", True, "5 of 5", "5 of 5")
 BAD = Check("Palm direction", False, "40° off", "at most 20°")
@@ -195,3 +197,18 @@ def test_phone_server_serves_only_the_character(
 def test_installed_check_needs_every_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(lib_module, "STATIC", tmp_path)
     assert not lib_module.model_ready()
+
+
+# ── the viewer in the app ─────────────────────────────────────────────────────
+def test_the_library_is_read_again_after_a_review(folder: Path) -> None:
+    before = InstructorLibrary.load("asl", folder)
+    assert InstructorLibrary.load("asl", folder) is before          # not read again on every click
+    save_records(list(before.records.values()), folder)
+    os.utime(folder / RECORDS_FILE, ns=(1, 1))
+    assert InstructorLibrary.load("asl", folder) is not before
+
+
+def test_the_app_keeps_one_viewer_open_and_sends_it_the_next_sign() -> None:
+    page = (PAGE / "index.html").read_text(encoding="utf-8")
+    assert "window.viewer.next({ signs })" in page and "SignInstructor.mount(" in page
+    assert "next(" in BUNDLE.read_text(encoding="utf-8")

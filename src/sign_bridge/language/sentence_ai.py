@@ -64,6 +64,9 @@ KEY_NAMES = {
     "openai": "OPENAI_API_KEY",
 }
 
+#: The providers' names as a person knows them.
+NAMES = {"gemini": "Google Gemini", "anthropic": "Claude", "openai": "OpenAI"}
+
 SYSTEM_PROMPT = """\
 You turn the output of a sign-language recognizer into natural English.
 You receive the signs in the order they were signed (one gloss per item,
@@ -93,12 +96,14 @@ class AiResult:
         sentences: English readings, best first (never empty).
         source: Provider that wrote them, or ``"plain"`` for the fallback.
         error: Why the fallback was used, if it was.
+        rejected: The provider does not accept the API key.
     """
 
     signs: tuple[str, ...]
     sentences: tuple[str, ...]
     source: str
     error: str | None = None
+    rejected: bool = False
 
     @property
     def best(self) -> str:
@@ -154,6 +159,33 @@ def find_api_key(provider: str, secrets_path: Path | None = None) -> str | None:
     if not value and secrets_path is not None:
         value = str(_read_secrets(secrets_path).get(name) or "")
     return value.strip() or None
+
+
+def key_problem(provider: str, key: str) -> str | None:
+    """Why ``key`` cannot be an API key, or None when it looks like one.
+
+    Catches a password or a web address pasted by mistake. The pasted text itself is never
+    repeated, because it may be something private.
+    """
+    del provider  # the keys of all three are one long code of these characters
+    text = key.strip()
+    if not text:
+        return "The box is empty. Paste your key first."
+    if re.fullmatch(r"[A-Za-z0-9._-]{30,}", text):
+        return None
+    return (f"That is not an API key. A key is one long code of at least 30 letters and digits; "
+            f"what you pasted has {len(text)} characters"
+            + ("." if re.fullmatch(r"[A-Za-z0-9._-]+", text) else " and other signs in it."))
+
+
+def _complaint(exc: urllib.error.HTTPError, key: str | None) -> str:
+    """The provider's own words about a refused request, without the key."""
+    try:
+        said = json.loads(exc.read().decode("utf-8"))["error"]
+        text = str(said["message"] if isinstance(said, dict) else said)
+    except (OSError, ValueError, KeyError, TypeError):
+        return ""
+    return (text.replace(key, "(key)") if key else text)[:160]
 
 
 def save_api_key(provider: str, key: str, secrets_path: Path) -> None:
@@ -253,7 +285,7 @@ class SentenceAI:
         user = (f"Sign language: {self.language}\n"
                 f"Signs, in order: {json.dumps([s.upper() for s in signs_t])}")
         model = self.model or DEFAULT_MODELS[self.provider]
-        pause = RETRY_PAUSE
+        pause, rejected = RETRY_PAUSE, False
         for attempt in range(self.retries + 1):
             try:
                 reply = _CALLS[self.provider](model, str(self.api_key), system, user, self.timeout)
@@ -268,14 +300,20 @@ class SentenceAI:
             except urllib.error.HTTPError as exc:
                 retry = exc.code in RETRY_CODES
                 reason = f"{self.provider} error {exc.code}"
-                if exc.code in (401, 403):
-                    reason += " — check the API key"
+                said = _complaint(exc, self.api_key)
+                # Google answers 400 to a wrong key, the others 401 or 403.
+                if exc.code in (401, 403) or (exc.code == 400 and "api key" in said.lower()):
+                    rejected = True
+                    reason = (f"{NAMES[self.provider]} does not accept the saved API key. "
+                              "Open Settings, press Change key and paste the right one")
                 elif exc.code == 404:
                     reason += f" — model '{model}' not found; set ai.model in config.yaml"
                 elif exc.code == 429:
                     reason += " — rate limit / free quota reached, try again shortly"
                 elif exc.code in (500, 502, 503, 529):
                     reason += " — the AI service is busy; try again in a moment"
+                elif said:
+                    reason += f" — {said}"
             except (urllib.error.URLError, TimeoutError, OSError):
                 reason, retry = "no connection to the AI service", True
             except (KeyError, IndexError, TypeError, ValueError) as exc:
@@ -287,4 +325,4 @@ class SentenceAI:
             time.sleep(pause)
             pause *= 2
         log.warning("ai_sentence_fallback", provider=self.provider, reason=reason)
-        return AiResult(signs_t, (plain,), "plain", error=reason)
+        return AiResult(signs_t, (plain,), "plain", error=reason, rejected=rejected)

@@ -12,27 +12,36 @@ const GAZE = ["eyeLookUp", "eyeLookDown", "eyeLookIn", "eyeLookOut"];
 export class Avatar {
   constructor() { this.group = new THREE.Group(); this.bones = {}; this.meshes = []; this.idle = new Idle(); }
 
-  async load(url, { maxTexture = 4096, hair = 1, taps = 14, anisotropy = 8 } = {}) {
-    const tl = new THREE.TextureLoader();
-    const tex = (name, srgb) => tl.loadAsync(url(`instructor/${name}.webp`)).then((t) => {
+  // Everything is asked for at once. The figure is ready to have its shaders built as soon as its
+  // shape is here (`load`); its skin pictures may still be on their way (`dressed`).
+  async load(url, { maxTexture = 4096, hair = 1, taps = 14, anisotropy = 8, send = () => {} } = {}) {
+    // createImageBitmap unpacks a picture on another thread, so the page never stands still for it.
+    const fill = async (t, name) => {
+      const file = await fetch(url(`instructor/${name}.webp`)).then((r) => { if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.blob(); });
+      const as = { premultiplyAlpha: "none", colorSpaceConversion: "none" };
+      let image = await createImageBitmap(file, as);
+      if (image.width > maxTexture) image = await createImageBitmap(image, { ...as, resizeWidth: maxTexture, resizeHeight: maxTexture, resizeQuality: "high" });
+      t.image = image; t.needsUpdate = true;
+      send(t);
+    };
+    const coming = [], tex = (name, srgb) => {
+      const t = new THREE.Texture();
       t.flipY = false; t.anisotropy = anisotropy;
       t.wrapS = t.wrapT = name === "knit_normal" ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
       if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-      if (t.image.width > maxTexture) {
-        const c = document.createElement("canvas"); c.width = c.height = maxTexture;
-        c.getContext("2d").drawImage(t.image, 0, 0, maxTexture, maxTexture); t.image = c;
-      }
+      coming.push(fill(t, name));
       return t;
-    });
+    };
     const names = ["head_colour", "head_normal", "head_surface", "arms_colour", "arms_normal", "arms_surface",
       "chest_colour", "chest_normal", "chest_surface", "sclera", "iris", "mouth", "knit_normal"];
-    const [gltf, skel, strands, ...maps] = await Promise.all([
+    const T = Object.fromEntries(names.map((n) => [n, tex(n, /colour|sclera|iris|mouth/.test(n))]));
+    this.dressed = Promise.all(coming);
+    this.dressed.catch(() => {});                        // reported where it is waited for
+    const [gltf, skel, strands] = await Promise.all([
       new GLTFLoader().loadAsync(url("instructor.glb")),
       fetch(url("skeleton.json")).then((r) => r.json()),
       fetch(url("instructor_hair.bin")).then((r) => r.arrayBuffer()),
-      ...names.map((n) => tex(n, /colour|sclera|iris|mouth/.test(n))),
     ]);
-    const T = Object.fromEntries(names.map((n, i) => [n, maps[i]]));
     this.skeleton = skel;
     const skin = (n, beard) => shade.skin({ map: T[`${n}_colour`], normalMap: T[`${n}_normal`], surface: T[`${n}_surface`], beard, taps });
     const mats = {

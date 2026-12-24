@@ -13,9 +13,11 @@ from collections.abc import Sequence
 from typing import Any
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 from sign_bridge.instructor.library import InstructorLibrary, model_ready
 from sign_bridge.instructor.records import QUALIFICATIONS, Status, add_review
+from sign_bridge.instructor.viewer import PAGE
 
 _LANGUAGE = {"asl": "American Sign Language (ASL)", "psl": "Pakistan Sign Language (PSL)"}
 
@@ -27,17 +29,25 @@ def library(language: str) -> InstructorLibrary:
     return InstructorLibrary.load(language)
 
 
-def show(clips: Sequence[dict[str, Any]], height: int, **options: Any) -> None:
-    """Embed the viewer. The page is built from SignBridge's own files, so it is trusted HTML."""
-    from sign_bridge.instructor.viewer import instructor_html
+_viewer = components.declare_component("signbridge_instructor", path=str(PAGE))
 
-    page = instructor_html(clips, **options)
-    if hasattr(st, "iframe"):
-        st.iframe(page, height=height)
-    else:
-        import streamlit.components.v1 as components
 
-        components.html(page, height=height)
+def show(
+    clips: Sequence[dict[str, Any]],
+    height: int,
+    *,
+    key: str,
+    panel: bool = True,
+    padding: int = 0,
+) -> None:
+    """The viewer with ``clips``. Under the same ``key`` it stays open and only the sign changes."""
+    _viewer(signs=list(clips), options={"panel": panel}, height=height, padding=padding, key=key)
+
+
+def warm_up() -> None:
+    """Load the character while the person is still on the home page. Nothing is shown."""
+    if model_ready():
+        _viewer(warm=True, height=0, key="instructor_warm")
 
 
 def render() -> None:
@@ -72,7 +82,7 @@ def render() -> None:
     clip = lib.clip(str(sign))
     if clip is None:
         return
-    show([clip], height=690, padding=2)
+    show([clip], height=690, padding=2, key=f"learn_viewer_{language}")
     _about(lib, str(sign))
 
 

@@ -23,10 +23,8 @@ const svg = (d) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/>
 export class Viewer {
   constructor(root, data) {
     const o = this.o = { speed: 1, mirror: false, lefty: false, loop: true, play: true, view: "front", panel: true, joints: false, path: false, ...data.options };
-    this.data = data;
-    this.clips = data.signs.map((s) => new Clip(s));
-    this.seq = new Sequence(this.clips);
-    this.t = 0; this.rate = o.speed; this.loop = o.loop; this.playing = false; this.range = null; this.clock = 0; this.rest = 0;
+    this.#take(data);
+    this.rate = o.speed; this.loop = o.loop; this.playing = false; this.clock = 0;
     this.show = { joints: o.joints, path: o.path };
     this.#build(root);
     // Nothing is loaded until the viewer can be seen (it may sit in a closed tab).
@@ -36,10 +34,39 @@ export class Viewer {
     addEventListener("pagehide", () => this.stage?.renderer.dispose(), { once: true });
   }
 
+  #take(data) {
+    this.data = data;
+    this.clips = data.signs.map((s) => new Clip(s));
+    this.seq = new Sequence(this.clips);
+    this.t = 0; this.rest = 0; this.range = null; this.at = null; this.word = null; this.told = null;
+  }
+
+  // The next sign in the same viewer. The character stays, and so do the learner's camera,
+  // speed, hand and marks; only the movement and its explanation change.
+  next(data) {
+    this.#take(data);
+    this.#name();
+    if (!this.cameras) return;                           // still loading: it starts with this sign
+    this.cameras.frame(this.clips);
+    this.dominant = this.clips[0].dominant || "r"; this.away = null;
+    this.score.set(this.seq, data.signs.map((x) => x.label));
+    if (!this.ready) return;
+    if (this.cameras.free) this.#sync(); else this.view(this.cameras.name);
+    if (this.o.play && !matchMedia("(prefers-reduced-motion: reduce)").matches) this.play(); else this.seek(this.seq.timeOf(0, this.clips[0].on));
+  }
+
+  // everything on the page that belongs to one sign
+  #name() {
+    const one = this.clips.length === 1, s = this.data.signs[0];
+    this.box.setAttribute("aria-label", `${one ? s.label : this.data.signs.map((x) => x.label).join(" ")}, shown by the 3D instructor`);
+    this.box.classList.toggle("panel", Boolean(this.o.panel) && one);
+    this.$(".side").replaceChildren(); this.$(".word").textContent = "";
+    if (one) this.#panel(s);
+  }
+
   #build(root) {
-    const one = this.clips.length === 1, s = this.data.signs[0], name = one ? s.label : this.data.signs.map((x) => x.label).join(" ");
     if (!document.getElementById("si-css")) { const c = document.createElement("style"); c.id = "si-css"; c.textContent = CSS; document.head.append(c); }
-    const box = this.box = el(`<section class="si" aria-label="${esc(name)}, shown by the 3D instructor">
+    const box = this.box = el(`<section class="si">
       <div class="main">
         <div class="stage"><canvas class="gl" aria-hidden="true"></canvas><canvas class="marks" aria-hidden="true"></canvas>
           <div class="views" role="group" aria-label="Camera">${VIEWS.map(([k, n]) => `<button data-view="${k}" aria-pressed="false">${n}</button>`).join("")}</div>
@@ -61,10 +88,9 @@ export class Viewer {
       </div>
       <aside class="side"></aside></section>`);
     root.replaceChildren(box);
-    box.classList.toggle("panel", Boolean(this.o.panel) && one);
     this.$ = (q) => box.querySelector(q);
     this.stageBox = this.$(".stage");
-    if (one) this.#panel(s);
+    this.#name();
     this.score = new Score(this.$(".score"), (t) => { this.pause(); this.range = null; this.seek(t); this.#sync(); });
     this.score.lefty = this.o.lefty;
     box.addEventListener("click", (e) => this.#click(e.target.closest("button")));
@@ -88,20 +114,26 @@ export class Viewer {
   async #start(root, base) {
     const began = performance.now();
     const small = Math.min(innerWidth, innerHeight) < 520 || /Android|iPhone|iPad/.test(navigator.userAgent);
-    this.stage = new Stage(this.$(".gl"), { quality: small ? "low" : "high" });
     this.avatar = new Avatar();
+    // The skin's pictures go to the graphics card one by one, as they arrive.
+    const send = (t) => { if (this.stage) this.stage.renderer.initTexture(t); };
+    const here = this.avatar.load((f) => base + f, { maxTexture: small ? 1024 : 4096, hair: small ? 0.55 : 1, taps: small ? 7 : 14, send });
+    this.stage = new Stage(this.$(".gl"), { quality: small ? "low" : "high", check: this.o.check });
     this.overlay = new Overlay(this.$(".marks"), this.avatar, this.stage);
     this.cameras = new Cameras(this.stage.camera);
     this.cameras.frame(this.clips);
     this.score.set(this.seq, this.data.signs.map((x) => x.label));
     this.#resize(); this.#sync();
-    await this.avatar.load((f) => base + f, { maxTexture: small ? 1024 : 4096, hair: small ? 0.55 : 1, taps: small ? 7 : 14 });
+    await here;
     this.stage.scene.add(this.avatar.group);
     this.stage.hidden.push(this.avatar.hair, ...this.avatar.meshes.filter((m) => ["brows", "lashes"].includes(m.name)));
     this.ratio = this.top = Math.min(devicePixelRatio || 1, 2);
     this.dominant = this.clips[0].dominant || "r";
     this.#resize();
     this.view(this.o.view, true);
+    this.cameras.update(1);
+    this.avatar.apply(this.clips[0], this.seq.at(0).pose);
+    await Promise.all([this.stage.prepare(this.avatar.meshes), this.avatar.dressed]);
     new ResizeObserver(() => this.#resize()).observe(this.box);
     this.#drag();
     this.visible = true;
@@ -310,4 +342,18 @@ export class Viewer {
   }
 }
 
-window.SignInstructor = { mount: (root, data) => new Viewer(root, data) };
+// Loads the character out of sight and lets go of it again. The browser keeps the files and the
+// built shaders, so the first viewer the person opens is there at once.
+async function warm(base = "/app/static/") {
+  const began = performance.now(), stage = new Stage(document.createElement("canvas")), avatar = new Avatar();
+  try {
+    stage.resize(64, 64, 1);
+    await avatar.load((f) => base + f);
+    stage.scene.add(avatar.group);
+    await Promise.all([stage.prepare(avatar.meshes), avatar.dressed]);
+    stage.render();
+    console.log(`LOG instructor warmed up in ${Math.round(performance.now() - began)} ms`);
+  } finally { stage.renderer.dispose(); stage.renderer.forceContextLoss(); }
+}
+
+window.SignInstructor = { mount: (root, data) => new Viewer(root, data), warm: () => warm().catch((e) => console.warn(e)) };

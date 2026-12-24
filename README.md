@@ -237,8 +237,9 @@ model to write the signed words as natural English.
 1. Get an API key. **Google Gemini** has a free tier:
    <https://aistudio.google.com/apikey>.
 2. In the app sidebar, under **AI sentences**, paste the key and press
-   **Save key**. It is stored in `.streamlit/secrets.toml`, which is never
-   committed.
+   **Save key**. The app tries the key first and tells you if it is wrong. A
+   good key is stored in `.streamlit/secrets.toml`, which is never committed.
+   **Change key** replaces it later.
 3. Sign, then lower your hands or press **Finish**. The "AI sentence" box
    shows the signs and the English sentence (plus other readings when the
    signs are ambiguous).
