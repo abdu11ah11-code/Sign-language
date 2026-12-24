@@ -27,6 +27,7 @@ Entry = tuple[str, ...]
 
 
 def _entry_parts(entry: Entry) -> tuple[str, str, str]:
+    """Split an entry into ``(time, text, speaker)``; speaker defaults to signer."""
     ts, text = entry[0], entry[1]
     who = entry[2] if len(entry) > 2 else "signer"
     return ts, text, who
