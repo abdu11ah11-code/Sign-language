@@ -22,6 +22,8 @@
 - The web app can run as a public website (`create_app(..., public=True)`): no access code, and the
   laptop-only routes stay closed. `deploy/huggingface/` packages it as a Hugging Face Space, with the
   trained models encrypted.
+- People who open a shared link see the older 3D signer: the instructor's movements are made from ASL
+  Citizen, which may not be passed on. They also share a limit of 10 AI sentences a minute.
 
 ## 0.18.0 — a 3D instructor to learn signs from
 

@@ -100,29 +100,32 @@ class FakeEngine:
     def new_session(self, lang: str) -> RecognizerSession:
         return RecognizerSession(_Pipeline(), lang)
 
-    def signer_ready(self, lang: str) -> bool:
+    def signer_ready(self, lang: str, away: bool = False) -> bool:
         return True
 
     def library(self, lang: str) -> list[str]:
         return ["DOG"]
 
-    def known_signs(self, lang: str) -> list[str]:
+    def known_signs(self, lang: str, away: bool = False) -> list[str]:
         return ["DOG"]
 
-    def sample_signs(self, lang: str, n: int = 24) -> list[str]:
+    def sample_signs(self, lang: str, n: int = 24, away: bool = False) -> list[str]:
         return ["DOG"]
 
     def ai_ready(self) -> bool:
         return False
 
-    def compose(self, signs: list[str], lang: str) -> dict[str, Any]:
+    def compose(self, signs: list[str], lang: str, use_ai: bool = True) -> dict[str, Any]:
+        self.ai_asked = [*getattr(self, "ai_asked", []), use_ai]
         return {"signs": signs, "sentences": [" ".join(signs).capitalize() + "."],
                 "source": "plain", "error": None}
 
-    def plan(self, text: str, lang: str) -> dict[str, Any]:
+    def plan(self, text: str, lang: str, away: bool = False) -> dict[str, Any]:
         return {"words": [{"word": text, "sign": "DOG"}], "playable": 1, "missing": [], "known": 1}
 
-    def sign_page(self, text: str, lang: str, slow: bool, mirror: bool, height: int) -> str:
+    def sign_page(self, text: str, lang: str, slow: bool, mirror: bool, height: int,
+                  away: bool = False) -> str:
+        self.page_away = away
         return f"<!doctype html><p>{text}</p>"
 
     def save_key(self, key: str) -> None:
@@ -260,3 +263,45 @@ def test_public_site_never_trusts_a_local_looking_visitor(public_app: Any) -> No
         assert c.post("/api/key", json={"key": "AIza-test-key"}).status_code == 403
         assert c.get("/api/share").status_code == 403
     assert engine.saved == []
+
+
+# ── a link shared with other people ──────────────────────────────────────────
+def test_visitors_never_get_the_instructor_movements(server: Any) -> None:
+    """They are made from ASL Citizen, which may not be passed on."""
+    engine, share, app = server
+    with _client(app, "127.0.0.1") as c:
+        c.get("/api/signer", params={"text": "dog"})
+        assert engine.page_away is False
+        c.get("/api/signer", params={"text": "dog", "k": share.token}, headers={"cf-ray": "x"})
+        assert engine.page_away is True
+
+
+def test_engine_gives_visitors_no_instructor_signs(monkeypatch: pytest.MonkeyPatch) -> None:
+    from sign_bridge.config import load_config
+    from sign_bridge.web import engine as mod
+
+    class Lib(list):
+        folder = Path()
+
+        def signs(self) -> list[str]:
+            return list(self)
+
+    monkeypatch.setattr(mod.InstructorLibrary, "load", classmethod(lambda *a: Lib(["DOG"])))
+    monkeypatch.setattr(mod, "model_ready", lambda: True)
+    e = mod.Engine(load_config())
+    assert e.instructor("asl").signs() == ["DOG"]
+    assert e.instructor("asl", away=True).signs() == []
+
+
+def test_visitors_share_a_limited_number_of_ai_sentences(server: Any) -> None:
+    from sign_bridge.web.server import AWAY_AI_PER_MINUTE
+
+    engine, share, app = server
+    body = {"signs": ["DOG"], "lang": "asl"}
+    with _client(app, "10.0.0.5") as c:
+        for _ in range(AWAY_AI_PER_MINUTE + 1):
+            assert c.post(f"/api/compose?k={share.token}", json=body).status_code == 200
+    assert engine.ai_asked == [True] * AWAY_AI_PER_MINUTE + [False]
+    with _client(app, "127.0.0.1") as c:      # the laptop itself is never held back
+        c.post("/api/compose", json=body)
+    assert engine.ai_asked[-1] is True

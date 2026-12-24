@@ -117,8 +117,8 @@ async function refreshStatus() {
   }
   const st = app.status;
   const m = st.models[S.lang];
-  if (st.hosted) {
-    $("#privacy-note").textContent = "Prototype, not a certified interpreter. Your video stays in your browser: only hand, body and lip points are sent to the server. Voice recordings are sent to be written down and are not kept.";
+  if (!st.local) {
+    $("#privacy-note").textContent = "Prototype, not a certified interpreter. Your video stays in your browser: only hand, body and lip points are sent to the server. Voice recordings are sent to be written down and are not kept. The 3D signer's movements are adapted from Google's ASL Signs dataset (CC BY 4.0).";
   }
   $("#asl-info").textContent = st.models.asl.error ? "Not installed" : "250 signs";
   $("#psl-info").textContent = st.models.psl.error ? "Not installed" : "40 Urdu letters";

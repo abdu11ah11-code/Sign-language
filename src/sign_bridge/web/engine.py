@@ -223,8 +223,16 @@ class Engine:
         self._writers[language] = (sig, writer)
         return writer
 
-    def compose(self, signs: list[str], language: str) -> dict[str, Any]:
-        """English for a list of signs: ``{"sentences": [...], "source": ..., "error": ...}``."""
+    def compose(self, signs: list[str], language: str, use_ai: bool = True) -> dict[str, Any]:
+        """English for a list of signs: ``{"sentences": [...], "source": ..., "error": ...}``.
+
+        ``use_ai=False`` joins the words without asking the AI service.
+        """
+        if not use_ai:
+            from sign_bridge.language.sentence_ai import plain_sentence
+
+            return {"signs": signs, "sentences": [plain_sentence(signs)], "source": "plain",
+                    "error": "many people are using the AI right now"}
         result = self.writer(language).compose(signs)
         return {"signs": list(result.signs), "sentences": list(result.sentences),
                 "source": result.source, "error": result.error}
@@ -269,29 +277,34 @@ class Engine:
             self._libraries[language] = SignLibrary.load(path)
         return self._libraries[language]
 
-    def instructor(self, language: str) -> InstructorLibrary:
-        """The 3D instructor's signs (empty when its files are not installed)."""
+    def instructor(self, language: str, away: bool = False) -> InstructorLibrary:
+        """The 3D instructor's signs (empty when its files are not installed).
+
+        ``away`` is a visitor on another device. Their browser would receive the movement
+        files, which are made from ASL Citizen and may not be passed on, so they get none and
+        see the older 3D signer (made from Google's CC BY 4.0 ASL Signs data) instead.
+        """
         lib = InstructorLibrary.load(language)
-        return lib if model_ready() else InstructorLibrary(language, {}, lib.folder)
+        return lib if model_ready() and not away else InstructorLibrary(language, {}, lib.folder)
 
-    def known_signs(self, language: str) -> list[str]:
+    def known_signs(self, language: str, away: bool = False) -> list[str]:
         """The signs the 3D signer can show."""
-        return self.instructor(language).signs() or sorted(self.library(language).glosses())
+        return self.instructor(language, away).signs() or sorted(self.library(language).glosses())
 
-    def signer_ready(self, language: str) -> bool:
+    def signer_ready(self, language: str, away: bool = False) -> bool:
         """True when the 3D signer can play signs."""
         from sign_bridge.ui.figure3d import person_model
 
-        if len(self.instructor(language)):
+        if len(self.instructor(language, away)):
             return True
         lib = self.library(language)
         return bool(len(lib) and lib.has_depth and person_model())
 
-    def plan(self, text: str, language: str) -> dict[str, Any]:
+    def plan(self, text: str, language: str, away: bool = False) -> dict[str, Any]:
         """How a sentence will be signed: each word with its sign, or none."""
         from sign_bridge.inference.text_to_motion import plan_motion
 
-        known = self.known_signs(language)
+        known = self.known_signs(language, away)
         plan = plan_motion(text, known)
         return {
             "words": [{"word": w.word, "sign": display(w.gloss) if w.gloss else None}
@@ -302,12 +315,12 @@ class Engine:
         }
 
     def sign_page(self, text: str, language: str, slow: bool = False,
-                  mirror: bool = False, height: int = 520) -> str | None:
+                  mirror: bool = False, height: int = 520, away: bool = False) -> str | None:
         """A self-contained page where the 3D person signs ``text`` (None if no sign fits)."""
         from sign_bridge.inference.text_to_motion import plan_motion
         from sign_bridge.ui.figure3d import join_clips, sign_3d_html
 
-        signs = self.instructor(language)
+        signs = self.instructor(language, away)
         if len(signs):
             from sign_bridge.instructor.viewer import instructor_html
 
@@ -323,9 +336,9 @@ class Engine:
         return sign_3d_html(joined, speed=0.6 if slow else 1.0, mirror=mirror, height=height,
                             title=" ".join(s.word for s in segments), segments=segments)
 
-    def sample_signs(self, language: str, n: int = 24) -> list[str]:
+    def sample_signs(self, language: str, n: int = 24, away: bool = False) -> list[str]:
         """A few sign names the 3D person knows, for hints."""
-        return [display(g) for g in self.known_signs(language)[:n]]
+        return [display(g) for g in self.known_signs(language, away)[:n]]
 
 
 class RecognizerSession:

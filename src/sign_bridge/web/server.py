@@ -31,8 +31,10 @@ import json
 import re
 import secrets
 import threading
+import time
 import urllib.request
 import webbrowser
+from collections import deque
 from pathlib import Path
 from typing import Any
 
@@ -62,6 +64,9 @@ HOLISTIC_FILES = frozenset({
 COOKIE = "sb_access"
 MAX_QUEUE = 90          # frames waiting for the model before the oldest are dropped
 MAX_UPLOAD = 20_000_000
+#: AI sentences per minute for all visitors on other devices together, so that a shared
+#: link cannot use up the owner's free AI quota. This laptop is not counted.
+AWAY_AI_PER_MINUTE = 10
 
 
 class Share:
@@ -150,6 +155,19 @@ def create_app(engine: Engine, share: Share, public: bool = False) -> Any:
         code = conn.cookies.get(COOKIE) or conn.query_params.get("k") or ""
         return secrets.compare_digest(code, share.token)
 
+    away_ai: deque[float] = deque()
+
+    def may_use_ai(conn: Any) -> bool:
+        if is_local(conn):
+            return True
+        now = time.monotonic()
+        while away_ai and now - away_ai[0] > 60:
+            away_ai.popleft()
+        if len(away_ai) >= AWAY_AI_PER_MINUTE:
+            return False
+        away_ai.append(now)
+        return True
+
     def denied() -> Response:
         return PlainTextResponse(
             "This SignBridge needs its access code. Scan the QR code shown on the laptop.",
@@ -218,13 +236,14 @@ def create_app(engine: Engine, share: Share, public: bool = False) -> Any:
         if not allowed(request):
             return denied()
         lang = lang_of(request)
+        away = not is_local(request)
 
         def build() -> dict[str, Any]:
             return {
                 "models": {lg: engine.model_status(lg) for lg in LANGUAGES},
-                "signer": engine.signer_ready(lang),
-                "signerSigns": len(engine.known_signs(lang)),
-                "examples": engine.sample_signs(lang, 40),
+                "signer": engine.signer_ready(lang, away),
+                "signerSigns": len(engine.known_signs(lang, away)),
+                "examples": engine.sample_signs(lang, 40, away),
                 "ai": engine.ai_ready(),
                 "local": is_local(request),
                 "hosted": public,
@@ -236,10 +255,11 @@ def create_app(engine: Engine, share: Share, public: bool = False) -> Any:
         if not allowed(request):
             return denied()
         body = await request.json()
-        signs = [str(s) for s in body.get("signs", [])][:40]
+        signs = [str(s)[:40] for s in body.get("signs", [])][:40]
         lang = str(body.get("lang", "asl")).lower()
         result = await asyncio.to_thread(engine.compose, signs,
-                                         lang if lang in LANGUAGES else "asl")
+                                         lang if lang in LANGUAGES else "asl",
+                                         may_use_ai(request))
         return JSONResponse(result)
 
     async def transcribe(request: Request) -> Response:
@@ -261,7 +281,8 @@ def create_app(engine: Engine, share: Share, public: bool = False) -> Any:
         if not allowed(request):
             return denied()
         text = str(request.query_params.get("text", ""))[:300]
-        result = await asyncio.to_thread(engine.plan, text, lang_of(request))
+        result = await asyncio.to_thread(engine.plan, text, lang_of(request),
+                                         not is_local(request))
         return JSONResponse(result)
 
     async def signer(request: Request) -> Response:
@@ -271,7 +292,8 @@ def create_app(engine: Engine, share: Share, public: bool = False) -> Any:
         text = str(q.get("text", ""))[:300]
         height = max(240, min(int(q.get("h", "520") or 520), 1200))
         page = await asyncio.to_thread(engine.sign_page, text, lang_of(request),
-                                       q.get("slow") == "1", q.get("mirror") == "1", height)
+                                       q.get("slow") == "1", q.get("mirror") == "1", height,
+                                       not is_local(request))
         if page is None:
             return HTMLResponse("<!doctype html><title>No signs</title>", status_code=404)
         return HTMLResponse(page)
