@@ -8,7 +8,7 @@
 ## Unreleased — repository housekeeping
 
 - Added the MIT `LICENSE` file (already declared in `pyproject.toml`) and linked it from the README.
-- GitHub Actions CI runs `ruff check` and the 272-test `pytest` suite on every push and pull request.
+- GitHub Actions CI runs `ruff check` and the 312-test `pytest` suite on every push and pull request.
 - Added `.editorconfig`; `.gitignore` now also covers coverage output and the phone server's access code.
 - CONTRIBUTING's test count is up to date.
 - Added docstrings to every subpackage, every config section and several small public helpers.
@@ -20,6 +20,7 @@
 - CI jobs get read-only repository access.
 - New tests for config loading (unknown keys, ranges, `SIGN_BRIDGE_CONFIG`) and the text-to-speech wrapper.
 - New tests for the fallback logger, speech-to-text, microphone capture, the frame overlay and the evaluator.
+- New tests for the model spec registry, the readout HTML fragments, the threaded camera, the theme CSS and the collector banner.
 
 ## 0.17.8 — layout fixes, F1 scores, launcher
 
