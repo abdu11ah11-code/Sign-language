@@ -41,3 +41,23 @@ def test_segment_sign_links_how_to_sign_for_asl_only() -> None:
 def test_segment_sign_idle_prompt_depends_on_hands() -> None:
     assert "ready" in readout.segment_sign_html(None, False, "idle", True)
     assert "show your hands" in readout.segment_sign_html(None, False, "idle", False)
+
+
+# ── confidence and candidates ────────────────────────────────────────────
+def test_confidence_gauge_clamps_to_zero_and_hundred() -> None:
+    assert "width:100%" in readout.confidence_gauge_html(1.7)
+    assert "width:0%" in readout.confidence_gauge_html(-0.3)
+    assert "<em>64% confidence</em>" in readout.confidence_gauge_html(0.64)
+
+
+def test_top_predictions_empty_is_blank() -> None:
+    assert readout.top_predictions_html([], threshold=0.5) == ""
+
+
+def test_top_predictions_draw_one_bar_per_candidate_with_the_threshold_tick() -> None:
+    page = readout.top_predictions_html([("HELLO", 0.8), ("THANK_YOU", 0.15)],
+                                        threshold=0.6, title="Best <guesses>")
+    assert page.count('class="fg-cand"') == 2
+    assert page.count('class="tick" style="left:60%"') == 2
+    assert "width:80%" in page and "Thank You" in page
+    assert "Best &lt;guesses&gt;" in page
