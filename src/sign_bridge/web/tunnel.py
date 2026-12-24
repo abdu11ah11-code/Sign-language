@@ -22,7 +22,10 @@ from sign_bridge.logging_conf import get_logger
 
 log = get_logger(__name__)
 
-_URL = re.compile(r"https://[a-z0-9-]+\.trycloudflare\.com")
+#: The link itself; not ``api.trycloudflare.com``, which cloudflared names in its errors.
+_URL = re.compile(r"https://(?!api\.)[a-z0-9-]+\.trycloudflare\.com")
+#: Asking for a link sometimes times out on Cloudflare's side (after 15 s), so ask again.
+ATTEMPTS = 5
 _WINDOWS_PLACES = (
     r"C:\Program Files (x86)\cloudflared\cloudflared.exe",
     r"C:\Program Files\cloudflared\cloudflared.exe",
@@ -61,27 +64,42 @@ class Tunnel:
         self.error: str | None = None
         self._proc: subprocess.Popen[str] | None = None
         self._ready = threading.Event()
+        self._stopped = False
 
     def start(self, wait: float = 25.0) -> str | None:
-        """Start the tunnel and wait for its link. Returns the link or None."""
+        """Start the tunnel and wait for its link. Returns the link or None.
+
+        Args:
+            wait: Seconds to wait for each of the :data:`ATTEMPTS` tries.
+        """
         exe = find_cloudflared()
         if exe is None:
             self.error = ("cloudflared is not installed. Install it once with: "
                           "winget install Cloudflare.cloudflared")
             return None
-        try:
-            self._proc = subprocess.Popen(
-                [exe, "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{self.port}"],
-                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                encoding="utf-8", errors="replace")
-        except OSError as exc:
-            self.error = f"Could not start cloudflared: {exc}"
-            return None
-        threading.Thread(target=self._read, name="tunnel-log", daemon=True).start()
-        self._ready.wait(wait)
-        if self.url is None and self.error is None:
-            self.error = "cloudflared started but gave no link yet; check your internet."
-        return self.url
+        for attempt in range(1, ATTEMPTS + 1):
+            self.error = None
+            self._ready.clear()
+            try:
+                self._proc = subprocess.Popen(
+                    [exe, "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{self.port}"],
+                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                    encoding="utf-8", errors="replace")
+            except OSError as exc:
+                self.error = f"Could not start cloudflared: {exc}"
+                return None
+            reader = threading.Thread(target=self._read, name="tunnel-log", daemon=True)
+            reader.start()
+            self._ready.wait(wait)
+            if self.url or self._stopped:
+                return self.url
+            log.info("tunnel_retry", attempt=attempt, reason=self.error)
+            self._proc.terminate()      # so a late link cannot appear beside the next try's
+            reader.join(5)
+            if self.url:                # it came just as time ran out, and is closed now
+                self.url = None
+        self.error = "Cloudflare gave no link; check your internet and start again."
+        return None
 
     def _read(self) -> None:
         """Read cloudflared's log until the link appears or the program exits."""
@@ -99,5 +117,6 @@ class Tunnel:
 
     def stop(self) -> None:
         """Close the tunnel if it is still running (safe to call twice)."""
+        self._stopped = True
         if self._proc and self._proc.poll() is None:
             self._proc.terminate()

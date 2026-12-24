@@ -19,6 +19,7 @@ from sign_bridge.capture.holistic import LIP_LANDMARK_INDICES, POSE_LANDMARK_IND
 from sign_bridge.web.engine import (
     FRAME_BYTES,
     BadFrame,
+    Engine,
     RecognizerSession,
     decode_frame,
     encode_frame,
@@ -305,3 +306,16 @@ def test_visitors_share_a_limited_number_of_ai_sentences(server: Any) -> None:
     with _client(app, "127.0.0.1") as c:      # the laptop itself is never held back
         c.post("/api/compose", json=body)
     assert engine.ai_asked[-1] is True
+
+
+def test_warm_up_loads_speech_too(monkeypatch: pytest.MonkeyPatch) -> None:
+    import threading
+
+    from sign_bridge.config import load_config
+    from sign_bridge.inference import stt
+
+    heard = threading.Event()
+    monkeypatch.setattr(Engine, "model", lambda self, lang: None)
+    monkeypatch.setattr(stt.SpeechToText, "transcribe", lambda self, audio: heard.set() or "")
+    Engine(load_config()).warm_up()
+    assert heard.wait(10)

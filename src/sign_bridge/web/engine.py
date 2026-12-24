@@ -168,14 +168,26 @@ class Engine:
                      signs=len(labels))
             return loaded
 
-    def warm_up(self) -> None:
-        """Load the models in the background so the first visitor does not wait."""
+    def warm_up(self, speech: bool = True) -> None:
+        """Load the models in the background so the first visitor does not wait.
+
+        ``speech=False`` leaves Whisper out, for a host that transcribes some other way.
+        """
         def run() -> None:
             for lang in LANGUAGES:
                 try:
                     self.model(lang)
                 except Exception as exc:  # noqa: BLE001
                     log.info("web_model_unavailable", language=lang, reason=str(exc))
+            if not speech:
+                return
+            try:  # the first recording otherwise waits ~15 s for Whisper to load
+                from sign_bridge.inference.stt import SpeechToText
+
+                silence = np.zeros(self.cfg.audio.sample_rate, dtype=np.float32)
+                SpeechToText(self.cfg.stt.whisper_model, self.cfg.stt.language).transcribe(silence)
+            except Exception as exc:  # noqa: BLE001
+                log.info("web_speech_unavailable", reason=str(exc))
         threading.Thread(target=run, name="sign-warmup", daemon=True).start()
 
     def model_status(self, language: str) -> dict[str, Any]:

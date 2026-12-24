@@ -37,3 +37,45 @@ def test_lan_address_is_none_when_offline(monkeypatch: pytest.MonkeyPatch) -> No
 
     monkeypatch.setattr(tunnel.socket, "socket", Offline)
     assert tunnel.lan_address() is None
+
+
+def test_url_pattern_ignores_cloudflares_own_address_in_errors() -> None:
+    line = 'failed to request quick Tunnel: Post "https://api.trycloudflare.com/tunnel": timeout'
+    assert tunnel._URL.search(line) is None
+
+
+class _Cloudflared:
+    """Stands in for the program: prints its lines, then exits."""
+
+    runs: list[list[str]] = []
+
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        self.stdout = iter(self.runs.pop(0))
+
+    def poll(self) -> int:
+        return 0
+
+    def terminate(self) -> None:
+        pass
+
+
+FAILED = ['Post "https://api.trycloudflare.com/tunnel": context deadline exceeded\n']
+
+
+def test_start_asks_again_when_cloudflare_times_out(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(tunnel, "find_cloudflared", lambda: "cloudflared")
+    monkeypatch.setattr(tunnel.subprocess, "Popen", _Cloudflared)
+    _Cloudflared.runs = [FAILED, FAILED, ["|  https://brave-lion-42.trycloudflare.com  |\n"]]
+    t = tunnel.Tunnel(8501)
+    assert t.start(wait=5) == "https://brave-lion-42.trycloudflare.com"
+    assert t.error is None
+
+
+def test_start_gives_up_with_a_reason(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(tunnel, "find_cloudflared", lambda: "cloudflared")
+    monkeypatch.setattr(tunnel.subprocess, "Popen", _Cloudflared)
+    _Cloudflared.runs = [FAILED] * tunnel.ATTEMPTS
+    t = tunnel.Tunnel(8501)
+    assert t.start(wait=5) is None
+    assert t.error is not None and "no link" in t.error
+    assert _Cloudflared.runs == []

@@ -83,6 +83,6 @@ site = create_app(engine, Share(secrets.token_urlsafe(18), 7860), public=True)
 server.router.routes[:0] = site.routes      # our page first, then Gradio's API routes
 
 if __name__ == "__main__":
-    engine.warm_up()
+    engine.warm_up(speech=False)
     server.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", "7860")),
                   ssr_mode=False, show_error=True)
