@@ -36,6 +36,8 @@
   movement changes; the learner's camera, speed and marks stay as they were.
 - The viewer builds its shaders side by side and unpacks the skin's pictures on other threads.
   Rendered frames are identical to those of 0.18.0.
+- The first signs after **Start** are no longer lost. The models make their slow first guess (about
+  2 s, then 25 ms) while they load, in the app and on the phone server.
 - AI sentences: a key is tested when it is saved. Text that cannot be a key, or a key the provider
   refuses, is not kept, and the message says what to do. Google answers `400` to a wrong key; this
   used to be shown as "gemini error 400".

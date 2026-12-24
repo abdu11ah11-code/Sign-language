@@ -142,3 +142,35 @@ def test_ensemble_of_different_signs_is_refused(tmp_path: Path) -> None:
     save_labels(["MOM", "DAD", "NO"], tmp_path / "asl_b.labels.json")
     with pytest.raises(ValueError, match="different signs"):
         load_ensemble([tmp_path / "asl_a", tmp_path / "asl_b"])
+
+
+def _install(monkeypatch: pytest.MonkeyPatch) -> _Fixed:
+    """Make every loader hand out one stand-in model over two signs."""
+    from sign_bridge.models import evaluator
+
+    model = _Fixed([0.2, 0.8])
+    monkeypatch.setattr(evaluator, "load_latest_model",
+                        lambda language: (model, ["YES", "NO"], IdentityScaler()))
+    monkeypatch.setattr(evaluator, "load_model_meta", lambda language: {})
+    return model
+
+
+def test_the_app_makes_the_slow_first_guess_while_loading(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A model's first guess takes about two seconds; the signer must never wait for it."""
+    from sign_bridge.ui.components import camera_view
+
+    model = _install(monkeypatch)
+    pipeline, error = camera_view._load_pipeline.__wrapped__("asl", 0)
+    assert error is None and pipeline is not None
+    assert [x.shape for x in model.seen] == [(1, 8, 188)]
+    assert pipeline.builder.sentences == [] and pipeline.builder.current_word == ""
+
+
+def test_the_phone_server_makes_the_slow_first_guess_while_loading(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from sign_bridge.web.engine import Engine
+
+    model = _install(monkeypatch)
+    Engine(load_config()).model("asl")
+    assert [x.shape for x in model.seen] == [(1, 8, 188)]

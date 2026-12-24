@@ -52,10 +52,11 @@ def _load_pipeline(language: str, _cfg_id: int) -> tuple[Any, str | None]:
     try:
         from sign_bridge.config import load_config
         from sign_bridge.inference.sign_to_text import SignToTextPipeline
-        from sign_bridge.models.evaluator import load_latest_model, load_model_meta
+        from sign_bridge.models.evaluator import load_latest_model, load_model_meta, warm_up
 
         cfg = load_config()
         model, labels, scaler = load_latest_model(language)
+        warm_up(model)
         meta = load_model_meta(language)
         return SignToTextPipeline(
             model, labels, scaler, cfg,
