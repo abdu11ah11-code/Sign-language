@@ -87,3 +87,29 @@ def test_ai_bar_shows_the_best_reading_alternatives_and_errors() -> None:
     assert '<div class="fg-ai">🤖 I go.</div>' in page
     assert "or: “I&#x27;m going.”" in page
     assert "AI not used: timeout &lt;5s&gt;" in page
+
+
+# ── transcript and status ────────────────────────────────────────────────
+def test_transcript_empty_has_a_placeholder() -> None:
+    assert "Nothing yet" in readout.transcript_html([])
+
+
+def test_transcript_numbers_entries_and_tags_the_speaker() -> None:
+    page = readout.transcript_html([("10:00", "hello"), ("10:01", "hi <you>", "speaker")])
+    assert '<span class="idx">01</span><span class="who">Signer</span>' in page
+    assert 'class="fg-entry speaker"><span class="idx">02</span><span class="who">Speaker' in page
+    assert "hi &lt;you&gt;" in page
+
+
+def test_last_signed_skips_speaker_entries() -> None:
+    entries = [("1", "first"), ("2", "second", "signer"), ("3", "reply", "speaker")]
+    assert readout.last_signed(entries) == "second"
+    assert readout.last_signed([("1", "only", "speaker")]) is None
+    assert readout.last_signed([]) is None
+
+
+def test_status_line_separates_items_and_greens_the_ok_ones() -> None:
+    page = readout.status_html([("camera", True), ("model", False), ("mic", True)])
+    assert page.count('class="sep"') == 2
+    assert page.count('<span class="on">') == 2
+    assert readout.status_html([]) == '<div class="fg-status"></div>'
