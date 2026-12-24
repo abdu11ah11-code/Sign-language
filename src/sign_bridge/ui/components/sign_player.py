@@ -3,7 +3,9 @@
 Takes typed text or speech, recorded in the browser (``st.audio_input``: press
 the mic, speak, press stop) and transcribed locally with Whisper. Then:
 
-* **3D person** (when the version-2 animation library and the 3D person are
+* **3D instructor** (:mod:`sign_bridge.instructor`): the sentence is planned against the
+  signs it knows and signed one after another in the learning viewer;
+* else the older **3D person** (when the version-2 animation library and the 3D person are
   installed): the sentence is planned against the library's signs
   (:mod:`sign_bridge.inference.text_to_motion`) and the person signs it, one
   sign after another, with the current word shown above and a red spot
@@ -135,7 +137,7 @@ def render(config: AppConfig, context: str = "speech") -> None:
     c1.button("Translate", width="stretch", key=f"{context}_translate",
               on_click=_submit, args=(context,), type="primary")
 
-    if _person_signs(config, language, context):
+    if _instructor_signs(language, context) or _person_signs(config, language, context):
         return
 
     available = library.available_signs()
@@ -185,6 +187,51 @@ def render(config: AppConfig, context: str = "speech") -> None:
                    + " — add them with sign-collect to complete the sequence.")
 
 
+def _plan_text(text: str, plan: Any) -> None:
+    """What was said, and which signs it becomes (words without a sign are struck out)."""
+    from sign_bridge.language.psl_lexicon import display_name
+
+    st.markdown(f'<div class="fg-label" style="margin-top:1rem">You said</div>'
+                f'<div class="fg-tagline" style="font-size:1.15em">{html.escape(text)}</div>',
+                unsafe_allow_html=True)
+    shown = " ".join(
+        f'<span>{html.escape(display_name(w.gloss).upper())}</span>' if w.gloss else
+        f'<span style="opacity:.45;text-decoration:line-through">{html.escape(w.word)}</span>'
+        for w in plan.words)
+    st.markdown(f'<div class="fg-label" style="margin-top:.8rem">In signs</div>'
+                f'<div class="fg-sign" style="font-size:calc(var(--base)*1.5)">{shown}</div>',
+                unsafe_allow_html=True)
+
+
+def _instructor_signs(language: str, context: str) -> bool:
+    """Let the 3D instructor sign the last text. False when it has no signs in this language."""
+    from sign_bridge.inference.text_to_motion import plan_motion
+    from sign_bridge.ui.components import instructor
+
+    signs = instructor.library(language)
+    if not len(signs):
+        return False
+    text = st.session_state.get(f"{context}_last_text", "")
+    if not text:
+        st.markdown('<div class="fg-figcap"><span>The 3D instructor signs what you say or type. '
+                    f'It knows {len(signs)} signs.</span></div>', unsafe_allow_html=True)
+        return True
+    plan = plan_motion(text, signs.signs())
+    _plan_text(text, plan)
+    clips = [c for c in (signs.clip(g) for g in plan.glosses) if c is not None]
+    if not clips:
+        st.info("None of these words has a sign yet. Try words like: hello, mother, "
+                "drink, water, thank you, happy, dog.")
+        return True
+    instructor.show(clips, height=680, panel=False)
+    note = ("Each sign follows a recording of one signer. Joined in this order they are signs "
+            "in a row, not checked ASL grammar.")
+    if plan.missing:
+        note = "No sign yet for: " + ", ".join(dict.fromkeys(plan.missing)) + ". " + note
+    st.caption(note)
+    return True
+
+
 def _person_signs(config: AppConfig, language: str, context: str) -> bool:
     """Show the 3D person signing the last text. False when it is not installed."""
     from sign_bridge.ui.components.camera_view import _sign_library
@@ -204,16 +251,7 @@ def _person_signs(config: AppConfig, language: str, context: str) -> bool:
     from sign_bridge.ui.figure3d import join_clips, sign_3d_html
 
     plan = plan_motion(text, library.glosses())
-    st.markdown(f'<div class="fg-label" style="margin-top:1rem">You said</div>'
-                f'<div class="fg-tagline" style="font-size:1.15em">{html.escape(text)}</div>',
-                unsafe_allow_html=True)
-    shown = " ".join(
-        f'<span>{html.escape(display_name(w.gloss).upper())}</span>' if w.gloss else
-        f'<span style="opacity:.45;text-decoration:line-through">{html.escape(w.word)}</span>'
-        for w in plan.words)
-    st.markdown(f'<div class="fg-label" style="margin-top:.8rem">In signs</div>'
-                f'<div class="fg-sign" style="font-size:calc(var(--base)*1.5)">{shown}</div>',
-                unsafe_allow_html=True)
+    _plan_text(text, plan)
     clips = [c for c in (library.get(g) for g in plan.glosses) if c is not None]
     if not clips:
         st.info("None of these words has a sign yet. Try words like: hello, mother, "

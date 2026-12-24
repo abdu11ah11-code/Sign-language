@@ -259,6 +259,23 @@ planned against the 250 animated signs, with ASL word order and everyday synonym
 MOM); words with no sign yet are shown crossed out. The first use downloads Whisper's model
 (internet needed once).
 
+### Learn a sign: the 3D instructor (v0.18)
+
+The **Learn a sign** tab has a realistic 3D instructor whose hands, arms, head and face follow a
+recorded ASL signer. You can turn around him, look through his own eyes, zoom in on the hands, play
+at 0.25× to 1×, step frame by frame, colour the fingers, draw the path of the hand and practise in
+mirror view. He also signs in **How to sign** and in **Speech → Sign**.
+
+Every sign has a record: its recording, its checks and what is still open. A sign is called
+*technically validated* when it matches the recording and the linguists' description, and
+*linguistically verified* only after a fluent signer has approved it in the app.
+
+[docs/INSTRUCTOR.md](docs/INSTRUCTOR.md) explains where each movement comes from, the checks and the
+licences. The movement files come from ASL Citizen, which may not be passed on, so they are not in
+this repository. Without them the app falls back to the 3D person below.
+
+On Windows, `SignBridge-instructor.bat` starts this version on its own port (8599).
+
 ### "How to sign" animations (v0.6, 3D since v0.9, a 3D person since v0.11)
 
 A box under the camera shows a sign being performed — useful when you are

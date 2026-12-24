@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import secrets
 import threading
 import urllib.request
@@ -36,6 +37,7 @@ from pathlib import Path
 from typing import Any
 
 from sign_bridge.config import AppConfig, load_config
+from sign_bridge.instructor.library import MODEL_FILES
 from sign_bridge.logging_conf import configure_logging, get_logger
 from sign_bridge.web.engine import LANGUAGES, BadFrame, Engine, decode_frame
 from sign_bridge.web.tunnel import Tunnel, lan_address
@@ -43,7 +45,10 @@ from sign_bridge.web.tunnel import Tunnel, lan_address
 log = get_logger(__name__)
 
 STATIC = Path(__file__).with_name("static")
-PERSON = Path(__file__).parent.parent / "ui" / "static" / "person.glb"
+UI_STATIC = Path(__file__).parent.parent / "ui" / "static"
+PERSON = UI_STATIC / "person.glb"
+#: Of the static folder only the 3D people are served (models, hair, skin textures).
+INSTRUCTOR_TEXTURE = re.compile(r"instructor/[a-z_]+\.webp")
 HOLISTIC_VERSION = "0.5.1675471629"
 HOLISTIC_CDN = f"https://cdn.jsdelivr.net/npm/@mediapipe/holistic@{HOLISTIC_VERSION}/"
 #: Only these files are fetched for the browser (complexity 0/1 pose models).
@@ -198,6 +203,13 @@ def create_app(engine: Engine, share: Share, public: bool = False) -> Any:
             return PlainTextResponse("not installed", status_code=404)
         return FileResponse(PERSON, media_type="model/gltf-binary")
 
+    async def instructor(request: Request) -> Response:
+        name = request.path_params["name"]
+        path = UI_STATIC / name
+        if not (name in MODEL_FILES or INSTRUCTOR_TEXTURE.fullmatch(name)) or not path.is_file():
+            return PlainTextResponse("not installed", status_code=404)
+        return FileResponse(path, headers={"Cache-Control": "public, max-age=3600"})
+
     def lang_of(request: Any) -> str:
         lang = str(request.query_params.get("lang", "asl")).lower()
         return lang if lang in LANGUAGES else "asl"
@@ -211,7 +223,7 @@ def create_app(engine: Engine, share: Share, public: bool = False) -> Any:
             return {
                 "models": {lg: engine.model_status(lg) for lg in LANGUAGES},
                 "signer": engine.signer_ready(lang),
-                "signerSigns": len(engine.library(lang)),
+                "signerSigns": len(engine.known_signs(lang)),
                 "examples": engine.sample_signs(lang, 40),
                 "ai": engine.ai_ready(),
                 "local": is_local(request),
@@ -360,6 +372,7 @@ def create_app(engine: Engine, share: Share, public: bool = False) -> Any:
         Route("/", index),
         Route("/vendor/holistic/{name}", vendor),
         Route("/app/static/person.glb", person),
+        Route("/app/static/{name:path}", instructor),
         Route("/api/status", status),
         Route("/api/compose", compose, methods=["POST"]),
         Route("/api/transcribe", transcribe, methods=["POST"]),

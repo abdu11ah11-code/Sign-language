@@ -1,0 +1,695 @@
+{
+ "names": [
+  "pelvis",
+  "spine_01",
+  "spine_02",
+  "spine_03",
+  "neck_01",
+  "neck_02",
+  "head",
+  "clavicle_l",
+  "upperarm_l",
+  "upperarm_twist_01_l",
+  "upperarm_twist_02_l",
+  "lowerarm_l",
+  "lowerarm_twist_01_l",
+  "lowerarm_twist_02_l",
+  "hand_l",
+  "thumb_01_l",
+  "thumb_02_l",
+  "thumb_03_l",
+  "index_01_l",
+  "index_02_l",
+  "index_03_l",
+  "middle_01_l",
+  "middle_02_l",
+  "middle_03_l",
+  "ring_01_l",
+  "ring_02_l",
+  "ring_03_l",
+  "pinky_01_l",
+  "pinky_02_l",
+  "pinky_03_l",
+  "thigh_l",
+  "calf_l",
+  "clavicle_r",
+  "upperarm_r",
+  "upperarm_twist_01_r",
+  "upperarm_twist_02_r",
+  "lowerarm_r",
+  "lowerarm_twist_01_r",
+  "lowerarm_twist_02_r",
+  "hand_r",
+  "thumb_01_r",
+  "thumb_02_r",
+  "thumb_03_r",
+  "index_01_r",
+  "index_02_r",
+  "index_03_r",
+  "middle_01_r",
+  "middle_02_r",
+  "middle_03_r",
+  "ring_01_r",
+  "ring_02_r",
+  "ring_03_r",
+  "pinky_01_r",
+  "pinky_02_r",
+  "pinky_03_r",
+  "thigh_r",
+  "calf_r"
+ ],
+ "parent": [
+  -1,
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  3,
+  7,
+  8,
+  8,
+  8,
+  11,
+  11,
+  11,
+  14,
+  15,
+  16,
+  14,
+  18,
+  19,
+  14,
+  21,
+  22,
+  14,
+  24,
+  25,
+  14,
+  27,
+  28,
+  0,
+  30,
+  3,
+  32,
+  33,
+  33,
+  33,
+  36,
+  36,
+  36,
+  39,
+  40,
+  41,
+  39,
+  43,
+  44,
+  39,
+  46,
+  47,
+  39,
+  49,
+  50,
+  39,
+  52,
+  53,
+  0,
+  55
+ ],
+ "rest": {
+  "pelvis": [
+   4e-05,
+   0.895468,
+   -0.056814
+  ],
+  "spine_01": [
+   2.1e-05,
+   1.024493,
+   -0.034392
+  ],
+  "spine_02": [
+   1.4e-05,
+   1.141251,
+   -0.027067
+  ],
+  "spine_03": [
+   0.000952,
+   1.254812,
+   -0.032602
+  ],
+  "neck_01": [
+   0.000872,
+   1.448668,
+   -0.056511
+  ],
+  "neck_02": [
+   0.000954,
+   1.509646,
+   -0.04627
+  ],
+  "head": [
+   0.000973,
+   1.571425,
+   -0.030466
+  ],
+  "clavicle_l": [
+   0.034692,
+   1.428779,
+   -0.041668
+  ],
+  "upperarm_l": [
+   0.158464,
+   1.415092,
+   -0.082921
+  ],
+  "lowerarm_l": [
+   0.319515,
+   1.209795,
+   -0.080822
+  ],
+  "hand_l": [
+   0.492835,
+   1.047124,
+   -0.035844
+  ],
+  "thigh_l": [
+   0.084348,
+   0.959032,
+   -0.053799
+  ],
+  "calf_l": [
+   0.116078,
+   0.527146,
+   0.002207
+  ],
+  "thumb_01_l": [
+   0.492244,
+   1.050316,
+   0.003296
+  ],
+  "thumb_02_l": [
+   0.506422,
+   1.025001,
+   0.03102
+  ],
+  "thumb_03_l": [
+   0.516781,
+   1.001893,
+   0.042921
+  ],
+  "thumb_tip_l": [
+   0.529228,
+   0.974887,
+   0.054185
+  ],
+  "index_01_l": [
+   0.555218,
+   0.994148,
+   0.007346
+  ],
+  "index_02_l": [
+   0.572474,
+   0.961945,
+   0.018746
+  ],
+  "index_03_l": [
+   0.580672,
+   0.945844,
+   0.024207
+  ],
+  "index_tip_l": [
+   0.591822,
+   0.921875,
+   0.031779
+  ],
+  "middle_01_l": [
+   0.558808,
+   0.989791,
+   -0.012695
+  ],
+  "middle_02_l": [
+   0.577471,
+   0.957074,
+   -0.005543
+  ],
+  "middle_03_l": [
+   0.589806,
+   0.937188,
+   -0.001096
+  ],
+  "middle_tip_l": [
+   0.602249,
+   0.91394,
+   0.003875
+  ],
+  "ring_01_l": [
+   0.559846,
+   0.991324,
+   -0.032734
+  ],
+  "ring_02_l": [
+   0.576454,
+   0.958828,
+   -0.030757
+  ],
+  "ring_03_l": [
+   0.588589,
+   0.938709,
+   -0.02922
+  ],
+  "ring_tip_l": [
+   0.601782,
+   0.91798,
+   -0.027405
+  ],
+  "pinky_01_l": [
+   0.551434,
+   0.994438,
+   -0.051887
+  ],
+  "pinky_02_l": [
+   0.563786,
+   0.973983,
+   -0.052718
+  ],
+  "pinky_03_l": [
+   0.57492,
+   0.953852,
+   -0.053564
+  ],
+  "pinky_tip_l": [
+   0.584663,
+   0.93697,
+   -0.05426
+  ],
+  "clavicle_r": [
+   -0.03448,
+   1.4286,
+   -0.041723
+  ],
+  "upperarm_r": [
+   -0.158632,
+   1.415088,
+   -0.082831
+  ],
+  "lowerarm_r": [
+   -0.319532,
+   1.20985,
+   -0.080893
+  ],
+  "hand_r": [
+   -0.492835,
+   1.047125,
+   -0.035844
+  ],
+  "thigh_r": [
+   -0.084167,
+   0.958899,
+   -0.053833
+  ],
+  "calf_r": [
+   -0.116081,
+   0.527145,
+   0.00221
+  ],
+  "thumb_01_r": [
+   -0.492239,
+   1.050321,
+   0.003303
+  ],
+  "thumb_02_r": [
+   -0.506422,
+   1.025001,
+   0.03102
+  ],
+  "thumb_03_r": [
+   -0.516781,
+   1.001892,
+   0.042921
+  ],
+  "thumb_tip_r": [
+   -0.529228,
+   0.974887,
+   0.054185
+  ],
+  "index_01_r": [
+   -0.555218,
+   0.994148,
+   0.007346
+  ],
+  "index_02_r": [
+   -0.572474,
+   0.961945,
+   0.018746
+  ],
+  "index_03_r": [
+   -0.580672,
+   0.945844,
+   0.024206
+  ],
+  "index_tip_r": [
+   -0.591822,
+   0.921875,
+   0.031779
+  ],
+  "middle_01_r": [
+   -0.558808,
+   0.989791,
+   -0.012695
+  ],
+  "middle_02_r": [
+   -0.577471,
+   0.957074,
+   -0.005543
+  ],
+  "middle_03_r": [
+   -0.589805,
+   0.937187,
+   -0.001096
+  ],
+  "middle_tip_r": [
+   -0.602249,
+   0.91394,
+   0.003875
+  ],
+  "ring_01_r": [
+   -0.559846,
+   0.991324,
+   -0.032734
+  ],
+  "ring_02_r": [
+   -0.576454,
+   0.958829,
+   -0.030757
+  ],
+  "ring_03_r": [
+   -0.588588,
+   0.938709,
+   -0.02922
+  ],
+  "ring_tip_r": [
+   -0.601782,
+   0.91798,
+   -0.027405
+  ],
+  "pinky_01_r": [
+   -0.551434,
+   0.994438,
+   -0.051887
+  ],
+  "pinky_02_r": [
+   -0.563786,
+   0.973983,
+   -0.052718
+  ],
+  "pinky_03_r": [
+   -0.57492,
+   0.953852,
+   -0.053564
+  ],
+  "pinky_tip_r": [
+   -0.584663,
+   0.93697,
+   -0.05426
+  ],
+  "upperarm_twist_01_l": [
+   0.158464,
+   1.415092,
+   -0.082921
+  ],
+  "upperarm_twist_02_l": [
+   0.238989,
+   1.312443,
+   -0.081872
+  ],
+  "lowerarm_twist_01_l": [
+   0.319515,
+   1.209795,
+   -0.080822
+  ],
+  "lowerarm_twist_02_l": [
+   0.406175,
+   1.12846,
+   -0.058333
+  ],
+  "upperarm_twist_01_r": [
+   -0.158632,
+   1.415088,
+   -0.082831
+  ],
+  "upperarm_twist_02_r": [
+   -0.239082,
+   1.312469,
+   -0.081862
+  ],
+  "lowerarm_twist_01_r": [
+   -0.319532,
+   1.20985,
+   -0.080893
+  ],
+  "lowerarm_twist_02_r": [
+   -0.406184,
+   1.128487,
+   -0.058369
+  ]
+ },
+ "face": [
+  "browInnerUp",
+  "cheekPuff",
+  "jawOpen",
+  "jawForward",
+  "jawLeft",
+  "mouthClose",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthLeft",
+  "mouthRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "tongueOut",
+  "browDownLeft",
+  "browOuterUpLeft",
+  "cheekSquintLeft",
+  "eyeBlinkLeft",
+  "eyeLookDownLeft",
+  "eyeLookUpLeft",
+  "eyeLookInLeft",
+  "eyeLookOutLeft",
+  "eyeSquintLeft",
+  "eyeWideLeft",
+  "mouthDimpleLeft",
+  "mouthFrownLeft",
+  "mouthLowerDownLeft",
+  "mouthPressLeft",
+  "mouthSmileLeft",
+  "mouthStretchLeft",
+  "mouthUpperUpLeft",
+  "noseSneerLeft",
+  "browDownRight",
+  "browOuterUpRight",
+  "cheekSquintRight",
+  "eyeBlinkRight",
+  "eyeLookDownRight",
+  "eyeLookUpRight",
+  "eyeLookInRight",
+  "eyeLookOutRight",
+  "eyeSquintRight",
+  "eyeWideRight",
+  "mouthDimpleRight",
+  "mouthFrownRight",
+  "mouthLowerDownRight",
+  "mouthPressRight",
+  "mouthSmileRight",
+  "mouthStretchRight",
+  "mouthUpperUpRight",
+  "noseSneerRight"
+ ],
+ "shape": {
+  "Age_Baby": 0.0,
+  "Age_Old": 0.06,
+  "Arms_Armpit_Loc_Z": 0.0,
+  "Arms_BicepSize": 0.0,
+  "Arms_Forearm_Girth": 0.0,
+  "Arms_TricepSize": 0.0,
+  "BodyType_EctoMorph": 0.0,
+  "BodyType_Emaciated": 0.0,
+  "BodyType_EndoMorph": 0.0,
+  "BodyType_Lean": 0.0,
+  "BodyType_MesoMorph": 0.0,
+  "Cheeks_BoneDefinition": 0.12536,
+  "Cheeks_BuccalFat": -0.15,
+  "Cheeks_CheeksBonePositionZ": 0.25,
+  "Cheeks_UpperCheek_Bone": 0.2,
+  "Chest_Areola_Radius": 0.0,
+  "Chest_Breast_Size": 0.0,
+  "Chest_FemaleFlatChested": 0.0,
+  "Chest_FemaleSiliconeImplants": 0.0,
+  "Chest_Nipple_Protrusion": 0.0,
+  "Chest_RibWidth": 0.0,
+  "Chin_ChinCleft": 0.0,
+  "Chin_Height": 0.0,
+  "Chin_Portrusion": 0.0,
+  "Chin_PosZ": 0.0,
+  "Chin_SecondaryWidth": 0.0,
+  "Chin_Tilt": 0.0,
+  "Chin_Width": 0.1,
+  "Ears_Canal_Depth": 0.0,
+  "Ears_Canal_Size": 0.0,
+  "Ears_Height": 0.25073,
+  "Ears_Length": 0.27405,
+  "Ears_Lobe": 0.23324,
+  "Ears_LobeAttached": 0.0,
+  "Ears_Lobe_Bulbous": 0.0,
+  "Ears_Protrusion": 0.0,
+  "Ears_ProtrusionTop": 0.0,
+  "Ears_Rotation": 0.0,
+  "Ears_Round": -0.04082,
+  "Ears_Tragus_Protrusion": 0.0,
+  "Eyes_Assymetry_Left": 0.0,
+  "Eyes_Assymetry_Right": 0.0,
+  "Eyes_Distance": 0.33236,
+  "Eyes_EyeBagsProminence": 0.47813,
+  "Eyes_EyeBagsSize": -0.33236,
+  "Eyes_EyebrowsAngle": 0.0,
+  "Eyes_EyebrowsDroop": 0.0,
+  "Eyes_Eyelid_Hooded": 0.0,
+  "Eyes_Eyelid_Monolid": 0.0,
+  "Eyes_EyelidsAngle": 0.0,
+  "Eyes_EyelidsAngle2": 0.0,
+  "Eyes_EyelidsCrease": 1.0,
+  "Eyes_LacrimalCaruncle_Rotate": 0.0,
+  "Eyes_LacrimalCaruncle_Sharpness": 0.0,
+  "Eyes_LowerLidOpenness": 0.0,
+  "Eyes_Size": 0.05,
+  "Eyes_UpperLidOpenness": 0.0,
+  "Eyes_VerticalShift": 0.0,
+  "Face_BrowRidge_CurvedDroop": 0.0,
+  "Face_BrowRidge_CurvedRaise": 0.0,
+  "Face_BrowRidge_Droop": 0.0,
+  "Face_BrowRidge_Raise": 0.0,
+  "Face_EyeSocket_Protrusion": 0.0,
+  "Face_FrontalBone": 0.0,
+  "Face_FrontalBone_BrowRidge": 0.0,
+  "Face_FrontalBone_FrontalEminence": 0.0,
+  "Face_Maxilla": 0.0,
+  "Face_Puffy": 0.0,
+  "Face_Zygomatic_Bone": 0.0,
+  "Fantasy_CatEyes": 0.0,
+  "Fantasy_Ear": 0.0,
+  "Fantasy_NoNose": 0.0,
+  "Fantasy_SharpTeeth": 0.0,
+  "Fantasy_SnakeTongue": 0.0,
+  "Fantasy_VampireTeeth": 0.0,
+  "Fat_BackRolls": 0.0,
+  "Fat_Butt": 0.0,
+  "Fat_DoubleChin": 0.0,
+  "Fat_Face": 0.0,
+  "Fat_FlabbyArmsBicepArea": 0.0,
+  "Fat_FlabbyArmsTricepArea": 0.0,
+  "Fat_Hands": 0.0,
+  "Fat_Hips": 0.0,
+  "Fat_LoveHandles": 0.0,
+  "Fat_LowerLegs": 0.0,
+  "Fat_Moobs": 0.0,
+  "Fat_NeckRolls": 0.0,
+  "Fat_NeckThick": 0.0,
+  "Fat_ShoulderRegionSmooth": 0.0,
+  "Fat_Stomach": 0.0,
+  "Fat_StomachDroop": 0.0,
+  "Fat_ThickArms": 0.0,
+  "Fat_UpperLegs": 0.0,
+  "Feet_Length": 0.0,
+  "Feet_ToesDistance": 0.0,
+  "Feet_Width": 0.0,
+  "Gender_Female": 0.0,
+  "Gender_FemaleBodyOnly": 0.0,
+  "Gender_FemaleHeadOnly": 0.0,
+  "Gender_Male": 1.0,
+  "Gender_MaleBodyOnly": 0.0,
+  "Gender_MaleHeadOnly": 0.0,
+  "Generic_Assymetry": 0.0,
+  "Hands_FingernailLength": -0.2,
+  "Hands_FingernailPointiness": 0.0,
+  "Hands_Girth": 0.0,
+  "Hands_Size": 0.0,
+  "Head_BackScalp_Protrusion": 0.0,
+  "Head_FrontalBoneFlatness": 0.0,
+  "Head_ParietalFlatness": 0.0,
+  "Head_SideScalp_Protrusion": 0.0,
+  "Head_SphenoidBone": 0.0,
+  "Head_TemporalLines": 0.0,
+  "Head_TopScalpPotrusion": 0.0,
+  "Jaw_Definition": 0.0,
+  "Jaw_Mandible": 0.0,
+  "Jaw_Mandible_GonialAngle": 0.0,
+  "Jaw_Ramus_Extrusion": 0.0,
+  "Jaw_Ramus_LocY": 0.0,
+  "Jaw_Width": 0.12,
+  "Legs_Calves_Size": 0.0,
+  "Legs_FeetSize": 0.0,
+  "Legs_FlatFoot": 0.0,
+  "Legs_Hamstring_Size": 0.0,
+  "Legs_Quad_Size": 0.0,
+  "Legs_Thigh_Gap": 0.0,
+  "Legs_Thigh_Size": 0.0,
+  "Legs_Toenail_Length": 0.0,
+  "Mouth_Lips_BottomLipDepth": 0.0,
+  "Mouth_Lips_Height": 0.34402,
+  "Mouth_Lips_InteriorArchFlatness": 0.0,
+  "Mouth_Lips_Length": 0.0,
+  "Mouth_Lips_LowerAngle": 0.0,
+  "Mouth_Lips_UpperAngle": 0.0,
+  "Mouth_Lips_UpperLipArch": 0.0,
+  "Mouth_Lips_UpperLipDepth": 0.0,
+  "Mouth_NoTeeth": 0.0,
+  "Mouth_PhiltrumDepth": 0.0,
+  "Mouth_PhiltrumHeight": 0.0,
+  "Muscle_Back": 0.0,
+  "Muscle_Bicep": 0.0,
+  "Muscle_Butt": 0.0,
+  "Muscle_Calves": 0.0,
+  "Muscle_Chest": 0.0,
+  "Muscle_Forearms": 0.0,
+  "Muscle_Hamstrings": 0.0,
+  "Muscle_Neck": 0.0,
+  "Muscle_Quads": 0.0,
+  "Muscle_Shoulders": 0.0,
+  "Muscle_Stomach": 0.0,
+  "Muscle_Thighs": 0.0,
+  "Muscle_Traps": 0.0,
+  "Muscle_Tricep": 0.0,
+  "Neck_AdamsApple": 0.0,
+  "Neck_ChinConnection": 0.0,
+  "Neck_Girth": 0.0,
+  "Neck_Length": 0.0,
+  "Nose_BottomFlatness": 0.0,
+  "Nose_BridgeProminence": 0.35,
+  "Nose_Flatness": 0.19533,
+  "Nose_NasalAngle": 0.21575,
+  "Nose_NasalBone": -0.37317,
+  "Nose_NasalBone_AnteriorNasalAperature": 0.3,
+  "Nose_NasalBone_AnteriorNasalSpine": 0.04665,
+  "Nose_NoseHeight": 0.0,
+  "Nose_NostrilSize": 0.0,
+  "Nose_Protrusion": 0.23324,
+  "Nose_TipCrease": 0.0,
+  "Nose_Tip_Protrusion": 0.33236,
+  "Nose_Tip_Z": 0.0,
+  "Nose_Width": -0.1,
+  "Pelvis_Bulge": 0.0,
+  "Shoulders_ShoulderBladeWidth": 0.0,
+  "Shoulders_ShoulderTrapeziusSize": 0.0,
+  "Shoulders_ShoulderWidth": 0.0,
+  "Stomach_BellyButtonOutie": 0.0,
+  "Stomach_Bloating": 0.0,
+  "Waist_GluteSize": 0.0,
+  "Waist_GlutealCleft_Depth": 0.0,
+  "Waist_GlutealCleft_Width": 0.0,
+  "Waist_GlutealFold": 0.0,
+  "Waist_Hips_Width": 0.0,
+  "Waist_Width": 0.0
+ }
+}

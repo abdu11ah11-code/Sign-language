@@ -177,7 +177,38 @@ def _sign_library(language: str, cfg_id: int) -> Any:
 
 def _how_to_sign(slot: Any, config: AppConfig, language: str, context: str,
                  vocabulary: list[str]) -> None:
-    """Draw the "How to sign" box: pick a sign and watch it signed, in 3D when possible."""
+    """Draw the "How to sign" box: pick a sign and watch the 3D instructor sign it."""
+    from sign_bridge.ui.components import instructor
+
+    signs = instructor.library(language)
+    if len(signs):
+        _instructor_box(slot, signs, context, vocabulary)
+    else:
+        _recorded_figure(slot, config, language, context, vocabulary)
+
+
+def _instructor_box(slot: Any, signs: Any, context: str, vocabulary: list[str]) -> None:
+    """The instructor beside the camera: small, with the same controls as the Learn tab."""
+    from sign_bridge.language.psl_lexicon import display_name
+    from sign_bridge.ui.components import instructor
+
+    with slot.container():
+        st.markdown('<div class="fg-label">How to sign</div>', unsafe_allow_html=True)
+        gloss = str(st.selectbox("Sign", vocabulary or signs.signs(), key=f"{context}_howto_sign",
+                                 format_func=display_name, label_visibility="collapsed"))
+        clip = signs.clip(gloss)
+        if clip is None:
+            st.info(f"There is no reference recording of {display_name(gloss)}, so the instructor "
+                    "does not show it. Ask a signer, or look it up in an ASL dictionary.")
+            return
+        instructor.show([clip], height=640, panel=False)
+        st.caption(f"{clip['about']}. {clip['record']['label']}. {clip['record']['reviewer']} "
+                   "The tab Learn a sign explains it step by step.")
+
+
+def _recorded_figure(slot: Any, config: AppConfig, language: str, context: str,
+                     vocabulary: list[str]) -> None:
+    """The older figure, for installations without the instructor's files."""
     from sign_bridge.language.psl_lexicon import display_name
     from sign_bridge.ui.animation import sign_svg
     from sign_bridge.ui.figure3d import sign_3d_html

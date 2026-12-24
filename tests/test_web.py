@@ -106,6 +106,9 @@ class FakeEngine:
     def library(self, lang: str) -> list[str]:
         return ["DOG"]
 
+    def known_signs(self, lang: str) -> list[str]:
+        return ["DOG"]
+
     def sample_signs(self, lang: str, n: int = 24) -> list[str]:
         return ["DOG"]
 

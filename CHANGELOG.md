@@ -23,6 +23,23 @@
   laptop-only routes stay closed. `deploy/huggingface/` packages it as a Hugging Face Space, with the
   trained models encrypted.
 
+## 0.18.0 — a 3D instructor to learn signs from
+
+- New tab **Learn a sign**: a realistic 3D instructor whose hands, arms, head and face follow a
+  recorded ASL signer. He replaces the 3D person in **How to sign**, **Speech → Sign** and on the
+  phone page wherever a sign has a recording.
+- The viewer turns all the way round, looks through the signer's own eyes, zooms in on the hands or
+  the face, plays at 0.25× to 1×, steps frame by frame, repeats, colours the fingers, draws the path of
+  the hand, has a marked mirror view for practice and shows the sign for left-handed signers.
+- Every sign has a record with its recording, its checks and its limits. 207 of 250 signs match
+  their recording and the linguists' description, 36 are shown with the check that failed, and
+  7 have no recording. None has been reviewed by a fluent signer yet; the form for that is in the tab.
+- There are no Pakistani Sign Language signs in 3D yet, and the tab says so.
+- `docs/INSTRUCTOR.md` explains how a recording becomes an animation, the checks and the licences.
+- The movement files are made from ASL Citizen and are not in the repository. Without them the app
+  uses the earlier 3D person.
+- `SignBridge-instructor.bat` starts this version on port 8599.
+
 ## 0.17.8 — layout fixes, F1 scores, launcher
 
 - The settings sidebar starts closed; a **Settings** button at the top left slides it open.

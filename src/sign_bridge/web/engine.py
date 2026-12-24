@@ -25,6 +25,7 @@ import numpy as np
 
 from sign_bridge.capture.holistic import RAW_DIM, HolisticResult
 from sign_bridge.config import AppConfig
+from sign_bridge.instructor.library import InstructorLibrary, model_ready
 from sign_bridge.logging_conf import get_logger
 
 log = get_logger(__name__)
@@ -268,10 +269,21 @@ class Engine:
             self._libraries[language] = SignLibrary.load(path)
         return self._libraries[language]
 
+    def instructor(self, language: str) -> InstructorLibrary:
+        """The 3D instructor's signs (empty when its files are not installed)."""
+        lib = InstructorLibrary.load(language)
+        return lib if model_ready() else InstructorLibrary(language, {}, lib.folder)
+
+    def known_signs(self, language: str) -> list[str]:
+        """The signs the 3D signer can show."""
+        return self.instructor(language).signs() or sorted(self.library(language).glosses())
+
     def signer_ready(self, language: str) -> bool:
-        """True when the 3D signer can play signs (library with depth and a person model)."""
+        """True when the 3D signer can play signs."""
         from sign_bridge.ui.figure3d import person_model
 
+        if len(self.instructor(language)):
+            return True
         lib = self.library(language)
         return bool(len(lib) and lib.has_depth and person_model())
 
@@ -279,14 +291,14 @@ class Engine:
         """How a sentence will be signed: each word with its sign, or none."""
         from sign_bridge.inference.text_to_motion import plan_motion
 
-        lib = self.library(language)
-        plan = plan_motion(text, lib.glosses())
+        known = self.known_signs(language)
+        plan = plan_motion(text, known)
         return {
             "words": [{"word": w.word, "sign": display(w.gloss) if w.gloss else None}
                       for w in plan.words],
-            "playable": sum(1 for g in plan.glosses if lib.get(g) is not None),
+            "playable": len(plan.glosses),
             "missing": list(dict.fromkeys(plan.missing)),
-            "known": len(lib),
+            "known": len(known),
         }
 
     def sign_page(self, text: str, language: str, slow: bool = False,
@@ -295,6 +307,13 @@ class Engine:
         from sign_bridge.inference.text_to_motion import plan_motion
         from sign_bridge.ui.figure3d import join_clips, sign_3d_html
 
+        signs = self.instructor(language)
+        if len(signs):
+            from sign_bridge.instructor.viewer import instructor_html
+
+            shown = [signs.clip(g) for g in plan_motion(text, signs.signs()).glosses]
+            row = [c for c in shown if c is not None]
+            return instructor_html(row, speed=0.5 if slow else 1.0, mirror=mirror) if row else None
         lib = self.library(language)
         plan = plan_motion(text, lib.glosses())
         clips = [c for c in (lib.get(g) for g in plan.glosses) if c is not None]
@@ -306,8 +325,7 @@ class Engine:
 
     def sample_signs(self, language: str, n: int = 24) -> list[str]:
         """A few sign names the 3D person knows, for hints."""
-        lib = self.library(language)
-        return [display(g) for g in sorted(lib.glosses())[:n]]
+        return [display(g) for g in self.known_signs(language)[:n]]
 
 
 class RecognizerSession:

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sign-bridge"
-version = "0.17.8"
+version = "0.18.0"
 description = "Bidirectional ASL + PSL sign language translator: sign-to-speech and speech-to-sign."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"   # TensorFlow 2.16 ships no 3.13 wheels
@@ -66,13 +66,14 @@ sign-import  = "sign_bridge.data.importer:main"
 sign-import-aslcitizen = "sign_bridge.data.asl_citizen:main"
 sign-check-aslcitizen = "sign_bridge.data.asl_citizen_check:main"
 sign-score-aslcitizen = "sign_bridge.models.score_aslcitizen:main"
+sign-review = "sign_bridge.instructor.records:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 sign_bridge = ["py.typed", "ui/*.html", "ui/vendor/*.js", "ui/vendor/*.txt", "ui/avatar/*",
-               "ui/static/*"]
+               "ui/static/*", "ui/static/instructor/*", "instructor/*.json", "instructor/*.js"]
 
 [tool.mypy]
 python_version = "3.11"
