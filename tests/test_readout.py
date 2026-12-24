@@ -61,3 +61,29 @@ def test_top_predictions_draw_one_bar_per_candidate_with_the_threshold_tick() ->
     assert page.count('class="tick" style="left:60%"') == 2
     assert "width:80%" in page and "Thank You" in page
     assert "Best &lt;guesses&gt;" in page
+
+
+# ── word and AI sentence ─────────────────────────────────────────────────
+def test_word_html_adds_the_sentence_only_when_there_is_one() -> None:
+    assert "Sentence" not in readout.word_html("HEL", "")
+    page = readout.word_html("HEL", "I <3 you")
+    assert "HEL" in page and "I &lt;3 you" in page
+
+
+def test_ai_bar_off_and_empty_states() -> None:
+    assert "Off" in readout.ai_bar_html({"signs": ["hi"]}, enabled=False)
+    assert "Sign a few words" in readout.ai_bar_html(None, enabled=True)
+
+
+def test_ai_bar_pending_stops_before_any_sentence() -> None:
+    page = readout.ai_bar_html({"signs": ["me", "go"], "pending": True,
+                                "sentences": ["I go."]}, enabled=True)
+    assert "ME · GO" in page and "writing" in page and "I go." not in page
+
+
+def test_ai_bar_shows_the_best_reading_alternatives_and_errors() -> None:
+    page = readout.ai_bar_html({"signs": ["me", "go"], "sentences": ["I go.", "I'm going."],
+                                "error": "timeout <5s>"}, enabled=True)
+    assert '<div class="fg-ai">🤖 I go.</div>' in page
+    assert "or: “I&#x27;m going.”" in page
+    assert "AI not used: timeout &lt;5s&gt;" in page
