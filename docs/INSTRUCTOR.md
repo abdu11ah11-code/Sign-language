@@ -172,6 +172,11 @@ Used in **Learn a sign**, **How to sign**, **Speech → Sign** and the phone pag
   with my left hand** shows a left-handed signer. The signer's own eyes are never mirrored.
 - **Steps** go through handshape, hands, place, movement and face, each with its moment and camera.
 
+In the app the viewer is a Streamlit component (`src/sign_bridge/instructor/page/index.html`) that stays
+open: the app sends it the next sign and only the movement changes. The welcome page already loads the
+character out of sight, so the browser has its files and built shaders when the first viewer opens. The
+phone page gets one page per request (`instructor_html`).
+
 Breathing, blinking and small eye movements are added while the hands rest. They never touch the hands,
 the arms or a recorded expression.
 

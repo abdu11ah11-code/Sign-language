@@ -53,9 +53,10 @@ const BLUR = /* glsl */`
   }`;
 
 export class Stage {
-  constructor(canvas, { quality = "high" } = {}) {
+  constructor(canvas, { quality = "high", check = false } = {}) {
     this.quality = quality;
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    r.debug.checkShaderErrors = check;   // asking for errors makes the page wait for each shader in turn
     r.toneMapping = THREE.AgXToneMapping;
     r.toneMappingExposure = 1.25;
     r.shadowMap.enabled = true;
@@ -124,6 +125,7 @@ export class Stage {
     });
     this.rt = { depth: target(true), ao: target(false), blur: target(false) };
     this.plain = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide });
+    this.cast = new THREE.MeshDepthMaterial();
     const tri = new THREE.PlaneGeometry(2, 2), pass = (frag, uniforms, defines) => {
       const m = new THREE.Mesh(tri, new THREE.ShaderMaterial({ vertexShader: QUAD, fragmentShader: frag, uniforms, defines, depthTest: false, depthWrite: false }));
       m.frustumCulled = false; return m;
@@ -134,6 +136,31 @@ export class Stage {
     this.blur = pass(BLUR, { tDepth: depth, tAO: { value: this.rt.ao.texture }, uRes: { value: new THREE.Vector2() }, uNF: { value: new THREE.Vector2() } });
     this.flat = new THREE.Camera();
     shared.tAO.value = this.rt.blur.texture;
+  }
+
+  // Builds all shaders at the same time, on as many threads as the driver has. Built one by one
+  // at the first picture they take seconds. `meshes`: the figure without its hair.
+  async prepare(meshes) {
+    const { renderer: r, scene, camera } = this, used = new Set();
+    r.compile(scene, camera).forEach((m) => used.add(m));
+    // the shaders for shadows and occlusion draw into a texture, not on the screen
+    r.setRenderTarget(this.rt.depth);
+    for (const o of meshes) {
+      const own = o.material;
+      o.customDepthMaterial = this.cast;
+      // as three.js will set them for this part when it draws the shadow
+      this.cast.map = own.map || null; this.cast.side = own.side === THREE.DoubleSide ? THREE.DoubleSide : THREE.BackSide;
+      for (const m of [this.plain, ...(o.castShadow ? [this.cast] : [])]) { o.material = m; r.compile(o, camera, scene); used.add(m); }
+      o.material = own;
+    }
+    scene.traverse((o) => {
+      const own = o.material, m = o.customDepthMaterial;
+      if (m && m !== this.cast) { o.material = m; r.compile(o, camera, scene); used.add(m); o.material = own; }
+    });
+    for (const o of [this.gtao, this.blur]) r.compile(o, this.flat).forEach((m) => used.add(m));
+    r.setRenderTarget(null);
+    const programs = [...used].flatMap((m) => [...(r.properties.get(m).programs?.values() ?? [])]);
+    while (!programs.every((p) => p.isReady())) await new Promise((go) => setTimeout(go, 8));
   }
 
   resize(w, h, ratio) {
@@ -149,17 +176,23 @@ export class Stage {
     shared.uScreen.value.set(W, H);
   }
 
-  render() {
-    const { renderer: r, scene, camera } = this, u = this.gtao.material.uniforms;
+  // what is in front, for the occlusion; `shadows`: draw the shadow maps as well
+  #depth(shadows = false) {
+    const { renderer: r, scene, camera } = this;
     camera.updateMatrixWorld();
     const shown = this.hidden.map((o) => o.visible);
     this.hidden.forEach((o) => { o.visible = false; });
     scene.overrideMaterial = this.plain;
-    const auto = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
+    const auto = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = shadows;
     r.setRenderTarget(this.rt.depth); r.render(scene, camera);
     r.shadowMap.autoUpdate = auto;
     scene.overrideMaterial = null;
     this.hidden.forEach((o, i) => { o.visible = shown[i]; });
+  }
+
+  render() {
+    const { renderer: r, scene, camera } = this, u = this.gtao.material.uniforms;
+    this.#depth();
     u.uInv.value.copy(camera.projectionMatrixInverse);
     u.uScale.value = camera.projectionMatrix.elements[5] * 0.5;
     this.blur.material.uniforms.uNF.value.set(camera.near, camera.far);

@@ -177,11 +177,16 @@ def test_tunnel_traffic_is_not_treated_as_the_laptop(server: Any) -> None:
                       headers={"cf-ray": "x"}).status_code == 403
 
 
+KEY = "AIza-made-up-key-for-this-test-only-123"
+
+
 def test_only_the_laptop_can_save_the_ai_key(server: Any) -> None:
     engine, _, app = server
     with _client(app, "127.0.0.1") as c:
-        assert c.post("/api/key", json={"key": "AIza-test-key"}).json()["ok"] is True
-    assert engine.saved == ["AIza-test-key"]
+        assert c.post("/api/key", json={"key": KEY}).json()["ok"] is True
+        wrong = c.post("/api/key", json={"key": "my password"})
+        assert wrong.status_code == 400 and "my password" not in wrong.text
+    assert engine.saved == [KEY]
 
 
 def test_vendor_route_only_serves_mediapipe_files(server: Any) -> None:

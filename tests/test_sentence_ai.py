@@ -143,3 +143,47 @@ def test_bad_key_is_not_retried(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(sa.time, "sleep", lambda _: None)
     r = SentenceAI(provider="gemini", api_key="bad").compose(SIGNS)
     assert calls["n"] == 1 and "API key" in str(r.error)
+
+
+# ── wrong keys ───────────────────────────────────────────────────────────
+GOOGLE_BAD_KEY = json.dumps({"error": {"code": 400, "message": "API key not valid. Please pass a "
+                                       "valid API key.", "status": "INVALID_ARGUMENT"}}).encode()
+
+
+def _answer_400(monkeypatch: pytest.MonkeyPatch, body: bytes) -> None:
+    def refuse(*_: Any, **__: Any) -> Any:
+        raise urllib.error.HTTPError("https://x", 400, "err", {}, io.BytesIO(body))  # type: ignore[arg-type]
+
+    monkeypatch.setattr(sa, "_post_json", refuse)
+
+
+def test_google_says_400_for_a_wrong_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Google answers 400, not 401, when the key is wrong: the person must be told it is the key."""
+    _answer_400(monkeypatch, GOOGLE_BAD_KEY)
+    r = SentenceAI(provider="gemini", api_key="not-a-key").compose(SIGNS)
+    assert r.rejected and r.best == "Mom dad no drink."
+    assert "API key" in str(r.error) and "Settings" in str(r.error)
+    assert "not-a-key" not in str(r.error)
+
+
+def test_another_400_says_what_was_wrong(monkeypatch: pytest.MonkeyPatch) -> None:
+    body = json.dumps({"error": {"message": "Unknown name temperatur for secret-1"}}).encode()
+    _answer_400(monkeypatch, body)
+    r = SentenceAI(provider="gemini", api_key="secret-1").compose(SIGNS)
+    assert not r.rejected
+    assert "Unknown name temperatur" in str(r.error) and "secret-1" not in str(r.error)
+
+
+@pytest.mark.parametrize(("text", "fine"), [
+    ("AIza" + "x" * 35, True),
+    ("AQ." + "Ab8-_" * 10, True),
+    ("  AIza" + "x" * 35 + "\n", True),
+    ("", False),
+    ("my key 12345", False),
+    ("p@ssword!123", False),
+    ("https://aistudio.google.com/apikey", False),
+])
+def test_only_text_that_can_be_a_key_is_taken(text: str, fine: bool) -> None:
+    problem = sa.key_problem("gemini", text)
+    assert (problem is None) == fine
+    assert not text.strip() or text.strip() not in str(problem)   # never repeat what was pasted

@@ -1,8 +1,9 @@
-"""The learning viewer as one HTML page.
+"""The learning viewer: a page that stays open (the app) or one page per request (the phone).
 
-``viewer.min.js`` (built from ``tools/instructor/viewer``) and the signs' movements are written
-into the page itself, because Streamlit serves ``.js`` files as plain text. The character's own
-files come from the app's static folder.
+``page/viewer.min.js`` is built from ``tools/instructor/viewer``. In the app ``page/index.html``
+is a Streamlit component: it loads the character once and is then sent one sign after another.
+The phone's web app gets :func:`instructor_html`, with the viewer and the signs' movements
+written into the page. The character's own files come from the app's static folder.
 """
 
 from __future__ import annotations
@@ -14,7 +15,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-BUNDLE = Path(__file__).with_name("viewer.min.js")
+PAGE = Path(__file__).with_name("page")
+BUNDLE = PAGE / "viewer.min.js"
 STATIC_URL = "/app/static/"
 
 

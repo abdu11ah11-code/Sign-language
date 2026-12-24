@@ -223,7 +223,7 @@ def _instructor_signs(language: str, context: str) -> bool:
         st.info("None of these words has a sign yet. Try words like: hello, mother, "
                 "drink, water, thank you, happy, dog.")
         return True
-    instructor.show(clips, height=680, panel=False)
+    instructor.show(clips, height=680, panel=False, key=f"{context}_viewer")
     note = ("Each sign follows a recording of one signer. Joined in this order they are signs "
             "in a row, not checked ASL grammar.")
     if plan.missing:

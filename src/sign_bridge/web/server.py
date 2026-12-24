@@ -40,6 +40,7 @@ from typing import Any
 
 from sign_bridge.config import AppConfig, load_config
 from sign_bridge.instructor.library import MODEL_FILES
+from sign_bridge.language.sentence_ai import key_problem
 from sign_bridge.logging_conf import configure_logging, get_logger
 from sign_bridge.web.engine import LANGUAGES, BadFrame, Engine, decode_frame
 from sign_bridge.web.tunnel import Tunnel, lan_address
@@ -308,8 +309,8 @@ def create_app(engine: Engine, share: Share, public: bool = False) -> Any:
             return JSONResponse({"error": "Save the key on the laptop itself."}, status_code=403)
         body = await request.json()
         key = str(body.get("key", "")).strip()
-        if len(key) < 8:
-            return JSONResponse({"error": "That does not look like a key."}, status_code=400)
+        if problem := key_problem(engine.cfg.ai.provider, key):
+            return JSONResponse({"error": problem}, status_code=400)
         await asyncio.to_thread(engine.save_key, key)
         return JSONResponse({"ok": True, "ai": engine.ai_ready()})
 
