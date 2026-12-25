@@ -1,6 +1,7 @@
 // What the app keeps of a hand: 21 points and the lines between them.
 import * as THREE from "three";
 
+const cast = new THREE.MeshDepthMaterial();
 const bead = new THREE.SphereGeometry(1, 20, 14), stick = new THREE.CylinderGeometry(1, 1, 1, 10, 1, true).translate(0, 0.5, 0), UP = new THREE.Vector3(0, 1, 0);
 
 export class PointHand {
@@ -11,10 +12,10 @@ export class PointHand {
     this.bones = kit.rest.map((r, i) => { const b = new THREE.Object3D(); b.position.copy(r); if (parent[i] >= 0) b.position.sub(kit.rest[parent[i]]); return b; });
     this.bones.forEach((b, i) => (parent[i] >= 0 ? this.bones[parent[i]] : this.root).add(b));
     this.parts = [];
-    const dot = (bone, p, size) => { const m = new THREE.Mesh(bead, this.bead); m.position.copy(p); m.castShadow = true; this.bones[bone].add(m); this.parts.push({ m, size, high: kit.rest[bone].y + p.y }); };
+    const dot = (bone, p, size) => { const m = new THREE.Mesh(bead, this.bead); m.position.copy(p); m.castShadow = true; m.customDepthMaterial = cast; this.bones[bone].add(m); this.parts.push({ m, size, high: kit.rest[bone].y + p.y }); };
     const link = (bone, a, b) => {
       const m = new THREE.Mesh(stick, this.line), d = b.clone().sub(a); m.position.copy(a); m.quaternion.setFromUnitVectors(UP, d.clone().normalize());
-      m.castShadow = true; this.bones[bone].add(m); this.parts.push({ m, size: 0.00115, long: d.length(), high: kit.rest[bone].y + (a.y + b.y) / 2 });
+      m.castShadow = true; m.customDepthMaterial = cast; this.bones[bone].add(m); this.parts.push({ m, size: 0.00115, long: d.length(), high: kit.rest[bone].y + (a.y + b.y) / 2 });
     };
     const zero = new THREE.Vector3(), hand = at("hand");
     dot(hand, zero, 0.0056);

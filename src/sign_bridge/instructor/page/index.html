@@ -8,13 +8,19 @@
 const say = (type, more) => parent.postMessage({ isStreamlitMessage: true, type, ...more }, "*");
 const box = document.getElementById("v");
 let shown = "";
+// The welcome page brings its hands in first; loading the character meanwhile would make them stutter.
+function afterWelcome(go, tries = 60) {
+  let open = false;
+  try { open = parent.document.documentElement.dataset.welcome === "open"; } catch { open = true; }
+  if (open || !tries) go(); else setTimeout(afterWelcome, 100, go, tries - 1);
+}
 addEventListener("message", (e) => {
   if (e.source !== parent || e.data?.type !== "streamlit:render") return;
   const { signs, options, height, padding, warm } = e.data.args, now = JSON.stringify([signs, options]);
   say("streamlit:setFrameHeight", { height: warm ? 0 : height });
   if (now === shown) return;                       // the app drew itself again, the sign is the same
   shown = now;
-  if (warm) { SignInstructor.warm(); return; }
+  if (warm) { afterWelcome(() => SignInstructor.warm()); return; }
   box.style.padding = `${padding || 0}px`;
   if (window.viewer) window.viewer.next({ signs });
   else window.viewer = SignInstructor.mount(box, { signs, options });

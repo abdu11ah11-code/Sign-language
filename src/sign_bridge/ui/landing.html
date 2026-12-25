@@ -23,7 +23,15 @@
 var show = function () { document.documentElement.classList.remove("waiting"); };
 var typeReady = function () { document.fonts.load('40px "Bagel Fat One"').then(show, show); };
 setTimeout(show, 1000);
+<!--app-->
+try { delete parent.document.documentElement.dataset.welcome; } catch (err) { /* opened on its own */ }
+<!--/app-->
 </script>
+<link rel="preload" href="{{assets}}hand.json" as="fetch" crossorigin>
+<link rel="preload" href="{{assets}}hand.bin" as="fetch" crossorigin>
+<!--web-->
+<link rel="modulepreload" href="{{assets}}page.js">
+<!--/web-->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400..800&family=Gulzar&display=swap" media="print" onload="this.media='all'; typeReady()" onerror="show()">
 <style>

@@ -61,6 +61,22 @@ export class Stage {
     let due; new ResizeObserver(() => { cancelAnimationFrame(due); due = requestAnimationFrame(() => this.resize()); }).observe(document.body);
     this.resize();
   }
+  // Builds one act's shaders beside the page, on as many threads as the driver has. Built at the
+  // first picture instead, they would stop the page for half a second.
+  async prepare(act) {
+    const { r, camera } = this, used = new Set(r.compile(act.scene, camera));
+    r.setRenderTarget(this.small ??= new THREE.WebGLRenderTarget(4, 4));          // shadows are drawn into a texture, not on the screen
+    act.scene.traverse((o) => {
+      const m = o.customDepthMaterial, own = o.material;
+      if (!m) return;
+      Object.assign(m, { map: own.map ?? null, side: own.side === THREE.DoubleSide ? THREE.DoubleSide : THREE.BackSide });   // as three.js sets them for a shadow
+      o.material = m; r.compile(o, camera, act.scene); used.add(m); o.material = own;
+    });
+    r.setRenderTarget(null);
+    const programs = [...used].flatMap((m) => [...(r.properties.get(m).programs?.values() ?? [])]);
+    while (!programs.every((p) => p.isReady())) await new Promise((go) => setTimeout(go, 8));
+    act.built = true;
+  }
   resize() {
     const W = this.W = document.documentElement.clientWidth, H = this.H = innerHeight;
     const most = 3.4e6 * this.quality, ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(most / (W * H)));
