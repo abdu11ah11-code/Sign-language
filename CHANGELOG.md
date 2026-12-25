@@ -15,6 +15,8 @@
 - `with`-block and `len()`/`in` methods on the camera, tracker, clip and library classes are documented.
 - `pyproject.toml` lists classifiers and project URLs; the README has a table of contents.
 - CI cancels superseded runs and has job timeouts.
+- Streamlit's hint for developers ("Help agents write better apps") no longer covers the opening
+  page and the Start button on PCs that have a coding agent installed.
 
 ## 0.19.0 — a landing page made of hands
 

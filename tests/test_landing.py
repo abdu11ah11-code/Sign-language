@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -159,6 +160,25 @@ def test_app_opens_on_the_welcome_screen() -> None:
     assert 'key="start_signing"' in source and '"Home page"' in source
     assert "100vh" in source                              # the welcome page fills the window
     assert 'landing_page("app")' in source
+
+
+def test_streamlits_hint_for_developers_never_covers_the_welcome_screen(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """On a PC with a coding agent Streamlit puts a card over the page's text and button."""
+    skills = pytest.importorskip("streamlit.web.skills")
+    from streamlit.web import cli
+
+    from sign_bridge import main
+
+    monkeypatch.setattr(skills, "should_show_skills_nudge", lambda app_dir=None: True)
+    monkeypatch.setattr(sys, "argv", ["sign-bridge"])
+    monkeypatch.setattr(cli, "main", lambda: 0)
+    with pytest.raises(SystemExit):
+        main.run_app()
+    assert skills.should_show_skills_nudge() is False
+    theme = (ROOT / "src" / "sign_bridge" / "ui" / "theme.py").read_text(encoding="utf-8")
+    assert '[data-testid="stSkillsNudgeAnchor"] {{ display:none; }}' in theme
 
 
 def test_instructor_loads_after_the_welcome_page_has_opened() -> None:
