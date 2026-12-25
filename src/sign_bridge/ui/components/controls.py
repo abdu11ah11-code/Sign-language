@@ -75,7 +75,8 @@ def sidebar(config: AppConfig) -> None:
         st.markdown('<div class="fg-label">Audio</div>', unsafe_allow_html=True)
         st.session_state["auto_speak"] = st.toggle(
             "Auto-speak sentences", value=st.session_state["auto_speak"],
-            help="Speak each sentence aloud as soon as it is finalized.",
+            help="Speak each sentence aloud as soon as it is finalized, with the AI's "
+                 "other readings.",
         )
         st.session_state["tts_engine"] = st.selectbox(
             "Voice engine", options=["gtts", "pyttsx3"],

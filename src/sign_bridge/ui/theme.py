@@ -173,6 +173,9 @@ def inject_theme(high_contrast: bool = False, base_font_px: int = 18) -> None:
     @media (prefers-reduced-motion: reduce) {{
         * {{ animation:none !important; transition:none !important; }}
     }}
+    /* Streamlit's own hint for developers ("Help agents write better apps"): it shows on PCs that
+       have a coding agent installed, on top of the opening page and the Start button. */
+    [data-testid="stSkillsNudgeAnchor"] {{ display:none; }}
     /* The settings sidebar starts closed; this button slides it open. */
     [data-testid="stExpandSidebarButton"], [data-testid="collapsedControl"] button {{
         display:inline-flex; align-items:center; gap:.45rem; width:auto; height:auto;

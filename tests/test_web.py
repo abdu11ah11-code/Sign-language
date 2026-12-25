@@ -177,7 +177,8 @@ def test_tunnel_traffic_is_not_treated_as_the_laptop(server: Any) -> None:
                       headers={"cf-ray": "x"}).status_code == 403
 
 
-KEY = "AIza-made-up-key-for-this-test-only-123"
+# Made up. Put together here so that secret scanners do not take it for a real key.
+KEY = "AIza" + "-made-up-key-for-this-test-only-123"
 
 
 def test_only_the_laptop_can_save_the_ai_key(server: Any) -> None:

@@ -17,6 +17,7 @@ from sign_bridge.language.sentence_ai import (
     parse_reply,
     plain_sentence,
     save_api_key,
+    spoken,
 )
 
 SIGNS = ["Mom", "Dad", "No", "Drink"]
@@ -33,6 +34,18 @@ def test_parse_reply_variants() -> None:
         "Mom and Dad don't drink."]
     assert parse_reply("1. First.\n2. Second.\n3. Third.\n4. Fourth.", 3) == [
         "First.", "Second.", "Third."]
+
+
+@pytest.mark.parametrize(("readings", "said"), [
+    (["Every morning.", "Morning."], "Every morning, or Morning."),
+    (["Every morning."], "Every morning."),
+    (["A cat.", "The cat.", "Cats."], "A cat, or The cat, or Cats."),
+    (["Are you hungry?", "You are hungry."], "Are you hungry? Or: You are hungry."),
+    (["Morning.", "morning", " "], "Morning."),          # the same words are said once
+    ([], ""),
+])
+def test_all_readings_are_said_in_one_go(readings: list[str], said: str) -> None:
+    assert spoken(readings) == said
 
 
 def test_no_key_falls_back() -> None:

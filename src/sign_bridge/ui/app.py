@@ -80,6 +80,7 @@ def main() -> None:
     )
     st.session_state.setdefault("view", "home")
     if st.session_state["view"] == "home":
+        camera_view.leave()
         home()
         camera_view.preload(config, st.session_state["language"])
         return

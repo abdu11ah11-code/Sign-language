@@ -120,6 +120,29 @@ def plain_sentence(signs: Sequence[str]) -> str:
     return words if words[-1] in ".!?" else words + "."
 
 
+def spoken(sentences: Sequence[str]) -> str:
+    """All readings as one thing to say aloud.
+
+    ``["Every morning.", "Morning."]`` → ``"Every morning, or Morning."``. A question or
+    exclamation keeps its mark, so the voice still sounds like one.
+    """
+    said = ""
+    seen: set[str] = set()
+    for sentence in sentences:
+        text = sentence.strip()
+        key = text.casefold().rstrip(".!? ")
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        if not said:
+            said = text
+        elif said[-1] in "!?":
+            said += f" Or: {text}"
+        else:
+            said = f"{said.rstrip('. ')}, or {text}"
+    return said
+
+
 def parse_reply(text: str, max_options: int = 3) -> list[str]:
     """Pull the sentences out of a model reply (JSON, fenced JSON or plain lines)."""
     text = text.strip()

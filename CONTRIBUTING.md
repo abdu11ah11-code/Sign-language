@@ -7,7 +7,7 @@ Thanks for helping extend SignBridge. The most valuable contributions are
 
 ```bash
 pip install -e ".[dev]"
-pytest                      # 360 tests, no camera/GPU needed
+pytest                      # 384 tests, no camera/GPU needed
 ruff check src tests        # lint
 mypy src                    # strict type checking
 ```

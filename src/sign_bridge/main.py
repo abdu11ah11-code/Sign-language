@@ -15,6 +15,19 @@ from sign_bridge.logging_conf import configure_logging, get_logger
 log = get_logger(__name__)
 
 
+def _no_developer_hint() -> None:
+    """Keep Streamlit's "Help agents write better apps" card off the opening page.
+
+    Streamlit shows it on PCs that have a coding agent installed. The theme hides it as well,
+    but only once the page's styles have arrived, so it would still flash up at first.
+    """
+    try:
+        from streamlit.web import skills
+    except ImportError:  # an older Streamlit has no such card
+        return
+    skills.should_show_skills_nudge = lambda app_dir=None: False
+
+
 def run_app() -> None:
     """Start the Streamlit server hosting the SignBridge UI."""
     configure_logging()
@@ -27,6 +40,7 @@ def run_app() -> None:
         print("Streamlit is required. Install with: pip install streamlit")
         raise SystemExit(1) from exc
 
+    _no_developer_hint()
     log.info("launching_ui", app=str(app_path))
     sys.argv = [
         "streamlit", "run", str(app_path),
