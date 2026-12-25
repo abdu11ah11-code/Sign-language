@@ -18,6 +18,19 @@
 - Streamlit's hint for developers ("Help agents write better apps") no longer covers the opening
   page and the Start button on PCs that have a coding agent installed.
 
+## 0.19.1 — the camera is let go, and Speak says every reading
+
+- The camera is freed when the app's tab is closed or reloaded, or when you go back to the home page.
+  Before, only **Pause** did that, so a forgotten copy of the app kept the webcam and the next one
+  showed "Camera disconnected". A slow step such as **Speak** does not switch the camera off.
+- **Start** waits up to 8 s for a camera that another program is about to let go of. If it stays
+  taken, the message says so and the button says **Start** (it used to say **Pause**).
+- A webcam that could not be opened at all is tried again on **Start**. That failure used to be
+  remembered until the app was restarted.
+- **Speak** and auto-speak say all readings the AI box shows: "Every morning, or morning". Pressed
+  while the AI is still writing, **Speak** waits for it.
+- Pressing **Speak** again repeats the sentence. The second time used to stay silent.
+
 ## 0.19.0 — a landing page made of hands
 
 - New landing page, in the app and on the website. Ten 3D hands in knitted sleeves come up and spell

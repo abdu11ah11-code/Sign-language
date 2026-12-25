@@ -37,8 +37,15 @@ from sign_bridge.ui.components import readout
 #: Test hook: stop the live loop after N frames (0 = run until paused).
 _MAX_FRAMES_ENV = "SIGN_BRIDGE_MAX_LOOP_FRAMES"
 
-# The open camera, so Pause can release the device (and the webcam light).
-_ACTIVE: dict[str, Any] = {"camera": None}
+# The open camera, so Pause can let the device go (and turn the webcam light off).
+# "session" is the browser tab that watches it.
+_ACTIVE: dict[str, Any] = {"camera": None, "session": None}
+
+#: The camera is let go when its browser tab is gone and nothing has read it for this long.
+#: Pause does that at once; a closed or reloaded tab never says goodbye.
+_CAMERA_IDLE_S = 3.0
+#: How long Start keeps trying while another program (or a tab just closed) has the camera.
+_CAMERA_PATIENCE_S = 8.0
 
 
 # ── cached heavy resources ───────────────────────────────────────────────
@@ -99,13 +106,36 @@ def _vocabulary(config: AppConfig, language: str) -> list[str]:
     return [x for x in labels if x.upper() in mine] or labels
 
 
+def _session_id() -> str | None:
+    """The browser tab this script runs for."""
+    from streamlit.runtime.scriptrunner import get_script_run_ctx
+
+    ctx = get_script_run_ctx(suppress_warning=True)
+    return ctx.session_id if ctx else None
+
+
+def _tab_is_open() -> bool:
+    """Whether the tab that watches the camera is still there.
+
+    While it is, the camera stays on even when nothing reads it for a moment: Speak and
+    Finish may wait for the internet, and the light must not go off and on meanwhile.
+    """
+    from streamlit import runtime
+
+    session = _ACTIVE.get("session")
+    return bool(session and runtime.exists()
+                and runtime.get_instance().is_active_session(session))
+
+
 @st.cache_resource(show_spinner="Opening camera…")
 def _open_camera(index: int, width: int, height: int, fps: int, mirror: bool) -> Any:
     """Open (and cache) a threaded camera, or return None on failure."""
     try:
         from sign_bridge.capture.webcam import ThreadedCamera
 
-        return ThreadedCamera(index, width, height, fps, mirror).start()
+        return ThreadedCamera(index, width, height, fps, mirror, idle_seconds=_CAMERA_IDLE_S,
+                              wanted=_tab_is_open,
+                              keep_trying_seconds=_CAMERA_PATIENCE_S).start()
     except Exception:  # noqa: BLE001
         return None
 
@@ -121,15 +151,28 @@ def _open_tracker(complexity: int, det: float, trk: float) -> tuple[Any, str | N
         return None, str(exc)
 
 
-def _release_camera() -> None:
-    """Release the webcam so its light turns off while paused."""
+def _rest_camera() -> None:
+    """Let the webcam go while paused, so its light turns off and others can use it."""
     cam = _ACTIVE.get("camera")
     if cam is not None:
-        try:
-            cam.release()
-        finally:
-            _ACTIVE["camera"] = None
-            _open_camera.clear()
+        cam.rest()
+
+
+def leave() -> None:
+    """The home page has no camera view: let the webcam go until this tab comes back."""
+    if _ACTIVE["session"] == _session_id():
+        _rest_camera()
+
+
+def _stop_with(message: str) -> None:
+    """Stop the live view, forget the broken camera and show why, with a Start button."""
+    cam, _ACTIVE["camera"] = _ACTIVE.get("camera"), None
+    _open_camera.clear()  # a failure is cached too: without this, Start would never retry
+    if cam is not None:
+        cam.release()
+    st.session_state["running"] = False
+    st.session_state["_live_trouble"] = message
+    st.rerun()  # the buttons above were drawn while the camera was running
 
 
 # ── "my signs" (vocabulary subset) ───────────────────────────────────────
@@ -308,7 +351,11 @@ def _speak(sentence: str, slot: Any) -> None:
     if engine == "gtts":
         audio = tts.to_mp3_bytes(sentence)
         if audio:
-            slot.audio(audio, format="audio/mp3", autoplay=True)
+            # The browser plays an element with the same id only once, so the same sentence
+            # would stay silent the second time. An end far behind the sound's own makes the
+            # id new each time and changes nothing else.
+            st.session_state["_spoken"] = nth = st.session_state.get("_spoken", 0) + 1
+            slot.audio(audio, format="audio/mp3", autoplay=True, end_time=3600 + nth)
         else:
             slot.caption("Speech unavailable (gTTS needs internet) — try the offline voice.")
     else:
@@ -335,9 +382,11 @@ def _record_sentence(sentence: str, tokens: list[str] | None = None,
             "error": None if writer is None else "add an API key in the sidebar"}
         return sentence
     if wait:  # button callback: the camera is not running, just wait for it
+        from sign_bridge.language.sentence_ai import spoken
+
         result = writer.compose(words)
         _apply_ai(len(entries) - 1, result)
-        return str(result.best)
+        return spoken(result.sentences)
     future = _AI_POOL.submit(writer.compose, words)
     st.session_state["_ai_jobs"].append({"idx": len(entries) - 1, "future": future,
                                          "speak": bool(st.session_state.get("auto_speak"))})
@@ -381,7 +430,9 @@ def _apply_ai(idx: int, result: Any) -> None:
 
 
 def _poll_ai(audio_slot: Any, block: bool = False) -> None:
-    """Collect finished AI sentences (speaking them if auto-speak was on)."""
+    """Collect finished AI sentences (speaking them if auto-speak or Speak asked for it)."""
+    from sign_bridge.language.sentence_ai import spoken
+
     jobs = st.session_state.get("_ai_jobs") or []
     remaining = []
     for job in jobs:
@@ -392,15 +443,16 @@ def _poll_ai(audio_slot: Any, block: bool = False) -> None:
         result = fut.result()
         _apply_ai(job["idx"], result)
         if job["speak"] and result.best:
-            _speak(result.best, audio_slot)
+            _speak(spoken(result.sentences), audio_slot)
     st.session_state["_ai_jobs"] = remaining
 
 
 # ── button callbacks (run before the script, so state is consistent) ─────
 def _toggle_running() -> None:
     st.session_state["running"] = not st.session_state["running"]
+    st.session_state.pop("_live_trouble", None)
     if not st.session_state["running"]:
-        _release_camera()
+        _rest_camera()
 
 
 def _end_sentence(language: str, cfg_id: int) -> None:
@@ -414,9 +466,18 @@ def _end_sentence(language: str, cfg_id: int) -> None:
 
 
 def _speak_last() -> None:
+    """Say the last signed sentence, with the AI's other readings: "Every morning, or morning"."""
+    from sign_bridge.language.sentence_ai import spoken
+
+    jobs = st.session_state.get("_ai_jobs") or []
+    if jobs:  # the AI is still writing it: speak as soon as it is there
+        jobs[-1]["speak"] = True
+        return
     sentence = readout.last_signed(st.session_state["transcript"])
     if sentence:
-        st.session_state["_pending_speech"] = sentence
+        readings = (st.session_state.get("ai_last") or {}).get("sentences") or []
+        st.session_state["_pending_speech"] = (
+            spoken(readings) if readings[:1] == [sentence] else sentence)
 
 
 # ── layout ───────────────────────────────────────────────────────────────
@@ -482,7 +543,8 @@ def render(
                   on_click=_end_sentence, args=(language, id(config)),
                   help="End the current sentence now (instead of waiting for a pause).")
         c3.button("Speak", width="stretch", key=f"{context}_speak",
-                  on_click=_speak_last, help="Speak the last signed sentence aloud.")
+                  on_click=_speak_last, help="Speak the last signed sentence aloud, with "
+                  "the AI's other readings.")
 
     # The instructor comes first: it does not have to wait for the recognizer.
     if howto_col is not None:
@@ -521,7 +583,10 @@ def render(
         status=status_slot, audio=audio_slot,
     )
 
-    if not running:
+    trouble = st.session_state.get("_live_trouble")
+    if not running and trouble:
+        frame_slot.error(trouble)
+    elif not running:
         frame_slot.markdown(
             '<div style="aspect-ratio:4/3;border:1px solid var(--ink);'
             'display:grid;place-items:center;color:var(--soft);'
@@ -614,6 +679,7 @@ def run_live_loop(config: AppConfig, views: list[LiveView]) -> None:
                 _paint_readout(v, None, config, fps=0.0, running=False)
         return
 
+    _ACTIVE["session"] = _session_id()
     camera = _open_camera(config.capture.camera_index, config.capture.frame_width,
                           config.capture.frame_height, config.capture.target_fps,
                           config.capture.mirror)
@@ -621,14 +687,17 @@ def run_live_loop(config: AppConfig, views: list[LiveView]) -> None:
                                          config.landmarks.min_detection_confidence,
                                          config.landmarks.min_tracking_confidence)
     if camera is None or tracker is None:
-        reason = ("No webcam found (or another app is using it)." if camera is None
-                  else f"Hand tracker failed to start: {tracker_err}")
-        for v in views:
-            v.frame.warning(f"{reason} Live mode needs a working webcam and MediaPipe.")
-        st.session_state["running"] = False
-        _release_camera()
+        _ACTIVE["camera"] = camera
+        if tracker is None:
+            _open_tracker.clear()
+        _stop_with("No webcam found, or another program is using it. Check that it is "
+                   "connected, then press Start." if camera is None
+                   else f"The hand tracker did not start: {tracker_err}")
         return
     _ACTIVE["camera"] = camera
+    if not camera.ready(1.5):
+        for v in views:
+            v.frame.info("Waiting for the camera. Another program may still be using it.")
 
     import cv2
 
@@ -647,11 +716,12 @@ def run_live_loop(config: AppConfig, views: list[LiveView]) -> None:
     while st.session_state.get("running"):
         try:
             frame = camera.read()
-        except CameraError as exc:
-            for v in views:
-                v.frame.error(f"Camera disconnected ({exc}). Press Start to retry.")
-            st.session_state["running"] = False
-            _release_camera()
+        except CameraError:
+            _stop_with("The camera stopped sending pictures. Check that it is connected, "
+                       "then press Start." if camera.gave_picture else
+                       "The camera sends no picture. Another program is probably using it, "
+                       "such as a video call or a second SignBridge window. Close that, "
+                       "then press Start.")
             break
 
         result = tracker.process(frame)
