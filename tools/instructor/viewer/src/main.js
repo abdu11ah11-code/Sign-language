@@ -348,10 +348,14 @@ async function warm(base = "/app/static/") {
   const began = performance.now(), stage = new Stage(document.createElement("canvas")), avatar = new Avatar();
   try {
     stage.resize(64, 64, 1);
-    await avatar.load((f) => base + f);
+    await avatar.load((f) => base + f, { send: (t) => stage.renderer.initTexture(t) });
     stage.scene.add(avatar.group);
     await Promise.all([stage.prepare(avatar.meshes), avatar.dressed]);
     stage.render();
+    // Letting go while the graphics card still works would hold up the page on screen.
+    const gl = stage.renderer.getContext(), done = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    while (gl.clientWaitSync(done, 0, 0) === gl.TIMEOUT_EXPIRED) await new Promise((go) => setTimeout(go, 16));
     console.log(`LOG instructor warmed up in ${Math.round(performance.now() - began)} ms`);
   } finally { stage.renderer.dispose(); stage.renderer.forceContextLoss(); }
 }

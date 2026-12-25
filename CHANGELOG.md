@@ -8,7 +8,7 @@
 ## Unreleased — repository housekeeping
 
 - Added the MIT `LICENSE` file (already declared in `pyproject.toml`) and linked it from the README.
-- GitHub Actions CI runs `ruff check` and the 351-test `pytest` suite on every push and pull request.
+- GitHub Actions CI runs `ruff check` and the 360-test `pytest` suite on every push and pull request.
 - Added `.editorconfig`; `.gitignore` now also covers coverage output and the phone server's access code.
 - CONTRIBUTING's test count is up to date.
 - Added docstrings to every subpackage, every config section and several small public helpers.
@@ -28,6 +28,27 @@
 - The phone link asks Cloudflare again when a request for an address times out.
 - New tests for the fallback logger, speech-to-text, microphone capture, the frame overlay and the evaluator.
 - New tests for the model spec registry, the readout HTML fragments, the threaded camera, the theme CSS and the collector banner.
+
+## 0.19.0 — a landing page made of hands
+
+- New landing page, in the app and on the website. Ten 3D hands in knitted sleeves come up and spell
+  signBRIDGE in the ASL alphabet. Type a name and they spell it.
+- **How it works** is one hand: it signs, turns into the points the app keeps, is read by three
+  models and answers. **Results** are 100 raised hands, 90 right, 4 wrong and 6 "not sure". The model
+  versions are arms that reach as far as their score.
+- The hand has real skin, soft flesh that folds and presses, and light worked out for every letter.
+  It comes from the CC0 character the 3D instructor is shaped from. The finger placement was set by
+  looking at photos of a real hand; no recording was used and no fluent signer has checked it, which
+  the page says.
+- The page looks the same without internet: its three free typefaces come with it (Bagel Fat One,
+  Figtree and Gulzar, SIL Open Font License, see `static/landing/fonts.txt`).
+- It works without 3D (with plain shapes), with reduced motion, with the keyboard only and on a
+  phone.
+- The app loads its 3D instructor in the background only after the hands are up. The first opening
+  used to stand still for more than a second at that moment.
+- The light and dark switch of the old page is gone: every section has its own colour.
+- `tools/landing` makes the hand, the letters, the script and the still pictures. The website's old
+  3D person (4 MB) is removed.
 
 ## 0.18.1 — the instructor is there at once, and wrong AI keys are caught
 
