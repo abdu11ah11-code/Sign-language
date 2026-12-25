@@ -8,7 +8,7 @@ One page, two places: the first screen of the app, and the website in `docs/`.
 | `src/sign_bridge/ui/landing.py` | Makes the app's form and the website's form out of it |
 | `tools/landing/src/` | The 3D hands, written with three.js |
 | `src/sign_bridge/ui/landing.min.js` | The same, bundled. Do not edit it |
-| `src/sign_bridge/ui/static/landing/` | The hand's shape and skin, every letter, and two still pictures |
+| `src/sign_bridge/ui/static/landing/` | The hand's shape and skin, every letter, two still pictures, and the page's typefaces with their licence (`fonts.txt`) |
 
 In `landing.html`, what stands between `<!--app-->` and `<!--/app-->` is only for the app, and what
 stands between `<!--web-->` and `<!--/web-->` only for the website.

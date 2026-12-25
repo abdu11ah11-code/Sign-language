@@ -23,11 +23,14 @@
 - **How it works** is one hand: it signs, turns into the points the app keeps, is read by three
   models and answers. **Results** are 100 raised hands, 90 right, 4 wrong and 6 "not sure". The model
   versions are arms that reach as far as their score.
-- The hand has real skin, soft flesh that folds and presses, and light worked out for every letter. It
-  comes from the CC0 character the 3D instructor is shaped from. The finger placement was set by looking
-  at photos of a real hand; no recording was used and no fluent signer has checked it, which the page says.
-- The page works without internet (with other typefaces), without 3D (with plain shapes), with
-  reduced motion, with the keyboard only and on a phone.
+- The hand has real skin, soft flesh that folds and presses, and light worked out for every letter.
+  It comes from the CC0 character the 3D instructor is shaped from. The finger placement was set by
+  looking at photos of a real hand; no recording was used and no fluent signer has checked it, which
+  the page says.
+- The page looks the same without internet: its three free typefaces come with it (Bagel Fat One,
+  Figtree and Gulzar, SIL Open Font License, see `static/landing/fonts.txt`).
+- It works without 3D (with plain shapes), with reduced motion, with the keyboard only and on a
+  phone.
 - The app loads its 3D instructor in the background only after the hands are up. The first opening
   used to stand still for more than a second at that moment.
 - The light and dark switch of the old page is gone: every section has its own colour.

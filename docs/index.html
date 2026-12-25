@@ -19,15 +19,19 @@
 <script>
 // The headline waits for its own typeface, but never longer than a second.
 var show = function () { document.documentElement.classList.remove("waiting"); };
-var typeReady = function () { document.fonts.load('40px "Bagel Fat One"').then(show, show); };
 setTimeout(show, 1000);
 </script>
 <link rel="preload" href="landing/hand.json" as="fetch" crossorigin>
 <link rel="preload" href="landing/hand.bin" as="fetch" crossorigin>
 <link rel="modulepreload" href="landing/page.js">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400..800&family=Gulzar&display=swap" media="print" onload="this.media='all'; typeReady()" onerror="show()">
+<link rel="preload" href="landing/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="landing/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Three free typefaces, served with the page (SIL Open Font License, see landing/fonts.txt). */
+@font-face { font-family: "Bagel Fat One"; font-display: swap; src: url("landing/bagel.woff2") format("woff2"); }
+@font-face { font-family: Figtree; font-weight: 400 800; font-display: swap; src: url("landing/figtree.woff2") format("woff2"); }
+@font-face { font-family: Gulzar; font-display: swap; src: url("landing/gulzar.woff2") format("woff2"); }
+
 /* Hands in knitted sleeves, in front of flat fields of colour. Every section has its own field,
    and the next one starts with a row of stitches that lies over the sleeves.
    One canvas (#stage) carries all the 3D: it lies over the text, under buttons and fields. */
@@ -222,6 +226,7 @@ footer p + p { margin-top: .7em; }
 .flat .arms li:last-child .arm::before { background: var(--yellow); }
 .flat .end { height: auto; min-height: 0; padding-bottom: 14vh; }
 </style>
+<script>document.fonts.load('40px "Bagel Fat One"').then(show, show);</script>
 </head>
 <body>
 <canvas id="stage" aria-hidden="true"></canvas>

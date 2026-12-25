@@ -31,13 +31,14 @@ def test_web_page_is_a_whole_document_pointing_to_the_code() -> None:
 
 
 def test_app_page_brings_its_own_script() -> None:
-    """The app must open without internet; only the typefaces come from outside."""
+    """The app must look the same without internet: only the link to the code leads outside."""
     page = landing.landing_page("app")
     assert "importmap" not in page and "cdn." not in page
     assert not re.search(r"<script[^>]*\bsrc=", page)
     assert f'data-assets="{landing.ASSETS_URL}"' in page
     outside = set(re.findall(r'(?:src|href)="https?://([^/"]+)', page))
-    assert outside <= {"fonts.googleapis.com", "fonts.gstatic.com", "github.com"}
+    assert outside <= {"github.com"}
+    assert "fonts.googleapis.com" not in page and "fonts.gstatic.com" not in page
     # the whole script is there, and nothing in it ends the script element early
     script = page[page.index('<script type="module">\n') + 23:page.rindex("\n</script>")]
     assert "</script" not in script
@@ -72,6 +73,18 @@ def test_every_file_the_page_asks_for_is_there() -> None:
         flesh, light = hand["file"], hand.get("light", hand["file"])
         asked |= {f"{flesh}.bin", f"{light}.webp"}
     assert asked == {f.name for f in landing.ASSETS.iterdir()}
+
+
+@pytest.mark.parametrize("mode", ["web", "app"])
+def test_typefaces_come_with_the_page_and_their_licence(mode: landing.Mode) -> None:
+    page = landing.landing_page(mode)
+    licence = (landing.ASSETS / "fonts.txt").read_text(encoding="utf-8")
+    faces = dict(re.findall(r'@font-face \{ font-family: "?([\w ]+)"?;.*?/(\w+\.woff2)"', page))
+    assert set(faces) == {"Bagel Fat One", "Figtree", "Gulzar"}
+    for name, file in faces.items():
+        assert (landing.ASSETS / file).read_bytes()[:4] == b"wOF2"
+        assert file in licence and name in licence
+    assert "SIL OPEN FONT LICENSE Version 1.1" in licence
 
 
 def test_the_hands_know_the_whole_alphabet() -> None:
