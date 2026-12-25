@@ -3,11 +3,8 @@ import json, os, shutil, sys, numpy as np, cv2
 from PIL import Image
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation as Rot
-L="C:/AI PROJECT/signbridge-landing"; R=L+"/.build/real/"; OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True); D=np.pi/180
-old=L+"/.build/old_hand"; os.makedirs(old,exist_ok=True); now=L+"/src/sign_bridge/ui/static/landing"
-for f in ("hand.json","hand.bin"):
-    if not os.path.exists(f"{old}/{f}"): shutil.copyfile(f"{now}/{f}",f"{old}/{f}")
-o=json.load(open(old+"/hand.json")); ob=open(old+"/hand.bin","rb").read()
+L="."; R=L+"/.build/real/"; OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True); D=np.pi/180
+WRIST=dict(P=(84,14,74),Q=(80,30,80))                                    # yaw and lean of the arm, bend of the wrist
 sk=json.load(open(R+"skeleton.json")); names=list(sk["bones"]); first=sk["bones"][names[0]]; print("bone entry",first)
 def head(b):
     return next(x for x in b if isinstance(x,list) and len(x)==3)
@@ -38,14 +35,14 @@ ALL="A B C D E F G H I K L M N O R S T U V W X Y Z ILY OPEN REST FIST POINT".spl
 for n in ALL+["J","P","Q"]:
     src={"J":"I","P":"K","Q":"G"}.get(n,n); f=np.load(R+f"flesh/{src}.npz"); G=f["G"]; loc=[G[i] if parent[i]<0 else G[parent[i]].T@G[i] for i in range(len(names))]; arm=(list(ARM.get(src,()))+[0,0,0])[:3]; v=f["v"][used]
     if n in "PQ":
-        y,lean,bend,tilt=o["letters"][n]["arm"]; arm=[y,0,lean]; b=Rot.from_rotvec([bend*D,0,0]).as_matrix(); wrist=Rot.from_matrix(b).as_quat().round(5).tolist(); far=v[:,1]>-0.02; k=np.clip((v[:,1]+0.012)/0.024,0,1)[:,None]; v=v*(1-k)+(v@b.T)*k
+        y,lean,bend=WRIST[n]; arm=[y,0,lean]; b=Rot.from_rotvec([bend*D,0,0]).as_matrix(); wrist=Rot.from_matrix(b).as_quat().round(5).tolist(); far=v[:,1]>-0.02; k=np.clip((v[:,1]+0.012)/0.024,0,1)[:,None]; v=v*(1-k)+(v@b.T)*k
     Ry=Rot.from_euler("y",arm[0]*D).as_matrix(); Rx=Rot.from_euler("x",arm[1]*D).as_matrix(); Rz=Rot.from_euler("z",-arm[2]*D).as_matrix(); s=(v[v[:,1]>-0.012])@(Rx@Rz@Ry).T
     letters[n]=dict(file=src,q=[np.round(Rot.from_matrix(m).as_quat(),5).tolist() for m in loc],arm=arm,box=[round(float(min(s[:,0].min(),-0.037)),4),round(float(max(s[:,0].max(),0.041)),4),round(float(s[:,1].min()),4),round(float(s[:,1].max()),4)])
     if n in "PQ": letters[n].update(wrist=wrist,light=n)
     if n=="J": continue
     a=b"" if n in "PQ" else q16(f["v"][used]).tobytes()+np.round(np.clip(f["loose"][used],0,1)*127).astype(np.uint8).tobytes()
     if a: open(f"{OUT}/{n}.bin","wb").write(a)
-    l=np.nan_to_num(np.load(R+f"baked/light_{n}.npy")); l=cv2.GaussianBlur(l,(0,0),0.75); im=np.round(np.clip(srgb(np.clip(l/most,0,1)),0,1)*255).astype(np.uint8); g=np.nan_to_num(np.load(R+f"baked/gloss_{n}.npy")).mean(2); g=cv2.GaussianBlur(np.minimum(g,1.2),(0,0),1.5); ga=np.clip(np.round(np.sqrt(np.clip(g/0.9,0,1))*63)*4,4,252).astype(np.uint8); Image.fromarray(np.dstack([im,ga])).save(f"{OUT}/{n}.webp",quality=84,alpha_quality=80,method=6,exact=True); size+=os.path.getsize(f"{OUT}/{n}.webp")+len(a)
+    l=np.nan_to_num(np.load(R+f"baked/light_{n}.npy")); l=cv2.GaussianBlur(l,(0,0),0.75); im=np.round(np.clip(srgb(np.clip(l/most,0,1)),0,1)*255).astype(np.uint8); g=np.nan_to_num(np.load(R+f"baked/gloss_{n}.npy")).mean(2); g=cv2.GaussianBlur(cv2.medianBlur(np.minimum(g,1.2).astype(np.float32),5),(0,0),2.0); ga=np.clip(np.round(np.round(np.sqrt(np.clip(g/0.9,0,1))*47)*255/47),4,255).astype(np.uint8); Image.fromarray(np.dstack([im,ga])).save(f"{OUT}/{n}.webp",quality=84,alpha_quality=70,method=6,exact=True); size+=os.path.getsize(f"{OUT}/{n}.webp")+len(a)
 print("letters",len(letters),size//1024,"KB; tallest",max(l["box"][3] for l in letters.values()),{k:letters[k]["box"] for k in "SIGNBRDEHPQ"})
 open(OUT+"/hand.bin","wb").write(blob)
 # the skin

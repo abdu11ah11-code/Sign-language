@@ -64,12 +64,13 @@ def test_every_file_the_page_asks_for_is_there() -> None:
     page = landing.landing_page("app")
     asked = set(re.findall(re.escape(landing.ASSETS_URL) + r"([\w.]+)", page))
     script = landing.BUNDLE.read_text(encoding="utf-8")
-    for name in ("colour", "tone", "relief", "folds", "rough"):  # the hand's skin, asked for by the script
+    for name in ("colour", "tone", "relief", "folds", "rough"):  # the skin, asked for by the script
         assert f'"{name}"' in script
         asked.add(f"{name}.webp")
     letters = json.loads((landing.ASSETS / "hand.json").read_text(encoding="utf-8"))["letters"]
-    for hand in letters.values():                        # and the flesh and the light of every letter
-        asked |= {f"{hand['file']}.bin", f"{hand.get('light', hand['file'])}.webp"}
+    for hand in letters.values():                        # and the flesh and the light of each letter
+        flesh, light = hand["file"], hand.get("light", hand["file"])
+        asked |= {f"{flesh}.bin", f"{light}.webp"}
     assert asked == {f.name for f in landing.ASSETS.iterdir()}
 
 

@@ -23,8 +23,9 @@
 - **How it works** is one hand: it signs, turns into the points the app keeps, is read by three
   models and answers. **Results** are 100 raised hands, 90 right, 4 wrong and 6 "not sure". The model
   versions are arms that reach as far as their score.
-- The hand is cut from the 3D instructor (CC0). The letters follow published charts of the ASL
-  alphabet; no recording was used and no fluent signer has checked them, which the page says.
+- The hand has real skin, soft flesh that folds and presses, and light worked out for every letter. It
+  comes from the CC0 character the 3D instructor is shaped from. The finger placement was set by looking
+  at photos of a real hand; no recording was used and no fluent signer has checked it, which the page says.
 - The page works without internet (with other typefaces), without 3D (with plain shapes), with
   reduced motion, with the keyboard only and on a phone.
 - The app loads its 3D instructor in the background only after the hands are up. The first opening

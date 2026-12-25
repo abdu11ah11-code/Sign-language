@@ -8,7 +8,7 @@ One page, two places: the first screen of the app, and the website in `docs/`.
 | `src/sign_bridge/ui/landing.py` | Makes the app's form and the website's form out of it |
 | `tools/landing/src/` | The 3D hands, written with three.js |
 | `src/sign_bridge/ui/landing.min.js` | The same, bundled. Do not edit it |
-| `src/sign_bridge/ui/static/landing/` | The hand's shape and skin, and two still pictures |
+| `src/sign_bridge/ui/static/landing/` | The hand's shape and skin, every letter, and two still pictures |
 
 In `landing.html`, what stands between `<!--app-->` and `<!--/app-->` is only for the app, and what
 stands between `<!--web-->` and `<!--/web-->` only for the website.
@@ -52,21 +52,28 @@ node tools/landing/pictures.mjs          # or: instructor, hands, share
 
 ## Where the hand comes from
 
-The hand is the right hand of the app's 3D instructor, which is shaped from the CC0 character
-Vitruvian (see [docs/INSTRUCTOR.md](../../docs/INSTRUCTOR.md)). It is made once, in five steps:
+The hand is the right hand of Vitruvian, a CC0 character that the app's 3D instructor is shaped from
+too (see [docs/INSTRUCTOR.md](../../docs/INSTRUCTOR.md)). Everything slow is worked out once, with
+Blender 5.3 and Python, and the browser only puts it together. The scripts in `tools/landing/hand/`
+expect to lie in `.build/real` and to be started from the project folder:
 
-```bash
-python tools/landing/hand.py .build/hand       # cut it out of instructor.glb, find how each joint bends
-python tools/landing/letters.py .build/hand    # solve the 26 letters and a few plain hands
-python tools/landing/shade.py .build/hand      # soft shadows between the fingers (needs PyTorch, a graphics card helps)
-python tools/landing/light.py .build/hand      # a light copy for the crowds
-python tools/landing/pack.py .build/hand src/sign_bridge/ui/static/landing
-```
+| Script | What it does |
+| --- | --- |
+| `source.py`, `wrinkles.py` | The hand at full quality, and the folds of skin over its finger joints |
+| `bones.py`, `shape.py` | Joints where a real hand has them, and fingers that show their joints |
+| `shapes.py` | The letters: how far every joint bends, where the thumb lies and what it touches |
+| `press.py` (`flesh.py`) | Soft flesh for each letter: skin that folds, presses and never passes through itself |
+| `atlas.py`, `light_hand.py` | The skin laid out as one picture, and a light copy of the hand for the crowds |
+| `bake.py`, `film.py` | The colour of the skin, and for each letter its light, also under the skin |
+| `pack.py` | Writes `src/sign_bridge/ui/static/landing` |
+| `see.py`, `final.py`, `gather.py`, `sheet.py` | Pictures to compare with photos |
 
-The letters are written down in `letters.py`: how far each finger bends and what the thumb touches.
-They were compared with published charts of the American manual alphabet. **No fluent signer has
-checked them**, and the page says so. If one of them finds a mistake, change that letter in
-`letters.py` and run the last four steps again.
+For every letter the page gets two small files: where the flesh is (`A.bin`) and its light (`A.webp`).
+
+The letters in `shapes.py` were set by looking at photos of a real hand making them (the fingerspelling
+page of lifeprint.com; nothing of it was copied). **No fluent signer has checked them**, and the page
+says so. If one of them finds a mistake, change that letter in `shapes.py`, then run `press.py` and
+`bake.py` for it, and `pack.py`.
 
 Nothing here is made from ASL Citizen, so everything in `static/landing` and `docs/` may be published.
 
