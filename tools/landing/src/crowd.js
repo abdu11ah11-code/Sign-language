@@ -1,6 +1,7 @@
 // A crowd of raised hands: one light hand and one light sleeve, drawn many times.
 import * as THREE from "three";
 import { Act, PX } from "./stage.js";
+import { film, tint } from "./hand.js";
 
 // Every hand sways about its elbow, may twist (the Deaf way to applaud) and rises when it is called.
 const MOVE = `
@@ -23,7 +24,7 @@ function lively(m, own, turns, inside = "") {
     Object.assign(s.uniforms, own);
     s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>${MOVE}${inside}`)
       .replace("#include <beginnormal_vertex>", `vec3 objectNormal = faced(normal, ${turns});`)
-      .replace("#include <begin_vertex>", `vec3 transformed = moved(position, ${turns});${inside && "vTone = aTone;"}`);
+      .replace("#include <begin_vertex>", `vec3 transformed = moved(position, ${turns});${inside && "vTone = aTone; vLit = aLit;"}`);
   };
   m.onBeforeCompile = verts;
   const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
@@ -53,12 +54,12 @@ export class Crowd extends Act {
       const own = g.own = { ...this.own, uLift: { value: 0 } };
       const hand = kit.light[g.pose].clone(), who = new THREE.InstancedBufferAttribute(new Float32Array(g.count * 4), 4); hand.setAttribute("aWho", who);
       const cloth = sleeve.clone(); cloth.setAttribute("aWho", who);
-      const skinM = lively(new THREE.MeshStandardMaterial({ roughness: 0.5 }), own, "1.0", "attribute vec4 aTone; varying vec4 vTone;"), verts = skinM.verts;
+      const skinM = lively(new THREE.MeshStandardMaterial({ roughness: 0.5 }), own, "1.0", "attribute vec4 aTone, aLit; varying vec4 vTone, vLit;"), verts = skinM.verts;
       skinM.m.onBeforeCompile = (s) => {
         verts(s);
-        s.fragmentShader = "#define FILM 1.7\n" + s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec4 vTone;")
-          .replace("#include <color_fragment>", "vec3 tone = pow(vTone.rgb, vec3(2.2)) * (0.45 + 0.55 * vTone.a);\n#ifdef USE_COLOR\n tone *= vColor.rgb;\n#endif\n diffuseColor.rgb = tone;")
-          .replace("#include <aomap_fragment>", "reflectedLight.indirectDiffuse *= vTone.a; reflectedLight.indirectSpecular *= vTone.a;");
+        s.fragmentShader = film(kit) + s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec4 vTone, vLit;")
+          .replace("#include <color_fragment>", "vec3 tone = vTone.rgb * vTone.rgb * 0.6;\n#ifdef USE_COLOR\n tone *= vColor.rgb;\n#endif\n diffuseColor.rgb = tone;")
+          .replace("#include <aomap_fragment>", "reflectedLight.directDiffuse = vec3(0.0); reflectedLight.indirectDiffuse = vLit.rgb * vLit.rgb * 7.0 * diffuseColor.rgb; reflectedLight.directSpecular *= 0.3; reflectedLight.indirectSpecular = vec3(vLit.a * vLit.a * 0.8);");
       };
       skinM.m.customProgramCacheKey = () => "crowd-skin";
       const woolM = lively(new THREE.MeshStandardMaterial({ roughness: 0.95, side: THREE.DoubleSide }), own, "0.0"); const woolV = woolM.verts;
@@ -74,11 +75,12 @@ export class Crowd extends Act {
       woolM.m.customProgramCacheKey = () => "crowd-wool";
       const a = new THREE.InstancedMesh(hand, skinM.m, g.count), b = new THREE.InstancedMesh(cloth, woolM.m, g.count);
       a.customDepthMaterial = skinM.d; b.customDepthMaterial = woolM.d;
-      for (const m of [a, b]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; this.scene.add(m); }
+      b.receiveShadow = true;
+      for (const m of [a, b]) { m.castShadow = true; m.frustumCulled = false; this.scene.add(m); }
       const c = new THREE.Color(), wools = [g.wool].flat().map((x) => new THREE.Color(x));
       for (let i = 0; i < g.count; i++) {
         const mel = [0, 1.4, 0.6, 2.0, -0.2, 1.0, 0.3, 1.7][(i * 5 + k * 3) % 8], shade = 0.93 + 0.14 * ((i * 0.618) % 1);
-        a.setColorAt(i, c.setRGB(Math.exp(-mel * 0.44), Math.exp(-mel * 0.68), Math.exp(-mel * 0.84)));
+        a.setColorAt(i, c.setRGB(...tint(mel * 0.42 - 0.12)));
         b.setColorAt(i, c.copy(wools[(i * 3 + Math.floor(i / 7)) % wools.length]).multiplyScalar(shade));
       }
       return { a, b, who, g };

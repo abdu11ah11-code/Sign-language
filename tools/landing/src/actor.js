@@ -33,14 +33,18 @@ export class Actor {
     this.name = "FIST"; this.at = 0; this.time = 0.001; this.moves = [0, 0, 0];
     this.look = { x: 0, y: 0 };                                        // turned towards the pointer
     this.#wear("FIST", "FIST");
-    this.pose = { yaw: 0, lean: 0 }; this.start = { yaw: 0, lean: 0 };
+    this.pose = { yaw: 0, pitch: 0, lean: 0 }; this.start = { ...this.pose };
     this.jump("FIST");
   }
-  #wear(a, b) { const g = this.mesh.geometry, s = this.kit.shade; g.setAttribute("aoFrom", s[a]); g.setAttribute("aoTo", s[b]); }
+  #wear(a, b) {
+    const g = this.mesh.geometry, s = this.kit.wear, own = this.skin.userData.own;
+    g.setAttribute("aOffFrom", s[a].off); g.setAttribute("aNorFrom", s[a].nor); g.setAttribute("aOffTo", s[b].off); g.setAttribute("aNorTo", s[b].nor);
+    own.tLightFrom.value = s[a].light; own.tLightTo.value = s[b].light;
+  }
   jump(name) {
     this.name = name; const s = this.kit.shapes[name];
     s.q.forEach((q, i) => { this.now[i].copy(q); this.from[i].copy(q); });
-    Object.assign(this.pose, { yaw: s.yaw, lean: s.lean }); Object.assign(this.start, this.pose);
+    Object.assign(this.pose, { yaw: s.yaw, pitch: s.pitch, lean: s.lean }); Object.assign(this.start, this.pose);
     this.#wear(name, name); this.at = -10; this.time = 0.001;
   }
   // Without motion: the handshape and its letter at once.
@@ -65,13 +69,13 @@ export class Actor {
       if (f > 0 && calm) { qa.setFromAxisAngle(X, Math.sin(w * 1.3 + f * 0.9) * 0.012 * calm); b.multiply(qa); }
     }
     const e = settle(t);
-    this.pose.yaw = this.start.yaw + (s.yaw - this.start.yaw) * e; this.pose.lean = this.start.lean + (s.lean - this.start.lean) * e;
+    this.pose.yaw = this.start.yaw + (s.yaw - this.start.yaw) * e; this.pose.lean = this.start.lean + (s.lean - this.start.lean) * e; this.pose.pitch = this.start.pitch + (s.pitch - this.start.pitch) * e;
     let m = this.moves; m[0] = m[1] = m[2] = 0;
     const path = PATHS[this.name], since = now - this.at - this.time - 0.15;
     if (path && calm && since > 0) along(path, since % 6.5, m);
     const yaw = this.pose.yaw + this.look.x + m[2] * Math.PI / 180;
     this.turn.rotation.y = yaw; this.turn.position.set(0, 0, 0);
-    this.lean.rotation.set(0.10 * Math.min(1, Math.abs(this.pose.lean) * 2) + this.look.y, 0, -this.pose.lean);
+    this.lean.rotation.set(this.pose.pitch + this.look.y, 0, -this.pose.lean);
     this.sway.rotation.set(Math.sin(w * 0.7) * 0.012 * calm, 0, (Math.sin(w) * 0.016 + Math.sin(w * 0.43 + 1) * 0.012) * calm);
     this.lean.position.set(m[0], m[1], 0);
     this.sleeve.own.uYaw.value = yaw;

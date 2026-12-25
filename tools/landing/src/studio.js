@@ -6,7 +6,14 @@ import * as THREE from "three";
 THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
   "vec3 CustomToneMapping( vec3 color ) { return color; }", `
   vec3 CustomToneMapping(vec3 color) {
-    #ifdef FILM
+    #ifdef SKINFILM                                                    // film, measured from the pictures the skin was approved in
+      const mat3 inset = mat3(vec3(0.856627153315983, 0.137318972929847, 0.11189821299995), vec3(0.0951212405381588, 0.761241990602591, 0.0767994186031903), vec3(0.0482516061458583, 0.101439036467562, 0.811302368396859));
+      const mat3 outset = mat3(vec3(1.1271005818144368, -0.1413297634984383, -0.14132976349843826), vec3(-0.11060664309660323, 1.157823702216272, -0.11060664309660294), vec3(-0.016493938717834573, -0.016493938717834257, 1.2519364065950405));
+      vec3 f = clamp((log2(max(inset * (LINEAR_SRGB_TO_LINEAR_REC2020 * (color * FILM_GAIN)), 1e-10)) + 12.47393) / 16.5, 0.0, 1.0);
+      f = agxDefaultContrastApprox(clamp((f - FILM_PIVOT) * FILM_CONTRAST + FILM_PIVOT, 0.0, 1.0));
+      f = clamp(LINEAR_REC2020_TO_LINEAR_SRGB * pow(max(outset * f, 0.0), vec3(2.2)), 0.0, 1.0);
+      return clamp(mix(vec3(dot(f, vec3(0.2126, 0.7152, 0.0722))), f, FILM_SAT), 0.0, 1.0);
+    #elif defined(FILM)
       vec3 c = AgXToneMapping(color * FILM);
       float y = dot(c, vec3(0.2126, 0.7152, 0.0722));
       return pow(max(mix(vec3(y), c, 1.16), 0.0), vec3(1.06)) * 1.05;

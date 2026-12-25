@@ -11,7 +11,7 @@ const SIGNS = ["OPEN", "L", "V", "Y", "B", "ILY"];
 
 export class Method extends Act {
   constructor(stage, kit, el, hold, steps) {
-    super(stage, el, { shade: 0x2438d6, dark: 0.2, wall: -0.16, light: [-1.5, 1.35, 2.2], map: 2048 });
+    super(stage, el, { shade: 0x2438d6, dark: 0.2, wall: -0.16, light: [1.5, 1.35, 2.2], map: 2048 });
     Object.assign(this, { kit, hold, steps: [...steps] });
     this.hand = new Actor(kit, sleeveShape(0.42), { look: { base: WOOL.yellow, trim: WOOL.coral, ink: WOOL.coral, stripe: 1 }, melanin: 0.75, warmth: 0.4, seed: 2 });
     this.hand.sleeve.letter("*"); this.hand.sleeve.own.uKnit.value = 1;

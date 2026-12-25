@@ -13,13 +13,13 @@ export const LOOKS = [
   { base: W.milk, trim: W.yellow, ink: W.teal }, { base: W.pink, trim: W.coral, ink: W.coral, stripe: 1 }, { base: W.yellow, trim: W.teal, ink: W.teal, stripe: 1 }];
 const TONES = [[-0.1, 0.2], [1.45, 0.3], [0.55, 0.5], [-0.35, 0.1], [2.0, 0], [0.85, 0.4], [0.15, 0.6], [1.75, 0.2], [-0.2, 0.4], [1.15, 0], [0.4, 0.2], [2.3, 0.2]];
 const GAP = 0.026, SHOWN = 0.166;                                      // metres: between hands, and of arm below the wrist
-const room = (s) => [s.box[0] - (s.lean > 0.3 ? 0.044 : 0), s.box[1]];  // a leaning arm needs space for its sleeve
+const room = (s) => [s.box[0] - Math.max(0, Math.tan(s.lean)) * 0.1, s.box[1]];  // a leaning arm needs space for its sleeve
 
 export class Row extends Act {
   constructor(stage, kit, el, { most = 12, tall = 0.55, edge = 0.03, under = [], ...rest } = {}) {
     super(stage, el, rest);
     Object.assign(this, { kit, tall, edge, under, word: "" });
-    const shape = sleeveShape();
+    const shape = sleeveShape(0.56);
     this.hands = Array.from({ length: most }, (_, i) => {
       const a = new Actor(kit, shape, { look: LOOKS[i % LOOKS.length], melanin: TONES[i % 12][0], warmth: TONES[i % 12][1], seed: i * 1.7 + 0.3 });
       Object.assign(a, { x: 0, y: -0.5, z: 0, vx: 0, vy: 0, size: 1, up: 0, tx: 0, ty: -0.5, tz: 0, go: 0 });
@@ -46,7 +46,7 @@ export class Row extends Act {
       let x = box.x + box.w / 2 - wide[r] * scale / 2;
       const back = lines.length - 1 - r;
       for (const c of line) {
-        const a = this.hands[k], b = room(kit.shapes[c]), out = kit.shapes[c].lean > 0.3;
+        const a = this.hands[k], b = room(kit.shapes[c]), out = false;
         a.tx = this.x(x - b[0] * scale); a.ty = this.y(box.y + box.h) + (SHOWN + rise * back + 0.010 * Math.sin(k * 2.3)) * this.scale + 0.012;
         a.tz = (out ? -0.03 : 0.012 * Math.sin(k * 1.7)) - back * 0.07;
         x += (b[1] - b[0] + gap[r]) * scale; k++;
@@ -83,7 +83,7 @@ export class Row extends Act {
       a.root.visible = a.up || a.y > a.ty + 0.01;
       if (!a.root.visible) continue;
       const dx = px - a.x, dy = py - (a.y + 0.08 * this.scale), near = p.on ? Math.exp(-(dx * dx + dy * dy * 0.5) / 0.05) : 0, k = Math.min(1, dt * 7);
-      const lx = p.on ? THREE.MathUtils.clamp(dx * 0.55, -0.42, 0.42) * (0.35 + 0.65 * near) : 0, ly = p.on ? THREE.MathUtils.clamp(-dy * 0.25, -0.12, 0.12) : 0;
+      const lx = p.on ? THREE.MathUtils.clamp(dx * 0.55, -0.24, 0.24) * (0.35 + 0.65 * near) : 0, ly = p.on ? THREE.MathUtils.clamp(-dy * 0.25, -0.12, 0.12) : 0;
       a.look.x += (lx - a.look.x) * k; a.look.y += (ly - a.look.y) * k; a.lift = (a.lift ?? 0) + (near * 0.012 - (a.lift ?? 0)) * k;
       a.root.position.set(a.x, a.y + a.lift * this.size, a.z); a.root.scale.setScalar(this.size);
       a.update(now, dt, still ? 0 : 1);

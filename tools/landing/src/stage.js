@@ -8,7 +8,7 @@ export const PX = 1000;                                                // page p
 const FOV = 18, RAD = Math.PI / 180;
 
 export class Act {
-  constructor(stage, el, { shade = 0x060b4a, dark = 0.5, wall = -0.12, light = [-1.5, 1.35, 2.2], power = 3.9, map = 2048 } = {}) {
+  constructor(stage, el, { shade = 0x060b4a, dark = 0.5, wall = -0.12, light = [1.5, 1.35, 2.2], power = 3.9, map = 2048 } = {}) {
     this.stage = stage; this.el = el;
     const s = this.scene = new THREE.Scene();
     s.environment = stage.room; s.environmentIntensity = 0.8;
@@ -38,8 +38,8 @@ export class Act {
     const { mapSize, camera } = this.key.shadow, f = this.from, up = Math.hypot(f.x, f.z) / f.length();
     const grid = (camera.top - camera.bottom) / mapSize.y / up, at = Math.round(y / grid) * grid;
     this.key.target.position.set(0, at, 0); this.key.position.set(f.x, at + f.y, f.z);
-    this.rim.target.position.set(0, y, 0); this.rim.position.set(1.8, y + 0.9, -1.4);
-    this.fill.target.position.set(0, y, 0); this.fill.position.set(1.1, y - 0.35, 2.2);
+    this.rim.target.position.set(0, y, 0); this.rim.position.set(-1.8, y + 0.9, -1.4);
+    this.fill.target.position.set(0, y, 0); this.fill.position.set(-1.1, y - 0.35, 2.2);
     this.wall.position.y = y;
   }
 }

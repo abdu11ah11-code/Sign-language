@@ -10,9 +10,8 @@ const TONES = [[1.3, 0.3], [0.1, 0.5], [1.9, 0.1], [0.6, 0.5], [-0.2, 0.3], [0.9
 
 export class Reach extends Act {
   constructor(stage, kit, el, rows) {
-    super(stage, el, { shade: 0x050a3c, dark: 0.55, wall: -0.05, light: [-0.9, 1.7, 2.3] });
-    kit.shapes.POINT = { ...kit.shapes.Z, yaw: Math.PI }; kit.shade.POINT = kit.shade.Z;
-    this.tip = kit.shapes.Z.box[3]; 
+    super(stage, el, { shade: 0x050a3c, dark: 0.55, wall: -0.05, light: [0.9, 1.7, 2.3] });
+    this.tip = kit.shapes.POINT.box[3];
     this.rows = rows.map((li, i) => {
       const best = i === rows.length - 1, look = best ? { base: WOOL.yellow, trim: WOOL.coral, ink: WOOL.yellow, chunk: 0.5 } : { base: "#8c9af2", trim: "#8c9af2", ink: "#8c9af2", chunk: 0.5 };
       const a = new Actor(kit, sleeveShape(3.4, 72, 0.12), { look, melanin: TONES[i % 6][0], warmth: TONES[i % 6][1], seed: i * 2.3 });
