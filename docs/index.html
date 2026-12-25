@@ -372,11 +372,13 @@ document.querySelectorAll('a[href^="#"]').forEach(function (a) {
 // The small button shows while no big one is in sight.
 (function () {
   var near = document.querySelector(".go.near"), seen = new Set();
-  var watch = new IntersectionObserver(function (all) {
-    all.forEach(function (x) { if (x.isIntersecting) seen.add(x.target); else seen.delete(x.target); });
-    near.classList.toggle("on", !seen.size);
-  }, { rootMargin: "-12% 0px" });
-  document.querySelectorAll(".top, .end .go").forEach(function (b) { watch.observe(b); });
+  var watch = function (what, margin) {
+    new IntersectionObserver(function (all) {
+      all.forEach(function (x) { if (x.isIntersecting) seen.add(x.target); else seen.delete(x.target); });
+      near.classList.toggle("on", !seen.size);
+    }, { rootMargin: margin }).observe(document.querySelector(what));
+  };
+  watch(".top", "-12% 0px"); watch(".end .go", "0px");
 })();
 </script>
 <script type="module" src="landing/page.js"></script>
