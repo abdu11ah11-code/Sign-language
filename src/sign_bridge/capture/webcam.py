@@ -79,6 +79,11 @@ class ThreadedCamera:
         return self
 
     def _open(self) -> cv2.VideoCapture:
+        """Open the device and request the configured size and frame rate.
+
+        Raises:
+            CameraError: If OpenCV cannot open the device.
+        """
         cap = cv2.VideoCapture(self._index)
         if not cap.isOpened():
             raise CameraError(
@@ -91,6 +96,12 @@ class ThreadedCamera:
         return cap
 
     def _loop(self) -> None:
+        """Grab frames until stopped, reopening the device once on a failure run.
+
+        After ``reconnect_attempts`` failed reads in a row the device is
+        reopened; if that fails, or a second run of failures follows, the
+        camera is marked dead and the thread exits.
+        """
         failures = 0
         reopened_once = False
         while not self._stopped.is_set():

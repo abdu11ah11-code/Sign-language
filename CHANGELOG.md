@@ -8,7 +8,7 @@
 ## Unreleased — repository housekeeping
 
 - Added the MIT `LICENSE` file (already declared in `pyproject.toml`) and linked it from the README.
-- GitHub Actions CI runs `ruff check` and the 291-test `pytest` suite on every push and pull request.
+- GitHub Actions CI runs `ruff check` and the 351-test `pytest` suite on every push and pull request.
 - Added `.editorconfig`; `.gitignore` now also covers coverage output and the phone server's access code.
 - CONTRIBUTING's test count is up to date.
 - Added docstrings to every subpackage, every config section and several small public helpers.
@@ -26,6 +26,8 @@
   Citizen, which may not be passed on. They also share a limit of 10 AI sentences a minute.
 - Speech recognition loads when the web app starts, so the first recording no longer waits for it.
 - The phone link asks Cloudflare again when a request for an address times out.
+- New tests for the fallback logger, speech-to-text, microphone capture, the frame overlay and the evaluator.
+- New tests for the model spec registry, the readout HTML fragments, the threaded camera, the theme CSS and the collector banner.
 
 ## 0.18.1 — the instructor is there at once, and wrong AI keys are caught
 

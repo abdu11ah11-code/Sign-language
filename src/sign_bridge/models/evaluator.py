@@ -32,6 +32,13 @@ class EvalReport(TypedDict):
 
 
 def _plot_confusion(cm: NDArray, labels: list[str], path: Path) -> None:
+    """Save an annotated confusion-matrix heatmap as a PNG.
+
+    Args:
+        cm: ``(C, C)`` counts, rows = true class, columns = predicted.
+        labels: Class names in index order (axis tick labels).
+        path: Destination image file.
+    """
     import matplotlib
 
     matplotlib.use("Agg")
