@@ -3,6 +3,8 @@ import * as THREE from "three";
 import { Act, PX } from "./stage.js";
 import { film, tint } from "./hand.js";
 
+const HEAD = 0.05;                                                     // metres kept free above the crowd, so a bounce or a lift never covers the words
+
 // Every hand sways about its elbow, may twist (the Deaf way to applaud) and rises when it is called.
 const MOVE = `
   attribute vec4 aWho;                                                 // seed, order, twist, size
@@ -13,7 +15,7 @@ const MOVE = `
   float sway() { return uCalm * (sin(uNow * 0.9 + aWho.x * 6.3) * 0.035 + sin(uNow * 0.53 + aWho.x * 17.0) * 0.025) + 0.035 * sin(aWho.x * 31.0); }
   float lift() {
     vec3 at = instanceMatrix[3].xyz; float d = distance(at.xy, uTouch.xy), near = uTouch.z * exp(-d * d * 32.0);
-    float t = clamp(uRise * 1.9 - aWho.y * 0.9, 0.0, 1.0), up = 1.0 - pow(1.0 - t, 3.0) * cos(t * 7.0);
+    float t = clamp(uRise * 1.9 - aWho.y * 0.9, 0.0, 1.0), up = 1.0 - pow(1.0 - t, 3.0) * cos(t * 5.0);   // a small bounce, never above HEAD
     return (up - 1.0) * 0.36 + near * 0.045 + uLift * 0.05;
   }
   vec3 moved(vec3 p, float turns) { p = spinY(p, twist() * turns); p.y += 0.3; p = spinZ(p, sway()); p.y += lift() - 0.3; return p; }
@@ -88,20 +90,20 @@ export class Crowd extends Act {
     this.total = total;
   }
   place() {
-    const r = this.area.getBoundingClientRect(), top = r.top + scrollY, cols = Math.max(6, this.cols(r.width, r.height)), rows = Math.ceil(this.total / cols);
-    const cell = r.width / (cols + 0.5), tall = this.deep + 0.182, least = 0.128 * (rows - 1);      // metres: the front row, and each row behind it
+    const r = this.area.getBoundingClientRect(), foot = r.bottom + scrollY, cols = Math.max(6, this.cols(r.width, r.height)), rows = Math.ceil(this.total / cols);
+    const cell = r.width / (cols + 0.5), shown = this.deep + 0.182, tall = shown + HEAD, least = 0.128 * (rows - 1);      // metres: the front row, and each row behind it
     const size = Math.min(cell / 0.146, r.height / (tall + least)) / PX, high = tall * size * PX, step = Math.min(cell * this.step, (r.height - high) / Math.max(1, rows - 1));
     const m = new THREE.Matrix4(); let n = 0;
     this.spots = [];
     for (const { a, b, who, g } of this.sets) {
       for (let i = 0; i < g.count; i++, n++) {
         const row = Math.floor(n / cols), col = n - row * cols, inRow = Math.min(cols, this.total - row * cols), back = rows - 1 - row;
-        const x = r.left + r.width / 2 + (col - (inRow - 1) / 2 + (row % 2 ? 0.25 : -0.25)) * cell - 0.012 * size * PX, y = r.bottom - back * step - this.deep * size * PX;
+        const x = r.left + r.width / 2 + (col - (inRow - 1) / 2 + (row % 2 ? 0.25 : -0.25)) * cell - 0.012 * size * PX, y = foot - back * step - this.deep * size * PX;
         const seed = Math.abs(Math.sin(n * 12.9898) * 43758.5453) % 1;
         m.makeScale(size, size, size); m.setPosition(this.x(x), this.y(y), (-back * 0.072 + (col % 2) * 0.030) * size);
         a.setMatrixAt(i, m); b.setMatrixAt(i, m);
         who.setXYZW(i, seed, col / cols * 0.75 + seed * 0.25, (g.turn ?? 0) + (seed - 0.5) * 0.35, 1);
-        this.spots.push([x, y - high * 0.5, g, row]);
+        this.spots.push([x, y - shown * size * PX * 0.5, g, row]);
       }
       a.instanceMatrix.needsUpdate = b.instanceMatrix.needsUpdate = who.needsUpdate = true;
     }
