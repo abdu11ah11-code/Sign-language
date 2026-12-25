@@ -43,6 +43,11 @@ export class Actor {
     Object.assign(this.pose, { yaw: s.yaw, lean: s.lean }); Object.assign(this.start, this.pose);
     this.#wear(name, name); this.at = -10; this.time = 0.001;
   }
+  // Without motion: the handshape and its letter at once.
+  hold(name, letter) {
+    this.jump(name); this.letter = letter; this.knitAt = undefined;
+    this.sleeve.letter(letter); this.sleeve.own.uKnit.value = 1;
+  }
   to(name, when, time = 0.62, letter) {
     this.#wear(this.name, name);
     this.now.forEach((q, i) => this.from[i].copy(q)); Object.assign(this.start, this.pose);

@@ -16,6 +16,23 @@
 - `pyproject.toml` lists classifiers and project URLs; the README has a table of contents.
 - CI cancels superseded runs and has job timeouts.
 
+## 0.19.0 — a landing page made of hands
+
+- New landing page, in the app and on the website. Ten 3D hands in knitted sleeves come up and spell
+  signBRIDGE in the ASL alphabet. Type a name and they spell it.
+- **How it works** is one hand: it signs, turns into the points the app keeps, is read by three
+  models and answers. **Results** are 100 raised hands, 90 right, 4 wrong and 6 "not sure". The model
+  versions are arms that reach as far as their score.
+- The hand is cut from the 3D instructor (CC0). The letters follow published charts of the ASL
+  alphabet; no recording was used and no fluent signer has checked them, which the page says.
+- The page works without internet (with other typefaces), without 3D (with plain shapes), with
+  reduced motion, with the keyboard only and on a phone.
+- The app loads its 3D instructor in the background only after the hands are up. The first opening
+  used to stand still for more than a second at that moment.
+- The light and dark switch of the old page is gone: every section has its own colour.
+- `tools/landing` makes the hand, the letters, the script and the still pictures. The website's old
+  3D person (4 MB) is removed.
+
 ## 0.18.1 — the instructor is there at once, and wrong AI keys are caught
 
 - **Start signing** to the first picture of the instructor: about 2 s instead of 16 s. The recognizer

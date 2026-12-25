@@ -56,9 +56,13 @@ a { color: inherit; }
 h1, h2, .go, .name, .loud, .quote, .value, #name, .limits b, .scores caption { font-family: var(--show); font-weight: 400; }
 h2 { font-size: clamp(38px, 5.1vw, 96px); line-height: .94; letter-spacing: -.008em; text-wrap: balance; }
 #stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+/* Something with a fixed background makes the browser show the scrolled page and the redrawn hands
+   in the same picture. Without it the hands come one picture late and wobble against the page. */
+body::after { content: ""; position: absolute; top: 0; left: 0; width: 1px; height: 1px; background: linear-gradient(#0000, #0000) fixed; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 :focus-visible { outline: 4px solid var(--milk); outline-offset: 4px; border-radius: 12px; }
 .end :focus-visible { outline-color: var(--navy); }
+.go.near:focus-visible { outline: 3px solid var(--milk); outline-offset: 0; border-radius: 999px; box-shadow: 0 0 0 7px var(--navy); }
 .waiting h1, .waiting .side, .waiting .bar { visibility: hidden; }
 
 /* a row of stitches at the top of every section after the first */
@@ -118,15 +122,16 @@ h1 { position: absolute; left: calc(var(--edge) - .03em); top: 11.5vh; font-size
 .signs s { background: #fff6; padding: .25em .7em .3em; font-weight: 600; }
 .quote { font-size: clamp(28px, 3.1vw, 58px); line-height: 1.05; color: var(--cobalt); }
 
-.back { background: var(--pink); min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 12vh var(--edge); overflow: clip; overflow-clip-margin: 16px; }
+.back { background: var(--pink); min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 12vh var(--edge); }
 .back .say { width: 42%; position: relative; z-index: 1; }
 .back p { max-width: 33em; margin-top: 1.1em; }
 .back .quote { color: var(--navy); margin-top: .75em; }
 .back .signs { margin-top: .7em; }
+.back .them { position: absolute; inset: 0; overflow: hidden; }
 .back img { position: absolute; bottom: 0; left: 45%; height: min(93%, 1100px); width: auto; max-width: none; }
 
 .urdu { background: var(--green); color: var(--milk); padding: 13vh var(--edge) 14vh; }
-.urdu h2 { font: 400 min(9.5vw, 24vh)/1.75 var(--urdu); letter-spacing: 0; text-align: center; margin: -.2em 0 0; white-space: nowrap; }
+.urdu h2 { font: 400 min(9.5vw, 24vh)/1.75 var(--urdu); letter-spacing: 0; text-align: center; margin: -.2em 0 0; }
 .both { display: grid; grid-template-columns: minmax(0, 29em) minmax(0, 1fr); gap: clamp(28px, 6vw, 120px); align-items: start; margin-top: 3vh; }
 .both p + p { margin-top: .9em; }
 .loud { font-size: clamp(26px, 2.6vw, 48px); line-height: 1.08; }
@@ -173,22 +178,24 @@ h1 { position: absolute; left: calc(var(--edge) - .03em); top: 11.5vh; font-size
 
 footer { background: var(--navy); color: var(--milk); padding: 7vh var(--edge) 6vh; font-size: .86em; }
 .cols { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 4vh clamp(28px, 5vw, 96px); }
-footer .name { display: block; margin: 0 0 .3em; }
+footer .name { display: block; width: max-content; margin: 0 0 .3em; }
 footer p + p { margin-top: .7em; }
 
 @media (max-width: 900px) {
   .bar nav { display: none; }
   .go.near { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); translate: 0 200%; font-size: 20px; }
-  h1 { font-size: min(16.6vw, 13vh); top: 9.5vh; }
-  .side { left: var(--edge); right: var(--edge); width: auto; top: calc(9.5vh + min(16.6vw, 13vh) * 1.72 + 12px); }
+  .top { --size: clamp(46px, min(16.6vw, 13vh), 150px); --from: max(9.5vh, 62px); }
+  h1 { font-size: var(--size); top: var(--from); }
+  .side { left: var(--edge); right: var(--edge); width: auto; top: calc(var(--from) + var(--size) * 1.94); }
   .speller { margin-top: 14px; }
   .hold { margin-left: 0; width: 100%; }
   .steps { width: auto; padding-right: var(--edge); }
   .steps li { justify-content: flex-start; padding: 11vh 0 0; }
   .back { display: block; padding: 11vh 0 0; min-height: 0; }
   .back .say { width: auto; padding: 0 var(--edge); }
-  .back img { position: static; display: block; height: auto; width: min(118vw, 720px); margin: 5vh 0 0 -4vw; }
-  .urdu h2 { font-size: 12.4vw; white-space: normal; line-height: 1.7; margin: 0; }
+  .back .them { position: static; }
+  .back img { position: static; display: block; height: auto; width: min(118vw, 900px); margin: 5vh 0 0 -4vw; }
+  .urdu h2 { font-size: 12.4vw; line-height: 1.7; margin: 0; }
   .both { display: block; }
   .letters { grid-template-columns: repeat(8, 1fr); margin-top: 5vh; font-size: 8vw; }
   .results { height: auto; min-height: 0; }
@@ -206,13 +213,13 @@ footer p + p { margin-top: .7em; }
   .limits ul { grid-template-columns: 1fr; }
   .end { height: auto; min-height: 0; }
   .end h2 { font-size: 19vw; }
-  .end .crowd { height: 66vw; margin-top: 10vw; }
+  .end .crowd { height: 52vw; margin-top: 8vw; }
   .cols { grid-template-columns: 1fr; }
 }
 
 /* A computer that cannot draw 3D gets the same page with plain shapes. */
 .flat #stage, .flat .hold, .flat .end .crowd { display: none; }
-.flat .top::after { content: ""; position: absolute; inset: auto 0 0; height: 41%; background: url("{{assets}}hands.webp") center bottom / min(100%, 1536px) auto no-repeat; }
+.flat .top::after { content: ""; position: absolute; inset: auto 0 0; height: 61%; background: url("{{assets}}hands.webp") center bottom / contain no-repeat; }
 .flat .steps { margin-top: 0; width: auto; padding: 14vh var(--edge) 6vh; }
 .flat .steps li { min-height: 0; padding: 0 0 8vh; }
 .flat .results { height: auto; min-height: 0; padding-bottom: 11vh; }
@@ -280,7 +287,7 @@ footer p + p { margin-top: .7em; }
 <p class="signs"><s>today</s><span>CAT</span><span>SAD</span><span>WHY</span></p>
 <p>A word without a sign is crossed out, so you always see what was left out. In “Learn a sign” you can turn the instructor, zoom in, slow down and go step by step.</p>
 </div>
-<img src="{{assets}}instructor.webp" width="1638" height="1440" loading="lazy" decoding="async" alt="The 3D instructor in a yellow knitted jumper with a red heart, making the hand sign for “I love you”.">
+<div class="them"><img src="{{assets}}instructor.webp" width="1638" height="1440" loading="lazy" decoding="async" alt="The 3D instructor in a yellow knitted jumper with a red heart, making the hand sign for “I love you”."></div>
 </section>
 
 <section class="urdu edge" id="urdu">
@@ -359,7 +366,7 @@ footer p + p { margin-top: .7em; }
 <p>Trained on Google’s ASL Signs, ASL Citizen and UAlpha40. ASL Citizen may be used for non-commercial research and is not passed on here.</p>
 </div>
 <div>
-<p>3D body from MakeHuman (CC0), drawn with three.js (MIT). Built with the help of an AI assistant. Every number on this page comes from a real run.</p>
+<p>The hands and the instructor are shaped from the 3D character Vitruvian by Sean Buckley and others (CC0) and drawn with three.js (MIT). Built with the help of an AI assistant. Every score on this page was measured.</p>
 <p><a href="https://github.com/abdu11ah11-code/Sign-language" target="_blank" rel="noopener">Code on GitHub</a></p>
 </div>
 </div>

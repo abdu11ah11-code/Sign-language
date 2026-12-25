@@ -357,14 +357,19 @@ The animations are derived from the competition data, so
    Reproduce them with `sign-score-aslcitizen` (needs the ASL Citizen import and
    `sign-check-aslcitizen` first).
 
-### Landing page (v0.17)
+### Landing page (v0.19)
 
 On Windows, double-click `SignBridge.bat` to start the app (it uses the project's `.venv`).
-The app opens on a welcome page; press **Start signing** to go in, and **Home page** in the
-sidebar to come back. The sidebar starts closed: press **Settings** at the top left to open it. The same page is live at
-**https://abdu11ah11-code.github.io/Sign-language/**, published from `docs/` (GitHub: Settings →
-Pages → Source: `main`, folder `/docs`). After editing `src/sign_bridge/ui/landing.html`, rebuild the
-public copy with `python -m sign_bridge.ui.landing docs/index.html`.
+The app opens on the landing page; press **Start signing** to go in, and **Home page** in the
+sidebar to come back. The sidebar starts closed: press **Settings** at the top left to open it.
+
+The hands on the page are drawn in 3D and spell signBRIDGE in the ASL alphabet, or the name you
+type. The same page is live at **https://abdu11ah11-code.github.io/Sign-language/**, published
+from `docs/` (GitHub: Settings → Pages → Source: `main`, folder `/docs`).
+
+To change words or colours, edit `src/sign_bridge/ui/landing.html` and rebuild the public copy with
+`python -m sign_bridge.ui.landing docs/index.html`. [tools/landing/README.md](tools/landing/README.md)
+explains how to change the hands.
 
 ### Webcam training data: ASL Citizen (v0.8)
 

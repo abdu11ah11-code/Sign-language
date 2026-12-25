@@ -26,9 +26,9 @@ export class Row extends Act {
       this.scene.add(a.root); return a;
     });
   }
-  // Rows of letters: one on a wide page, two on a phone.
+  // Rows of letters: one on a wide page, two on an upright one.
   lines(word) {
-    if (this.box.w > 720 || word.length < 6) return [word];
+    if (this.box.w > this.box.h || word.length < 6) return [word];
     const cut = word === "SIGNBRIDGE" ? 4 : Math.floor(word.length / 2);
     return [word.slice(0, cut), word.slice(cut)];
   }
@@ -37,7 +37,7 @@ export class Row extends Act {
     const hands = lines.map((l) => [...l].reduce((s, c) => { const [p, q] = room(kit.shapes[c]); return s + q - p; }, 0)), gaps = lines.map((l) => Math.max(1, l.length - 1));
     const rise = lines.length > 1 ? 0.262 : 0;
     // As wide as the page, but no higher than the words above leave room for (px per metre).
-    const free = box.h - Math.max(0, ...this.under.map((e) => e.getBoundingClientRect().bottom + scrollY - box.y)) + box.h * 0.012, full = box.w * (1 - 2 * this.edge);
+    const free = box.h - Math.max(0, ...this.under.map((e) => e.getBoundingClientRect().bottom + scrollY - box.y)) - box.h * 0.012, full = box.w * (1 - 2 * this.edge);
     const scale = Math.min(full / Math.max(...hands.map((w, i) => w + GAP * gaps[i]), 0.1), Math.min(box.h * this.tall, Math.max(free, box.h * 0.3)) / (0.182 + SHOWN + rise));
     const gap = hands.map((w, i) => Math.min(GAP * 2.4, (full / scale - w) / gaps[i])), wide = hands.map((w, i) => w + gap[i] * (lines[i].length - 1));
     this.scale = scale / M; this.size ??= this.scale;
@@ -66,6 +66,7 @@ export class Row extends Act {
     this.hands.forEach((a, i) => {
       const c = word[i], late = now + i * (rise ? 0.075 : 0.045);
       a.go = late;
+      if (this.stage.still) { if (c) a.hold(c, c); a.up = c ? 1 : 0; return; }
       if (c) { if (!a.up) { a.x = a.tx; a.jump(i % 2 ? "FIST" : "OPEN"); } if (a.name !== c || !a.up) a.to(c, late + (a.up ? 0 : 0.34), 0.6, c); a.up = 1; } else a.up = 0;
     });
   }

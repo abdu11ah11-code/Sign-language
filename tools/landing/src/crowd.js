@@ -44,7 +44,7 @@ function lightSleeve() {
 
 export class Crowd extends Act {
   // groups: [{ pose, count, wool, turn }] drawn in order, back row first, left to right.
-  constructor(stage, kit, el, area, groups, { cols = (w) => (w > 700 ? 20 : 10), twist = 0, step = 1.32, deep = 0.085, ...rest } = {}) {
+  constructor(stage, kit, el, area, groups, { cols = (w, h) => (w > h * 1.3 ? 20 : 10), twist = 0, step = 1.32, deep = 0.085, ...rest } = {}) {
     super(stage, el, rest);
     Object.assign(this, { area, groups, cols, step, deep, rise: 0 });
     this.own = { uNow: { value: 0 }, uRise: { value: 0 }, uTwist: { value: twist }, uCalm: { value: stage.still ? 0 : 1 }, uTouch: { value: new THREE.Vector3() } };
@@ -86,7 +86,7 @@ export class Crowd extends Act {
     this.total = total;
   }
   place() {
-    const r = this.area.getBoundingClientRect(), top = r.top + scrollY, cols = Math.max(6, this.cols(r.width)), rows = Math.ceil(this.total / cols);
+    const r = this.area.getBoundingClientRect(), top = r.top + scrollY, cols = Math.max(6, this.cols(r.width, r.height)), rows = Math.ceil(this.total / cols);
     const cell = r.width / (cols + 0.5), tall = this.deep + 0.182, least = 0.128 * (rows - 1);      // metres: the front row, and each row behind it
     const size = Math.min(cell / 0.146, r.height / (tall + least)) / PX, high = tall * size * PX, step = Math.min(cell * this.step, (r.height - high) / Math.max(1, rows - 1));
     const m = new THREE.Matrix4(); let n = 0;

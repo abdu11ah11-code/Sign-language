@@ -24,9 +24,8 @@ export class Method extends Act {
     const { W, H, still, pointer } = this.stage, r = this.hold.getBoundingClientRect(), m = this.marks, mid = top + H / 2;
     let want = 0; for (let i = 0; i + 1 < m.length; i++) want += clamp((mid - m[i]) / (m[i + 1] - m[i]), 0, 1);
     this.p += (want - this.p) * (still ? 1 : Math.min(1, dt * 9));
-    const p = this.p, small = W < 900, scale = (small ? Math.min(r.height * 0.46 / 0.25, r.width * 0.9 / 0.19) : Math.min(r.height / 0.37, r.width / 0.30)) / 1000, spread = small ? 0.066 : 0.098;
+    const p = this.p, small = W < 900, scale = (small ? Math.min(r.height * 0.46 / 0.25, r.width * 0.9 / 0.19) : Math.min(r.height / 0.37, r.width / 0.30)) / 1000, spread = small ? 0.066 : 0.106;
     this.root.scale.setScalar(scale);
-    this.root.position.set(this.x(r.left + r.width / 2), this.y(r.bottom + top) + (small ? 0.066 : 0.165) * scale, 0);
     // what the hand does: signs away, then holds still while it is read, then thanks
     const reading = p > 0.45 && p < 2.62;
     if (reading !== this.reading) { this.reading = reading; this.next = Math.min(this.next, now); }
@@ -37,6 +36,7 @@ export class Method extends Act {
     }
     if (still) { const name = p >= 2.62 ? "ILY" : "OPEN"; if (this.hand.name !== name) this.hand.jump(name); }
     const gone = p < 1.6 ? smooth(p, 0.5, 1.02) : 1 - smooth(p, 2.58, 3), line = THREE.MathUtils.lerp(0.215, -0.4, gone);
+    this.root.position.set(this.x(r.left + r.width / 2), this.y(r.bottom + top) + ((small ? 0.066 : 0.165) - (small ? 0 : 0.062) * smooth(gone, 0.3, 1)) * scale, 0);
     const spin = Math.sin(now * 0.55) * 0.5 * smooth(p, 0.8, 1.2) * (1 - smooth(p, 2.4, 2.7)) * (still ? 0 : 1);
     this.hand.look.x += ((pointer.on ? clamp((pointer.x - (r.left + r.width / 2)) / W, -1, 1) * 0.5 : 0) - this.hand.look.x) * Math.min(1, dt * 5);
     this.hand.update(now, dt, still ? 0 : 1);
@@ -52,7 +52,7 @@ export class Method extends Act {
         if (i && k > 1 && apart > 0.01) { q.setFromAxisAngle(AX, Math.sin(now * 0.8 + k * 1.3 + i * 2.1) * 0.13 * apart); b.quaternion.multiply(q); }
       });
       const side = [0, -1, 1][i];
-      d.group.position.set((side * spread - spread * 0.22) * apart, (i ? -0.018 : 0.012) * apart, (i ? -0.05 : 0.02) * apart);
+      d.group.position.set((side * spread - spread * (small ? 0.22 : 0.34)) * apart, (i ? -0.018 : 0.012) * apart, (i ? -0.05 : 0.02) * apart);
       d.group.rotation.set(0, this.hand.turn.rotation.y + side * 0.35 * apart, -side * 0.16 * apart);
       d.group.scale.setScalar(1 - (small ? 0.46 : 0.24) * apart);
     });

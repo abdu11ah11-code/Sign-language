@@ -1,6 +1,7 @@
-// The still picture of the 3D instructor for the landing page. He is posed here, by hand and by
-// geometry, and says "I love you" with one hand. No recorded sign movement is used, because the
-// recordings may not be passed on. Take the picture with portrait.html (see README).
+// The still picture of the 3D instructor for the landing page: posed here, by hand and by geometry,
+// making the sign for "I love you" with one hand. No recorded sign movement is used, because the
+// recordings may not be passed on. pictures.mjs takes the picture; every number below can be
+// changed in the address (?face=12) while trying things out.
 import * as THREE from "three";
 import { Avatar } from "../instructor/viewer/src/avatar.js";
 import { Stage } from "../instructor/viewer/src/stage.js";
@@ -14,7 +15,7 @@ function pose(avatar, kit) {
   const r = avatar.skeleton.rest, at = (n) => V(...r[n]), B = avatar.bones, dir = (a, b) => at(b).sub(at(a)).normalize();
   for (const b of Object.values(B)) b.quaternion.identity();
   const turn = (n, x, y, z) => B[n].quaternion.setFromEuler(new THREE.Euler(x * D, y * D, z * D));
-  turn("spine_02", 0, num("body", -4), 0.6); turn("spine_03", 1, num("body", -4), 0.8); turn("neck_01", 2, 2, num("tilt", 3) / 2); turn("head", num("nod", 1), num("face", 5), num("tilt", 3) / 2);
+  turn("spine_02", 0, num("body", -8), 0.6); turn("spine_03", 1, num("body", -8), 0.8); turn("neck_01", 2, 2, num("tilt", 3) / 2); turn("head", num("nod", 1), num("face", 9), num("tilt", 3) / 2);
   turn("clavicle_r", 0, 3, -4); turn("clavicle_l", 0, 0, 1);
   avatar.group.updateMatrixWorld(true);
   // An arm: which way the upper arm and the forearm point, and how the hand is held.
@@ -35,8 +36,8 @@ function pose(avatar, kit) {
   const ahead = dir("hand_r", "middle_01_r"), across = at("index_01_r").sub(at("pinky_01_r")).normalize(), palm = V().crossVectors(ahead, across).normalize().negate();
   const up = dir("lowerarm_r", "hand_r"), face = palm.clone().addScaledVector(up, -palm.dot(up)).normalize(), right = V().crossVectors(up, face);
   const M = Q().setFromRotationMatrix(new THREE.Matrix4().set(right.x, right.y, right.z, 0, up.x, up.y, up.z, 0, face.x, face.y, face.z, 0, 0, 0, 0, 1));
-  const held = Q().setFromEuler(new THREE.Euler(num("hx", -4) * D, num("hy", 6) * D, num("hz", 7) * D, "ZYX")).multiply(M);
-  arm("r", V(num("ux", -0.42), num("uy", -0.86), num("uz", 0.3)), V(num("fx", -0.2), num("fy", 0.93), num("fz", 0.32)), held);
+  const held = Q().setFromEuler(new THREE.Euler(num("hx", -4) * D, num("hy", 6) * D, num("hz", 12) * D, "ZYX")).multiply(M);
+  arm("r", V(num("ux", -0.5), num("uy", -0.86), num("uz", 0.4)), V(num("fx", -0.32), num("fy", 0.93), num("fz", 0.32)), held);
   arm("l", V(0.2, -0.97, -0.05), V(0.03, -0.97, 0.24));
   const inv = M.clone().invert(), hands = kit.shapes[P.hand ?? "ILY"].q, rest = kit.shapes.REST.q;
   kit.info.bones.forEach((n, i) => {
@@ -108,11 +109,11 @@ function jumper(m, { base, trim, ink, gauge = 0.0062, row = 0.0058 }) {
 }
 
 async function main() {
-  const canvas = document.querySelector("canvas"), w = num("w", 1100), h = num("h", 1100), ratio = num("ratio", 1);
+  const canvas = document.querySelector("canvas"), w = num("w", 1700), h = num("h", 900), ratio = num("ratio", 2);
   canvas.style.cssText = `width:${w}px;height:${h}px;display:block`;
   document.body.style.background = P.bg ? `#${P.bg}` : "#ff9fc3";
   const stage = new Stage(canvas, { quality: "high", check: true }), avatar = new Avatar();
-  const kit = await new HandKit().load((n) => `/hand/${n}`);
+  const kit = await new HandKit().load((n) => `/app/static/landing/${n}`);
   await avatar.load((n) => `/app/static/${n}`, { taps: 24, anisotropy: 16 });
   await avatar.dressed;
   stage.scene.add(avatar.group); stage.scene.remove(stage.wall); stage.hidden = [];
@@ -130,13 +131,13 @@ async function main() {
   const fill = new THREE.DirectionalLight(0xffe6d2, num("fill", 0.95)); fill.position.set(1.1, 1.0, 2.2); fill.target.position.set(0, 1.3, 0); stage.scene.add(fill, fill.target);
   stage.scene.environmentIntensity = num("env", 0.8);
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ color: `#${P.shade ?? "8c1150"}`, opacity: num("dark", 0.42) }));
-  wall.position.set(0, 1.3, num("wall", -0.42)); wall.receiveShadow = true; stage.scene.add(wall); stage.hidden.push(wall);
-  stage.key.position.set(num("kx", -1.9), num("ky", 2.7), num("kz", 2.6)); stage.key.angle = 0.42; stage.key.intensity = num("key", 56);
-  stage.key.shadow.mapSize.set(4096, 4096); stage.key.shadow.radius = num("soft", 6);
+  wall.position.set(0, 1.3, num("wall", -0.3)); wall.receiveShadow = true; stage.scene.add(wall); stage.hidden.push(wall);
+  stage.key.position.set(num("kx", -1.95), num("ky", 3.03), num("kz", 2.9)); stage.key.angle = 0.42; stage.key.intensity = num("key", 56);
+  stage.key.shadow.mapSize.set(4096, 4096); stage.key.shadow.radius = num("soft", 9);
   stage.rim.position.set(1.6, 2.2, -1.7); stage.rim.intensity = num("rim", 30);
-  const c = stage.camera; c.fov = num("fov", 17); c.position.set(num("cx", 0), num("cy", 1.4), num("cz", 3.3)); c.lookAt(num("tx", -0.06), num("ty", 1.375), 0);
+  const c = stage.camera; c.fov = num("fov", 15.5); c.position.set(num("cx", 0), num("cy", 1.42), num("cz", 3.3)); c.lookAt(num("tx", 0), num("ty", 1.42), 0);
   stage.resize(w, h, ratio); stage.render(); stage.render();
   document.documentElement.dataset.ready = "yes";
-  window.portrait = { stage, avatar, kit, THREE, shot: () => { stage.render(); return canvas.toDataURL("image/png"); } };
+  window.portrait = { stage, avatar, kit, THREE };
 }
 main().catch((e) => { console.error(e); document.documentElement.dataset.ready = "no"; });

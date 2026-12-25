@@ -29,7 +29,7 @@ async function open() {
     li.addEventListener("pointerenter", () => { crowd.called = groups[i]; }); li.addEventListener("pointerleave", () => { crowd.called = undefined; });
   });
   const reach = new Reach(stage, kit, $("#reach"), [...document.querySelectorAll("#reach .arms li")]);
-  const wide = () => innerWidth > 700, all = [WOOL.yellow, WOOL.teal, WOOL.milk, WOOL.pink, WOOL.navy];
+  const wide = () => innerWidth > innerHeight, all = [WOOL.yellow, WOOL.teal, WOOL.milk, WOOL.pink, WOOL.navy];
   const cheer = new Crowd(stage, kit, $("#end"), $("#end .crowd"), [{ pose: "OPEN", count: wide() ? 23 : 11, wool: all }], { cols: () => (wide() ? 12 : 6), twist: 1, step: 1.02, deep: 0.085, shade: 0x7a0f0a, dark: 0.42, wall: -0.2 });
   stage.resize();
   window.landing = { stage, row, method, crowd, reach, cheer, kit };

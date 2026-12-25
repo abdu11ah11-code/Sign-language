@@ -9,9 +9,14 @@ from pathlib import Path
 import pytest
 
 from sign_bridge.ui import landing
-from sign_bridge.ui.figure3d import PERSON_URL
 
 ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+
+
+def _section(page: str, name: str) -> str:
+    start = page.index(f'id="{name}"')
+    return page[start:page.index("</section>", start)]
 
 
 def test_web_page_is_a_whole_document_pointing_to_the_code() -> None:
@@ -20,30 +25,56 @@ def test_web_page_is_a_whole_document_pointing_to_the_code() -> None:
     assert "<title>SignBridge</title>" in page
     assert landing.REPO_URL in page and "localhost" not in page  # public page: no local app
     assert "[VIDEO]" not in page and "[UNIVERSITY]" not in page  # no unfinished placeholders
-    assert '<script type="importmap">' in page and 'fetch("person.glb")' in page
+    assert '<script type="module" src="landing/page.js"></script>' in page
+    assert "data-start" not in page                      # visitors cannot start the app from it
     assert "© 2026 Abdullah. All rights reserved." in page
 
 
-def test_app_page_works_offline() -> None:
+def test_app_page_brings_its_own_script() -> None:
+    """The app must open without internet; only the typefaces come from outside."""
     page = landing.landing_page("app")
-    assert 'data-theme="light"' in page                  # matches the app's light theme
-    assert "importmap" not in page and "cdn.jsdelivr" not in page
-    assert "from \"three\"" not in page                  # no module imports left
-    assert "const GLTFLoader = THREE.GLTFLoader;" in page and "THREE.GLTFLoader =" in page
-    assert f'fetch("{PERSON_URL}")' in page
-    assert 'fetch("person_face.json")' not in page and "hello.jpg" not in page
-    # the face points are written in, and match the app's file
-    m = re.search(r"Promise\.resolve\((\{.*?\})\)\.then", page, re.S)
-    face = json.loads(landing.FACE_POINTS.read_text(encoding="utf-8"))
-    assert m and json.loads(m.group(1)) == face
+    assert "importmap" not in page and "cdn." not in page
+    assert not re.search(r"<script[^>]*\bsrc=", page)
+    assert f'data-assets="{landing.ASSETS_URL}"' in page
+    outside = set(re.findall(r'(?:src|href)="https?://([^/"]+)', page))
+    assert outside <= {"fonts.googleapis.com", "fonts.gstatic.com", "github.com"}
+    # the whole script is there, and nothing in it ends the script element early
+    script = page[page.index('<script type="module">\n') + 23:page.rindex("\n</script>")]
+    assert "</script" not in script
+    assert script.replace("<\\/script", "</script") == landing.BUNDLE.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("mode", ["web", "app"])
+def test_no_template_marks_are_left(mode: landing.Mode) -> None:
+    page = landing.landing_page(mode)
+    for mark in ("{{assets}}", "{{script}}", "<!--web-->", "<!--/web-->", "<!--app-->",
+                 "<!--/app-->"):
+        assert mark not in page, mark
 
 
 def test_app_page_points_to_start_signing_instead_of_itself() -> None:
     page = landing.landing_page("app")
     assert landing.REPO_URL + "#readme" not in page
-    assert "<!--app-link-->" not in page
-    assert page.count("data-start") >= 3                  # header, opening, links at the end
+    # the opening, the small button that follows the reader, the end
+    assert len(re.findall(r"<button[^>]* data-start>Start signing</button>", page)) == 3
     assert ".st-key-start_signing button" in page
+
+
+def test_every_file_the_page_asks_for_is_there() -> None:
+    page = landing.landing_page("app")
+    asked = set(re.findall(re.escape(landing.ASSETS_URL) + r"([\w.]+)", page))
+    script = landing.BUNDLE.read_text(encoding="utf-8")
+    for name in ("colour", "normal", "surface"):         # the hand's skin, asked for by the script
+        assert f'"{name}"' in script
+        asked.add(f"{name}.webp")
+    assert asked == {f.name for f in landing.ASSETS.iterdir()}
+
+
+def test_the_hands_know_the_whole_alphabet() -> None:
+    hand = json.loads((landing.ASSETS / "hand.json").read_text(encoding="utf-8"))
+    assert set("ABCDEFGHIJKLMNOPQRSTUVWXYZ") <= set(hand["letters"])
+    end = max(start + count for start, count, _ in hand["parts"].values())
+    assert (landing.ASSETS / "hand.bin").stat().st_size >= end
 
 
 def test_numbers_on_the_page_are_the_measured_ones() -> None:
@@ -54,25 +85,55 @@ def test_numbers_on_the_page_are_the_measured_ones() -> None:
     assert "73.27" not in page                            # only ASL Citizen scores are shown
 
 
+def test_drawn_scores_match_their_labels() -> None:
+    """Each knitted arm is as long as the number beside it says."""
+    page = landing.landing_page("web")
+    arms = re.findall(r'<li style="--v: ([\d.]+)">.*?<span class="value">([\d.]+)%</span>', page)
+    assert len(arms) == 6
+    assert all(drawn == written for drawn, written in arms)
+    # the crowd: 90 + 4 + 6 hands are the live scores, rounded, and what is left of 100
+    key = re.findall(r"</i>(\d+) ", _section(page, "results"))
+    assert [int(n) for n in key] == [round(89.9), round(3.8), 100 - round(89.9) - round(3.8)]
+
+
+def test_page_says_that_no_fluent_signer_checked_the_signs() -> None:
+    page = landing.landing_page("web")
+    assert "No fluent signer has checked the signs." in _section(page, "limits")
+    assert "verified" not in page.lower()
+
+
 def test_unknown_mode_and_broken_template_are_refused(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     with pytest.raises(ValueError):
         landing.landing_page("print")  # type: ignore[arg-type]
     broken = tmp_path / "landing.html"
-    text = landing.TEMPLATE.read_text(encoding="utf-8").replace('fetch("person.glb")', "x")
+    text = landing.TEMPLATE.read_text(encoding="utf-8").replace("{{script}}", "x")
     broken.write_text(text, encoding="utf-8")
     monkeypatch.setattr(landing, "TEMPLATE", broken)
-    with pytest.raises(ValueError, match="person.glb"):
+    with pytest.raises(ValueError, match="script"):
         landing.landing_page("app")
 
 
 def test_docs_page_is_built_from_the_template() -> None:
-    docs = ROOT / "docs" / "index.html"
-    if not docs.is_file():
+    if not (DOCS / "index.html").is_file():
         pytest.skip("docs/ not in this checkout")
-    assert docs.read_text(encoding="utf-8") == landing.landing_page("web"), (
-        "docs/index.html is out of date: run python -m sign_bridge.ui.landing docs/index.html")
+    again = "docs/ is out of date: run python -m sign_bridge.ui.landing docs/index.html"
+    assert (DOCS / "index.html").read_text(encoding="utf-8") == landing.landing_page("web"), again
+    script = (DOCS / "landing" / "page.js").read_text(encoding="utf-8")
+    assert script == landing.BUNDLE.read_text(encoding="utf-8"), again
+    for file in landing.ASSETS.iterdir():
+        assert (DOCS / "landing" / file.name).read_bytes() == file.read_bytes(), again
+
+
+def test_docs_are_written_with_everything_beside_the_page(tmp_path: Path) -> None:
+    landing.main([str(tmp_path / "index.html")])
+    page = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert page == landing.landing_page("web")
+    files = {f.name for f in (tmp_path / "landing").iterdir()}
+    assert files == {"page.js"} | {f.name for f in landing.ASSETS.iterdir()}
+    for name in re.findall(r'(?:src|href)="landing/([\w.]+)"', page):
+        assert name in files, name
 
 
 def test_app_opens_on_the_welcome_screen() -> None:
@@ -83,23 +144,22 @@ def test_app_opens_on_the_welcome_screen() -> None:
     assert 'landing_page("app")' in source
 
 
-def test_both_pages_have_the_theme_switch() -> None:
-    for mode in ("web", "app"):
-        page = landing.landing_page(mode)  # type: ignore[arg-type]
-        assert 'id="theme"' in page and 'localStorage.getItem("signbridge-theme")' in page
-        # both palettes exist, and the switch sets the attribute they key on
-        assert ':root[data-theme="dark"]' in page and "root.dataset.theme = next" in page
+def test_instructor_loads_after_the_welcome_page_has_opened() -> None:
+    """The page says when its hands are up; the hidden instructor waits for that word."""
+    viewer = ROOT / "src" / "sign_bridge" / "instructor" / "page" / "index.html"
+    assert 'dataset.welcome === "open"' in viewer.read_text(encoding="utf-8")
+    assert "dataset.welcome" in landing.BUNDLE.read_text(encoding="utf-8")
 
 
-def test_app_page_section_links_scroll_instead_of_reloading_the_app() -> None:
+def test_page_section_links_scroll_instead_of_reloading_the_app() -> None:
     """Inside the app the page sits in a frame whose address is the app's own, so a bare
-    "#results" link would load the whole app into the frame; the app page scrolls instead."""
+    "#results" link would load the whole app into the frame; the page scrolls instead."""
     page = landing.landing_page("app")
     links = set(re.findall(r'href="#([a-z]+)"', page))
     assert {"method", "results", "limits"} <= links
-    for section in links - {"top"}:
+    for section in links:
         assert f'id="{section}"' in page, section
-    assert 'a[href^="#"]:not([data-start])' in page and "preventDefault" in page
+    assert """querySelectorAll('a[href^="#"]')""" in page and "preventDefault" in page
     assert "scrollIntoView" in page
 
 
