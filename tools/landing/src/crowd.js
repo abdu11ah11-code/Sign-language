@@ -112,7 +112,7 @@ export class Crowd extends Act {
   update(now, dt, top) {
     const { pointer: p, still, H } = this.stage, o = this.own, r = this.area.getBoundingClientRect();
     o.uNow.value = now % 1000;
-    if (r.top < H * 0.72 || still) this.rise = Math.min(1, this.rise + (still ? 1 : dt / 1.7));
+    if (r.top < H * 0.72 || r.bottom < H * 1.04 || still) this.rise = Math.min(1, this.rise + (still ? 1 : dt / 1.7));
     o.uRise.value = this.rise;
     for (const g of this.groups) g.own.uLift.value += ((g === this.called ? 1 : 0) - g.own.uLift.value) * Math.min(1, dt * 8);
     const t = o.uTouch.value; t.x = this.x(p.x); t.y = this.y(p.y + top) - 0.08 * this.size; t.z += ((p.on && !still ? 1 : 0) - t.z) * Math.min(1, dt * 6);
