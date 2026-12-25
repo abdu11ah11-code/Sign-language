@@ -64,6 +64,15 @@ def main(work, out):
         ("tri", tri.astype("<u2"), 1),
         ("ao", np.concatenate([ao[k] if k in ao else np.full(n, 255, "u1") for k in letters]).astype("u1"), 1),
     ]
+    # the light hand for crowds, posed: the same corners once per pose
+    light = np.load(work / "light.npz")
+    crowd = [k[4:] for k in light.files if k.startswith("pos_")]
+    parts += [
+        ("cpos", np.concatenate([(light[f"pos_{k}"] / reach * 32767).round() for k in crowd]).clip(-32767, 32767).astype("<i2"), 3),
+        ("cnor", np.concatenate([np.c_[(light[f"nor_{k}"] * 127).round(), np.zeros(len(light["col"]))] for k in crowd]).astype("i1"), 4),
+        ("ccol", np.concatenate([np.c_[light["col"], light[f"ao_{k}"]] for k in crowd]).astype("u1"), 4),
+        ("ctri", light["tri"].astype("<u2"), 1),
+    ]
     blob, table = b"", {}
     for name, a, width in parts:
         blob += b"\0" * (-len(blob) % 4)
@@ -74,7 +83,7 @@ def main(work, out):
     for pose in letters.values():
         pose["box"] = room(hand, pose)
     keep = {k: info[k] for k in ("bones", "parent", "rest", "tips", "axes", "bent")}
-    (out / "hand.json").write_text(json.dumps(dict(**keep, reach=reach, count=n, parts=table, letters=letters), separators=(",", ":")))
+    (out / "hand.json").write_text(json.dumps(dict(**keep, reach=reach, count=n, crowd=crowd, parts=table, letters=letters), separators=(",", ":")))
     for name in ("colour", "normal", "surface"):
         shutil.copy(work / f"{name}.webp", out / f"{name}.webp")
     print("hand.bin", len(blob) // 1024, "KB, hand.json", (out / "hand.json").stat().st_size // 1024, "KB")

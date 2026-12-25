@@ -16,9 +16,9 @@ const GAP = 0.026, SHOWN = 0.166;                                      // metres
 const room = (s) => [s.box[0] - (s.lean > 0.3 ? 0.044 : 0), s.box[1]];  // a leaning arm needs space for its sleeve
 
 export class Row extends Act {
-  constructor(stage, kit, el, { most = 12, tall = 0.55, edge = 0.03, ...rest } = {}) {
+  constructor(stage, kit, el, { most = 12, tall = 0.55, edge = 0.03, under = [], ...rest } = {}) {
     super(stage, el, rest);
-    Object.assign(this, { kit, tall, edge, word: "" });
+    Object.assign(this, { kit, tall, edge, under, word: "" });
     const shape = sleeveShape();
     this.hands = Array.from({ length: most }, (_, i) => {
       const a = new Actor(kit, shape, { look: LOOKS[i % LOOKS.length], melanin: TONES[i % 12][0], warmth: TONES[i % 12][1], seed: i * 1.7 + 0.3 });
@@ -34,9 +34,12 @@ export class Row extends Act {
   }
   place() {
     const { box, kit } = this, word = this.word || "", lines = this.lines(word), M = 1000;
-    const wide = lines.map((l) => [...l].reduce((s, c) => { const [p, q] = room(kit.shapes[c]); return s + q - p + GAP; }, -GAP));
-    const rise = lines.length > 1 ? 0.19 : 0;
-    const scale = Math.min(box.w * (1 - 2 * this.edge) / Math.max(...wide, 0.1), box.h * this.tall / (0.182 + SHOWN + rise));   // px per metre
+    const hands = lines.map((l) => [...l].reduce((s, c) => { const [p, q] = room(kit.shapes[c]); return s + q - p; }, 0)), gaps = lines.map((l) => Math.max(1, l.length - 1));
+    const rise = lines.length > 1 ? 0.262 : 0;
+    // As wide as the page, but no higher than the words above leave room for (px per metre).
+    const free = box.h - Math.max(0, ...this.under.map((e) => e.getBoundingClientRect().bottom + scrollY - box.y)) + box.h * 0.012, full = box.w * (1 - 2 * this.edge);
+    const scale = Math.min(full / Math.max(...hands.map((w, i) => w + GAP * gaps[i]), 0.1), Math.min(box.h * this.tall, Math.max(free, box.h * 0.3)) / (0.182 + SHOWN + rise));
+    const gap = hands.map((w, i) => Math.min(GAP * 2.4, (full / scale - w) / gaps[i])), wide = hands.map((w, i) => w + gap[i] * (lines[i].length - 1));
     this.scale = scale / M; this.size ??= this.scale;
     let k = 0;
     lines.forEach((line, r) => {
@@ -44,9 +47,9 @@ export class Row extends Act {
       const back = lines.length - 1 - r;
       for (const c of line) {
         const a = this.hands[k], b = room(kit.shapes[c]), out = kit.shapes[c].lean > 0.3;
-        a.tx = this.x(x - b[0] * scale); a.ty = this.y(box.y + box.h) + (SHOWN + rise * back + 0.010 * Math.sin(k * 2.3)) * this.scale;
+        a.tx = this.x(x - b[0] * scale); a.ty = this.y(box.y + box.h) + (SHOWN + rise * back + 0.010 * Math.sin(k * 2.3)) * this.scale + 0.012;
         a.tz = (out ? -0.03 : 0.012 * Math.sin(k * 1.7)) - back * 0.07;
-        x += (b[1] - b[0] + GAP) * scale; k++;
+        x += (b[1] - b[0] + gap[r]) * scale; k++;
       }
     });
     this.hands.forEach((a, i) => {

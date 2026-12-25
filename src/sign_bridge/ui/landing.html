@@ -1,712 +1,393 @@
+<!doctype html>
+<!-- The landing page. Made from the template src/sign_bridge/ui/landing.html by ui/landing.py;
+     the 3D hands are drawn by the script built in tools/landing. -->
+<html lang="en" data-assets="{{assets}}" class="waiting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SignBridge</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="SignBridge reads American Sign Language from a laptop webcam, speaks it, and signs back what it hears.">
-<meta name="theme-color" content="#4F6D8A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234F6D8A'/%3E%3Ccircle cx='16' cy='12' r='5.5' fill='%23F3F5F7'/%3E%3Crect x='6' y='21' width='20' height='5' rx='1.5' fill='%23FFD23F'/%3E%3C/svg%3E">
+<meta name="description" content="SignBridge reads American Sign Language from a laptop webcam, says it out loud, and signs the answer back.">
+<meta name="theme-color" content="#2438d6">
+<!--web-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232438d6'/%3E%3Cg stroke='%23ffc21a' stroke-width='3.6' stroke-linecap='round'%3E%3Cpath d='M10.200 17V10.500M14.400 15V6.600M18.600 15V7.400M22.600 17v-6'/%3E%3Cpath d='M9 20.500l-3-3.700'/%3E%3C/g%3E%3Cpath d='M8.400 16h16v5.200a7 7 0 0 1-7 6.800h-2a7 7 0 0 1-7-6.800z' fill='%23ffc21a'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SignBridge: a laptop that reads sign language and signs back">
-<meta property="og:description" content="Reads American Sign Language from a webcam, says it as a sentence, and answers in sign with a 3D signer. 93.93% on signers it never saw, out of 250 signs.">
+<meta property="og:title" content="signBRIDGE: say it with your hands">
+<meta property="og:description" content="It watches you sign through a webcam, says it out loud, and signs the answer back.">
 <meta property="og:url" content="https://abdu11ah11-code.github.io/Sign-language/">
-<meta property="og:image" content="https://abdu11ah11-code.github.io/Sign-language/hello.jpg">
-<meta property="og:image:alt" content="SignBridge's 3D signer raising his right hand">
+<meta property="og:image" content="https://abdu11ah11-code.github.io/Sign-language/landing/share.jpg">
+<meta property="og:image:alt" content="Raised hands in knitted sleeves spelling signBRIDGE in the ASL alphabet">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-<style>
-/* The page borrows from the interpreter's studio: a plain blue-grey backdrop behind the signer,
-   navy ink on cool paper, and caption yellow, used only where a caption would be (the spoken
-   sentence, the signer's status line, the lips the model reads, the best results).
-   Type: Atkinson Hyperlegible, drawn by the Braille Institute for low-vision readers. */
-:root {
-  --paper: #F3F5F7;
-  --paper-2: #E7ECF0;
-  --ink: #13212E;
-  --ink-soft: #4B5967;
-  --hair: #CDD5DD;
-  --studio: #4F6D8A;
-  --studio-deep: #3D5873;
-  --caption: #FFD23F;
-  --caption-bg: rgba(10, 18, 27, 0.78);
-  --mark: rgba(255, 210, 63, 0.75);
-  --signal: #13212E;
-  --bar-f: #A9B6C3; --bar-s: #8796A5; --bar-t: #C6D0D9;
-  --bar-hi-f: #13212E; --bar-hi-s: #0A131B; --bar-hi-t: #33475A;
-  --pt: #F4F7FA; --pt-lip: #FFD23F; --pt-soft: #B7C7D6;
-  --sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --gutter: 28px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0F1924; --paper-2: #172431; --ink: #E7EDF3; --ink-soft: #A4B2C0; --hair: #2A3A4A;
-    --mark: rgba(255, 210, 63, 0.32); --signal: #E7EDF3;
-    --bar-f: #3A4D60; --bar-s: #2B3B4B; --bar-t: #4C6177;
-    --bar-hi-f: #E7EDF3; --bar-hi-s: #AEBBC8; --bar-hi-t: #FFFFFF;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #0F1924; --paper-2: #172431; --ink: #E7EDF3; --ink-soft: #A4B2C0; --hair: #2A3A4A;
-  --mark: rgba(255, 210, 63, 0.32); --signal: #E7EDF3;
-  --bar-f: #3A4D60; --bar-s: #2B3B4B; --bar-t: #4C6177;
-  --bar-hi-f: #E7EDF3; --bar-hi-s: #AEBBC8; --bar-hi-t: #FFFFFF;
-  color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.55;
-       -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--caption); outline-offset: 3px; }
-h1, h2, h3 { text-wrap: balance; font-weight: 800; }
-p { text-wrap: pretty; }
-.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
-        padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-@media (min-width: 720px) { .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); } }
-.gloss { font-weight: 700; letter-spacing: 0.04em; }
-
-/* header */
-.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding-block: 20px; }
-.mark { font-weight: 800; font-size: 21px; letter-spacing: -0.01em; text-decoration: none; margin-right: auto; }
-.bar nav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 16px; }
-.bar nav a { text-decoration: none; padding-block: 8px; }
-.bar nav a:hover { text-decoration: underline; }
-.bar nav .go { font-weight: 700; }
-.theme { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; background: transparent;
-         color: var(--ink); border: 1.5px solid var(--hair); border-radius: 20px; font: 500 15px/1 var(--sans); cursor: pointer; }
-.theme:hover { border-color: var(--ink); }
-
-/* hero */
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px var(--gutter); align-items: center; padding-block: 32px 88px; }
-.hero-copy { min-width: 0; }
-h1 { margin: 0 0 20px; font-size: clamp(42px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -0.025em; max-width: 13em; }
-.lede { margin: 0 0 36px; max-width: 32em; font-size: 21px; line-height: 1.45; color: var(--ink-soft); }
-
-.exchange { margin: 0 0 40px; padding: 22px 24px 24px; background: var(--paper-2); border-radius: 10px; max-width: 34em; }
-.exchange ol { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.exchange li { padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 6px; font-size: 17px; line-height: 1.2; }
-.exchange .said { margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; font-weight: 700; }
-.exchange .said span { background: linear-gradient(transparent 58%, var(--mark) 58%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.exchange figcaption { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
-
-.actions { margin: 0 0 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: var(--ink); color: var(--paper);
-       border-radius: 26px; text-decoration: none; font-weight: 700; font-size: 18px; }
-.btn:hover { background: var(--studio-deep); color: #fff; }
-.hint { font-size: 15px; color: var(--ink-soft); }
-
-.facts { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px var(--gutter); max-width: 40em; }
-.facts dt { font-size: 15px; color: var(--ink-soft); }
-.facts dd { margin: 2px 0 0; font-weight: 700; font-size: 17px; line-height: 1.3; }
-
-.stage { margin: 0; min-width: 0; }
-.stage-box { position: relative; aspect-ratio: 1 / 1.1; max-width: 100%; background: #FFFFFF; border-radius: 12px; overflow: hidden;
-             touch-action: pan-y; cursor: grab; transition: background-color .9s ease; }
-.stage-box.live { background: var(--studio); }
-.stage-box:active { cursor: grabbing; }
-.stage-box img, .stage-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.stage-box img { object-fit: cover; object-position: 50% 0%; transition: opacity .6s ease; }
-.stage-box.live img { opacity: 0; }
-.subtitle { position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: calc(100% - 32px); margin: 0;
-            padding: 6px 14px; background: var(--caption-bg); color: var(--caption); border-radius: 4px;
-            font-size: 17px; font-weight: 700; line-height: 1.3; text-align: center; pointer-events: none; white-space: nowrap; }
-.stage figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-soft); }
-
-/* sections */
-.section .wrap { padding-block: 0 88px; }
-.section .wrap::before { content: ""; display: block; height: 1.5px; background: var(--hair); margin-bottom: 88px; }
-.section h2 { margin: 0 0 16px; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.08; letter-spacing: -0.02em; max-width: 18em; }
-.section .intro { margin: 0 0 56px; max-width: 36em; font-size: 20px; color: var(--ink-soft); }
-
-/* method: the two directions face each other */
-.directions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--gutter); margin-bottom: 72px; }
-.direction { min-width: 0; }
-.direction h3 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.01em; }
-.direction .way { margin: 0 0 18px; color: var(--ink-soft); font-size: 16px; }
-.direction ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
-.direction li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid var(--hair); }
-.direction li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-                        background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 700; margin-top: 1px; }
-.direction li strong { font-weight: 700; }
-.direction li span { color: var(--ink-soft); }
-.direction li span strong { color: var(--ink); }
-
-.points { margin: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px var(--gutter); align-items: end; }
-.points-box { position: relative; aspect-ratio: 1 / 1; max-width: 100%; background: var(--studio); border-radius: 12px; overflow: hidden; touch-action: pan-y; cursor: grab; }
-.points-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.points-box .count { position: absolute; left: 22px; top: 16px; margin: 0; color: var(--pt); font-weight: 800; font-size: clamp(48px, 6vw, 80px); letter-spacing: -0.03em; line-height: 1; pointer-events: none; }
-.points-box .count small { display: block; font-weight: 500; font-size: 16px; letter-spacing: 0; margin-top: 6px; color: var(--pt-soft); }
-.points figcaption { min-width: 0; }
-.points figcaption h3 { margin: 0 0 12px; font-size: 24px; letter-spacing: -0.01em; }
-.points figcaption p { margin: 0 0 20px; color: var(--ink-soft); max-width: 30em; }
-.legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 16px; }
-.legend li { display: flex; align-items: center; gap: 10px; }
-.legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; background: var(--ink); }
-.legend i.lip { background: var(--caption); box-shadow: 0 0 0 1.5px var(--ink); }
-.legend i.face { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-soft); }
-
-/* results */
-.results { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px calc(var(--gutter) * 2); align-items: start; }
-.chart { margin: 0; min-width: 0; }
-.chart-scroll { overflow-x: auto; }
-.bars { position: relative; height: 380px; min-width: 580px; perspective: 1100px; perspective-origin: 30% -20%; }
-.axis { position: absolute; inset: 0 0 46px 44px; }
-.tick { position: absolute; left: -44px; right: 0; border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.tick span { position: absolute; left: 0; top: -10px; width: 34px; text-align: right; }
-.cols { position: absolute; inset: 0 0 0 44px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; padding-right: 8px; }
-.col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
-.prism { position: relative; height: calc((var(--v) - 50) / 50 * (380px - 46px)); margin-bottom: 46px; transform-style: preserve-3d; transform: rotateX(-8deg) rotateY(-24deg); transition: transform .5s ease; }
-.col:hover .prism { transform: rotateX(-8deg) rotateY(-36deg); }
-.prism .f { position: absolute; inset: 0; background: var(--bar-f); }
-.prism .s { position: absolute; top: 0; bottom: 0; right: 0; width: 22px; background: var(--bar-s); transform-origin: right center; transform: rotateY(-90deg); }
-.prism .t { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: var(--bar-t); transform-origin: center top; transform: rotateX(-90deg); }
-.col.hi .prism .f { background: var(--bar-hi-f); }
-.col.hi .prism .s { background: var(--bar-hi-s); }
-.col.hi .prism .t { background: var(--bar-hi-t); }
-.col .v { position: absolute; left: 0; right: 0; font-size: 14px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; bottom: calc((var(--v) - 50) / 50 * (380px - 46px) + 56px); }
-.col .n { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; font-size: 13px; line-height: 1.25; text-align: center; color: var(--ink-soft); }
-.chart figcaption { margin-top: 8px; display: grid; gap: 8px; font-size: 15px; color: var(--ink-soft); max-width: 44em; }
-.chart figcaption b { color: var(--ink); }
-.figures { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; min-width: 0; }
-.figure { grid-column: 1 / -1; align-content: start; }
-.figure.half { grid-column: auto; }
-.figure.half dd { font-size: clamp(34px, 3.2vw, 44px); }
-.figure dt b { display: block; color: var(--ink); font-weight: 800; font-size: 17px; margin-bottom: 2px; }
-.figure { padding: 18px 0 22px; border-top: 1px solid var(--hair); display: grid; gap: 4px; }
-.figure:first-child { border-top: 0; padding-top: 0; }
-.figure dd { margin: 0; font-weight: 800; font-size: clamp(44px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.figure dd small { font-size: 0.5em; letter-spacing: 0; }
-.figure.hi dd span { background: linear-gradient(transparent 62%, var(--mark) 62%); }
-.figure dt { font-size: 16px; color: var(--ink-soft); order: 2; }
-
-/* limits */
-.limits { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 calc(var(--gutter) * 2); max-width: 1000px; }
-.limits li { border-top: 1px solid var(--hair); padding: 20px 0 26px; }
-.limits li b { display: block; font-size: 20px; margin-bottom: 4px; }
-.limits li span { color: var(--ink-soft); }
-
-/* call to action: the studio colour, as a closing frame */
-.cta { background: var(--studio); color: #FFFFFF; }
-.cta .wrap { padding-block: 80px; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px var(--gutter); align-items: end; }
-.cta h2 { margin: 0; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.025em; max-width: 12em; }
-.cta nav { display: grid; gap: 0; }
-.cta nav a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1.5px solid rgba(255,255,255,.45);
-             text-decoration: none; font-size: 21px; font-weight: 700; }
-.cta nav a:last-child { border-bottom: 1.5px solid rgba(255,255,255,.45); }
-.cta nav a:hover { color: var(--caption); }
-.cta nav a em { font-style: normal; font-weight: 400; font-size: 16px; color: rgba(255,255,255,.9); }
-
-/* footer */
-footer .wrap { padding-block: 40px 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--gutter); font-size: 15px; color: var(--ink-soft); }
-footer .wrap > * { min-width: 0; margin: 0; }
-footer b { color: var(--ink); display: block; margin-bottom: 2px; }
-.copy { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--hair); color: var(--ink); }
-
-@media (max-width: 960px) {
-  .hero .wrap, .results, .points, .cta .wrap { grid-template-columns: minmax(0, 1fr); }
-  .stage { max-width: 520px; }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 720px) {
-  .bar .wrap { gap: 6px 16px; padding-block: 14px 8px; }
-  .bar nav { order: 3; width: 100%; gap: 0 20px; font-size: 15px; }
-  .directions, .limits, footer .wrap { grid-template-columns: minmax(0, 1fr); }
-  .hero .wrap { padding-block: 16px 64px; }
-  .section .wrap { padding-block: 64px; }
-}
-
-/* the one choreographed moment: the signed words arrive, then the sentence they became */
-@media (prefers-reduced-motion: no-preference) {
-  .exchange li { animation: arrive .35s ease both; }
-  .exchange li:nth-child(1) { animation-delay: .25s; } .exchange li:nth-child(2) { animation-delay: .55s; }
-  .exchange li:nth-child(3) { animation-delay: .85s; } .exchange li:nth-child(4) { animation-delay: 1.15s; }
-  .exchange li:nth-child(5) { animation-delay: 1.45s; }
-  .exchange .said { animation: arrive .5s ease 2s both; }
-  @keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-}
-@media (prefers-reduced-motion: reduce) {
-  .prism, .stage-box, .stage-box img { transition: none; }
-}
-</style>
-
+<!--/web-->
 <script>
-/* Light or dark: the viewer's choice, remembered; otherwise the system setting. */
-(function () {
-  const root = document.documentElement, dark = matchMedia("(prefers-color-scheme: dark)");
-  let saved = null;
-  try { saved = localStorage.getItem("signbridge-theme"); } catch (e) { /* storage blocked */ }
-  if (saved === "dark" || saved === "light") root.dataset.theme = saved;
-  const now = () => root.dataset.theme || (dark.matches ? "dark" : "light");
-  function label() {
-    const b = document.getElementById("theme"); if (!b) return;
-    const next = now() === "dark" ? "light" : "dark";
-    b.querySelector("span").textContent = next === "dark" ? "Dark" : "Light";
-    b.setAttribute("aria-label", "Switch to " + next + " theme");
-    b.setAttribute("aria-pressed", String(now() === "dark"));
-  }
-  document.addEventListener("DOMContentLoaded", () => {
-    label();
-    document.getElementById("theme").addEventListener("click", () => {
-      const next = now() === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
-      try { localStorage.setItem("signbridge-theme", next); } catch (e) { /* not remembered */ }
-      label();
-    });
-  });
-  dark.addEventListener("change", label);
-})();
+// The headline waits for its own typeface, but never longer than a second.
+var show = function () { document.documentElement.classList.remove("waiting"); };
+var typeReady = function () { document.fonts.load('40px "Bagel Fat One"').then(show, show); };
+setTimeout(show, 1000);
 </script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400..800&family=Gulzar&display=swap" media="print" onload="this.media='all'; typeReady()" onerror="show()">
+<style>
+/* Hands in knitted sleeves, in front of flat fields of colour. Every section has its own field,
+   and the next one starts with a row of stitches that lies over the sleeves.
+   One canvas (#stage) carries all the 3D: it lies over the text, under buttons and fields. */
+:root {
+  --cobalt: #2438d6; --navy: #111b86; --milk: #fff3df; --yellow: #ffc21a;
+  --ice: #e3eafe; --coral: #ff5436; --pink: #ff9fc3; --green: #0b5a3a;
+  --edge: clamp(20px, 3.3vw, 64px);
+  --show: "Bagel Fat One", "Cooper Black", "Arial Rounded MT Bold", "Segoe UI Black", sans-serif;
+  --text: Figtree, "Segoe UI", system-ui, sans-serif;
+  --urdu: Gulzar, "Noto Nastaliq Urdu", "Urdu Typesetting", serif;
+  --teeth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='16'%3E%3Cpath d='M0 16V2q2 0 3.2 1.8L9.4 12.6q1.6 2 3.2 0L18.800 3.800Q20 2 22 2V16z'/%3E%3C/svg%3E");
+  --teeth-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22'%3E%3Cpath d='M0 0H14q0 2-1.800 3.200L3.400 9.400q-2 1.600 0 3.200L12.200 18.800Q14 20 14 22H0z'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+html { background: var(--cobalt); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--navy); font: 500 clamp(17px, 1.32vw, 24px)/1.5 var(--text); overflow-x: hidden; }
+h1, h2, p { margin: 0; }
+a { color: inherit; }
+h1, h2, .go, .name, .loud, .quote, .value, #name, .limits b, .scores caption { font-family: var(--show); font-weight: 400; }
+h2 { font-size: clamp(38px, 5.1vw, 96px); line-height: .94; letter-spacing: -.008em; text-wrap: balance; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 4px solid var(--milk); outline-offset: 4px; border-radius: 12px; }
+.end :focus-visible { outline-color: var(--navy); }
+.waiting h1, .waiting .side, .waiting .bar { visibility: hidden; }
 
+/* a row of stitches at the top of every section after the first */
+.edge { position: relative; }
+.edge::before {
+  content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: -15px; height: 16px;
+  background: inherit; pointer-events: none; -webkit-mask: var(--teeth) repeat-x; mask: var(--teeth) repeat-x;
+}
+
+.go {
+  appearance: none; border: 0; cursor: pointer; display: inline-block; position: relative; z-index: 3;
+  padding: .68em 1.05em .74em; border-radius: 999px; background: var(--yellow); color: var(--navy);
+  font-size: clamp(22px, 1.95vw, 36px); line-height: 1; text-decoration: none;
+  transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), background-color .18s;
+}
+.go:hover { transform: scale(1.045) rotate(-1deg); background: #ffd04d; }
+.go:active { transform: scale(.98); }
+.go[aria-busy] { cursor: progress; }
+/* the same button, small, once the big one is out of sight */
+.go.near {
+  position: fixed; z-index: 5; right: var(--edge); top: clamp(12px, 2vh, 22px); font-size: clamp(18px, 1.35vw, 25px);
+  translate: 0 -160%; visibility: hidden; transition: translate .35s cubic-bezier(.3, 1.3, .5, 1), visibility .35s, transform .18s, background-color .18s;
+}
+.go.near.on { translate: 0 0; visibility: visible; }
+
+.bar {
+  position: absolute; inset: 0 0 auto; z-index: 4; display: flex; align-items: center; color: var(--milk);
+  gap: clamp(16px, 2.4vw, 44px); padding: clamp(14px, 2.2vh, 26px) var(--edge);
+}
+.name { margin-right: auto; font-size: clamp(22px, 1.9vw, 34px); text-decoration: none; letter-spacing: .005em; }
+.bar nav { display: flex; gap: clamp(16px, 2.4vw, 44px); }
+.bar nav a { text-decoration: none; font-weight: 600; padding: 8px 0; }
+.bar nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+.top { position: relative; height: 100vh; height: 100svh; min-height: 560px; background: var(--cobalt); color: var(--milk); overflow: hidden; }
+h1 { position: absolute; left: calc(var(--edge) - .03em); top: 11.5vh; font-size: min(11.6vw, 23vh); line-height: .86; letter-spacing: -.012em; }
+.side { position: absolute; z-index: 3; right: var(--edge); top: 14.5vh; width: min(29vw, 520px); }
+.side .lead { text-wrap: pretty; }
+.side .go { margin: 1.1em 0 0; }
+.speller { margin-top: clamp(18px, 3.4vh, 40px); }
+.speller label { display: block; font-weight: 600; }
+#name {
+  width: 100%; margin-top: .15em; padding: .04em 0 .1em; border: 0; border-bottom: 4px solid currentColor; border-radius: 0;
+  background: none; color: inherit; font-size: clamp(28px, 2.7vw, 48px); line-height: 1.1; outline: 0; caret-color: var(--yellow);
+}
+#name::placeholder { color: #8f9bf0; opacity: 1; }
+#name:focus { border-color: var(--yellow); }
+.speller small { display: block; min-height: 1.5em; margin-top: .35em; font-size: .86em; }
+
+.method { background: var(--ice); }
+.hold { position: sticky; top: 0; height: 100vh; height: 100svh; margin-left: 48%; width: 52%; }
+.steps { list-style: none; margin: -100vh 0 0; margin-top: -100svh; padding: 0 0 0 var(--edge); width: 52%; }
+.steps li { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 8vh 0; }
+.steps p { max-width: 33em; margin-top: 1.1em; }
+.signs { display: flex; flex-wrap: wrap; gap: 10px; font-weight: 700; }
+.signs span { background: #fff; padding: .25em .7em .3em; }
+.signs s { background: #fff6; padding: .25em .7em .3em; font-weight: 600; }
+.quote { font-size: clamp(28px, 3.1vw, 58px); line-height: 1.05; color: var(--cobalt); }
+
+.back { background: var(--pink); min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 12vh var(--edge); overflow: clip; overflow-clip-margin: 16px; }
+.back .say { width: 42%; position: relative; z-index: 1; }
+.back p { max-width: 33em; margin-top: 1.1em; }
+.back .quote { color: var(--navy); margin-top: .75em; }
+.back .signs { margin-top: .7em; }
+.back img { position: absolute; bottom: 0; left: 45%; height: min(93%, 1100px); width: auto; max-width: none; }
+
+.urdu { background: var(--green); color: var(--milk); padding: 13vh var(--edge) 14vh; }
+.urdu h2 { font: 400 min(9.5vw, 24vh)/1.75 var(--urdu); letter-spacing: 0; text-align: center; margin: -.2em 0 0; white-space: nowrap; }
+.both { display: grid; grid-template-columns: minmax(0, 29em) minmax(0, 1fr); gap: clamp(28px, 6vw, 120px); align-items: start; margin-top: 3vh; }
+.both p + p { margin-top: .9em; }
+.loud { font-size: clamp(26px, 2.6vw, 48px); line-height: 1.08; }
+.letters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); font: 400 clamp(26px, 3.3vw, 68px)/1 var(--urdu); text-align: center; row-gap: .1em; }
+.letters li { height: 1.75em; display: grid; place-items: center; line-height: 1.75; }
+
+.results { height: 100vh; height: 100svh; min-height: 620px; display: flex; flex-direction: column; background: var(--cobalt); color: var(--milk); padding: 11vh var(--edge) 0; }
+.key { list-style: none; display: flex; flex-wrap: wrap; gap: .4em 2.2em; margin: .9em 0 0; padding: 0; font-weight: 700; }
+.key li { display: flex; align-items: center; gap: .55em; cursor: default; }
+.key i { width: 1.5em; height: 1.5em; border-radius: .3em .3em 0 0; background: var(--c) repeating-linear-gradient(90deg, #0003 0 2px, #0000 2px 5px); }
+.results p { max-width: 52em; margin-top: .7em; }
+.crowd { flex: 1; margin-top: 2.6vh; }
+
+.reach { background: var(--navy); color: var(--milk); padding: 10.5vh var(--edge) 13vh; --who: clamp(150px, 19vw, 360px); }
+.reach .lead { max-width: 42em; margin-top: 1.1em; }
+.arms { position: relative; list-style: none; margin: 4.6vh 0 0; padding: 0; }
+/* the arms come out from behind this strip; its stitched edge is zero */
+.arms::before {
+  content: ""; position: absolute; z-index: 3; top: 0; bottom: -70px; left: calc(-1 * var(--edge)); width: calc(var(--edge) + var(--who) + 14px); background: var(--navy);
+  -webkit-mask: linear-gradient(#000 0 0) left / calc(100% - 15px) 100% no-repeat, var(--teeth-right) right top / 16px 22px repeat-y;
+  mask: linear-gradient(#000 0 0) left / calc(100% - 15px) 100% no-repeat, var(--teeth-right) right top / 16px 22px repeat-y;
+}
+.arms li { display: grid; grid-template-columns: var(--who) minmax(0, 1fr) clamp(70px, 8.5vw, 170px); align-items: stretch; }
+.who { position: relative; z-index: 3; padding-right: 1em; display: flex; flex-direction: column; justify-content: center; line-height: 1.25; }
+.who span { opacity: .82; font-size: .82em; }
+.arm { position: relative; height: clamp(64px, 9.7vh, 112px); }
+.value { position: absolute; z-index: 3; top: 50%; left: calc(var(--v) * 1% + .45em); translate: 0 -52%; font-size: clamp(24px, 2.35vw, 44px); line-height: 1; white-space: nowrap; }
+.scores { border-collapse: collapse; width: 100%; margin-top: 9vh; }
+.scores caption { text-align: left; font-size: clamp(26px, 2.6vw, 48px); line-height: 1.08; padding-bottom: .7em; }
+.scores th, .scores td { text-align: left; font-weight: 500; padding: .62em 1em .62em 0; border-top: 1px solid #ffffff38; vertical-align: baseline; }
+.scores th { width: var(--who); }
+.scores td:nth-child(2) { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7em; }
+
+.limits { background: var(--ice); padding: 14vh var(--edge) 15vh; }
+.limits ul { list-style: none; margin: 6vh 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4.5vh clamp(28px, 6vw, 120px); }
+.limits li { max-width: 33em; }
+.limits b { display: block; font-size: clamp(23px, 1.95vw, 36px); line-height: 1.12; margin-bottom: .35em; }
+
+.end { height: 100vh; height: 100svh; min-height: 620px; display: flex; flex-direction: column; background: var(--coral); text-align: center; padding: 10vh var(--edge) 0; }
+.end h2 { font-size: min(11.6vw, 21vh); line-height: .9; }
+.end p { margin: .9em auto 0; font-weight: 600; }
+.end .go { align-self: center; margin-top: 3.2vh; }
+.end .crowd { margin: 2.6vh calc(-1 * var(--edge)) 0; }
+
+footer { background: var(--navy); color: var(--milk); padding: 7vh var(--edge) 6vh; font-size: .86em; }
+.cols { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 4vh clamp(28px, 5vw, 96px); }
+footer .name { display: block; margin: 0 0 .3em; }
+footer p + p { margin-top: .7em; }
+
+@media (max-width: 900px) {
+  .bar nav { display: none; }
+  .go.near { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); translate: 0 200%; font-size: 20px; }
+  h1 { font-size: min(16.6vw, 13vh); top: 9.5vh; }
+  .side { left: var(--edge); right: var(--edge); width: auto; top: calc(9.5vh + min(16.6vw, 13vh) * 1.72 + 12px); }
+  .speller { margin-top: 14px; }
+  .hold { margin-left: 0; width: 100%; }
+  .steps { width: auto; padding-right: var(--edge); }
+  .steps li { justify-content: flex-start; padding: 11vh 0 0; }
+  .back { display: block; padding: 11vh 0 0; min-height: 0; }
+  .back .say { width: auto; padding: 0 var(--edge); }
+  .back img { position: static; display: block; height: auto; width: min(118vw, 720px); margin: 5vh 0 0 -4vw; }
+  .urdu h2 { font-size: 12.4vw; white-space: normal; line-height: 1.7; margin: 0; }
+  .both { display: block; }
+  .letters { grid-template-columns: repeat(8, 1fr); margin-top: 5vh; font-size: 8vw; }
+  .results { height: auto; min-height: 0; }
+  .crowd { flex: none; height: 98vw; }
+  .reach .lead { max-width: none; }
+  .arms { margin-top: 5vh; }
+  .arms::before { content: none; }
+  .arms li { grid-template-columns: minmax(0, 1fr) 74px; margin-top: 2.4vh; }
+  .who { grid-column: 1 / -1; padding: 0; display: block; }
+  .who b { margin-right: .5em; }
+  .arm { height: 58px; margin-left: calc(-1 * var(--edge)); }
+  .scores tr { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid #ffffff38; padding: .7em 0; }
+  .scores th, .scores td { border: 0; padding: 0; width: auto !important; }
+  .scores td:last-child { grid-column: 1 / -1; opacity: .85; }
+  .limits ul { grid-template-columns: 1fr; }
+  .end { height: auto; min-height: 0; }
+  .end h2 { font-size: 19vw; }
+  .end .crowd { height: 66vw; margin-top: 10vw; }
+  .cols { grid-template-columns: 1fr; }
+}
+
+/* A computer that cannot draw 3D gets the same page with plain shapes. */
+.flat #stage, .flat .hold, .flat .end .crowd { display: none; }
+.flat .top::after { content: ""; position: absolute; inset: auto 0 0; height: 41%; background: url("{{assets}}hands.webp") center bottom / min(100%, 1536px) auto no-repeat; }
+.flat .steps { margin-top: 0; width: auto; padding: 14vh var(--edge) 6vh; }
+.flat .steps li { min-height: 0; padding: 0 0 8vh; }
+.flat .results { height: auto; min-height: 0; padding-bottom: 11vh; }
+.flat .results .crowd { display: grid; grid-template-columns: repeat(20, 1fr); gap: 10px; height: auto; }
+.flat .results .crowd i { aspect-ratio: 1; border-radius: 99px 99px 0 0; background: var(--c); }
+.flat .arm::before { content: ""; position: absolute; inset: 14% auto 14% 0; width: calc(var(--v) * 1%); border-radius: 0 99px 99px 0; background: #8c9af2; }
+.flat .arms li:last-child .arm::before { background: var(--yellow); }
+.flat .end { height: auto; min-height: 0; padding-bottom: 14vh; }
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
 <header class="bar">
-  <div class="wrap">
-    <a class="mark" href="#top">SignBridge</a>
-    <nav aria-label="Sections">
-      <a href="#method">How it works</a>
-      <a href="#results">Results</a>
-      <a href="#limits">Limits</a>
-      <a class="go" href="#watch">Demo video</a>
-    </nav>
-    <button class="theme" id="theme" type="button" aria-pressed="false" aria-label="Switch to dark theme">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
-      <span>Dark</span>
-    </button>
-  </div>
+<a class="name" href="#top">signBRIDGE</a>
+<nav aria-label="Sections"><a href="#method">How it works</a><a href="#results">Results</a><a href="#limits">Limits</a></nav>
 </header>
+<!--app--><button class="go near" type="button" data-start>Start signing</button><!--/app-->
+<!--web--><a class="go near" href="https://github.com/abdu11ah11-code/Sign-language#readme">Get it on GitHub</a><!--/web-->
+<main>
 
-<main id="top">
-  <section class="hero" aria-labelledby="title">
-    <div class="wrap">
-      <div class="hero-copy">
-        <h1 id="title">A laptop that reads sign language and signs back.</h1>
-        <p class="lede">SignBridge watches an ordinary webcam, names American Sign Language signs, and says them as a sentence. When the other person answers out loud, a 3D signer replies in sign.</p>
-        <figure class="exchange">
-          <ol aria-label="Signs recognised, in order">
-            <li class="gloss">NOT</li><li class="gloss">DAD</li><li class="gloss">DAD</li><li class="gloss">MOM</li><li class="gloss">DRINK</li>
-          </ol>
-          <p class="said"><span>“Dad and Mom are not drinking.”</span></p>
-          <figcaption>Five signs and the sentence they became, from a real session on Abdullah’s webcam.</figcaption>
-        </figure>
-        <!--app-link--><p class="actions"><a class="btn" href="https://github.com/abdu11ah11-code/Sign-language#readme">Get the code</a><span class="hint">It runs on your own laptop. The setup steps are on GitHub.</span></p><!--/app-link-->
-        <dl class="facts">
-          <div><dt>Signs it reads</dt><dd>250 in ASL</dd></div>
-          <div><dt>Also reads</dt><dd>40 Urdu letters in PSL</dd></div>
-          <div><dt>Listens with</dt><dd>Whisper, offline</dd></div>
-          <div><dt>Answers with</dt><dd>A 3D signer</dd></div>
-        </dl>
-      </div>
-      <figure class="stage">
-        <div class="stage-box" id="stage" tabindex="0" aria-label="3D signer. Drag, or use the arrow keys, to turn him.">
-          <img src="hello.jpg" alt="SignBridge's 3D signer raising his right hand" width="1280" height="1170">
-          <p class="subtitle" id="stage-state" aria-live="polite">Loading…</p>
-        </div>
-        <figcaption>The same 3D signer that answers in the app. Drag to turn him.</figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="top" id="top">
+<h1>Say it with<br>your hands.</h1>
+<div class="side">
+<p class="lead">signBRIDGE watches you sign through a webcam, says it out loud, and signs the answer back.</p>
+<!--app--><button class="go" type="button" data-start>Start signing</button><!--/app-->
+<!--web--><a class="go" href="https://github.com/abdu11ah11-code/Sign-language#readme">Get it on GitHub</a><!--/web-->
+<div class="speller">
+<label for="name">Type your name and the hands spell it</label>
+<input id="name" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your name" aria-describedby="hint">
+<small id="hint"></small>
+</div>
+<p class="sr" id="said" aria-live="polite"></p>
+</div>
+</section>
 
-  <section class="section" id="method" aria-labelledby="method-title">
-    <div class="wrap">
-      <h2 id="method-title">Two directions, one laptop.</h2>
-      <p class="intro">The camera tracking, the sign models and the speech recogniser all run on the laptop itself. Only the sentence-writing step and the online voice use the internet.</p>
-      <div class="directions">
-        <div class="direction">
-          <h3>When you sign</h3>
-          <p class="way">Sign to text, then speech</p>
-          <ol>
-            <li><span><strong>The webcam tracks you.</strong> MediaPipe finds both hands, the upper body and the lips: 94 points in every frame.</span></li>
-            <li><span><strong>Each sign is cut out.</strong> The app watches how fast the hands move to tell where a sign starts and ends.</span></li>
-            <li><span><strong>Three models name it.</strong> Three trained Conv1D-Transformers answer together, choosing among 250 signs. Below 35% confidence the app says it is not sure instead of guessing.</span></li>
-            <li><span><strong>It speaks.</strong> A language model turns the signs into an English sentence, and the laptop says it aloud.</span></li>
-          </ol>
-        </div>
-        <div class="direction">
-          <h3>When they answer</h3>
-          <p class="way">Speech to sign</p>
-          <ol>
-            <li><span><strong>It listens.</strong> Whisper writes down what was said, with no internet connection.</span></li>
-            <li><span><strong>It reorders.</strong> The words are put into ASL order.</span></li>
-            <li><span><strong>The 3D signer signs it,</strong> one sign after another, with a red mark wherever a finger touches the face. In ASL, a thumb at the chin and a thumb at the forehead are different words.</span></li>
-          </ol>
-        </div>
-      </div>
-      <figure class="points">
-        <div class="points-box" id="points" tabindex="0" aria-label="The tracked points in 3D. Drag to turn.">
-          <p class="count" aria-hidden="true">94<small>points per frame</small></p>
-        </div>
-        <figcaption>
-          <h3>What the model actually sees</h3>
-          <p>No video reaches the model, only these points, drawn live from the signer above in the same pose. They become 188 numbers a frame, centred on the chest and scaled by shoulder width.</p>
-          <ul class="legend">
-            <li><i></i>Hands, 21 points each</li>
-            <li><i></i>Body, 12 points</li>
-            <li><i class="lip"></i>Lips, 40 points</li>
-            <li><i class="face"></i>Rest of the face, used only to pose the signer</li>
-          </ul>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="method edge" id="method">
+<div class="hold" aria-hidden="true"></div>
+<ol class="steps">
+<li>
+<h2>You sign to the camera.</h2>
+<p>Any webcam will do. The tracking and the sign models run on the laptop itself, so the video stays there.</p>
+</li>
+<li>
+<h2>It keeps 94 points and lets the picture go.</h2>
+<p>21 on each hand, 12 on the body and 40 on the lips. No video reaches the models, only how these points move.</p>
+</li>
+<li>
+<h2>Three models decide together.</h2>
+<p>They know 250 signs of American Sign Language. When they are less than 35 percent sure, the app says “not sure” instead of guessing.</p>
+</li>
+<li>
+<h2>The signs become a sentence.</h2>
+<p class="signs"><span>NOT</span><span>DAD</span><span>DAD</span><span>MOM</span><span>DRINK</span></p>
+<p class="quote">“Dad and Mom are not drinking.”</p>
+<p>That is from a real session at a webcam. The app writes the sentence and says it out loud.</p>
+</li>
+</ol>
+</section>
 
-  <section class="section" id="results" aria-labelledby="results-title">
-    <div class="wrap">
-      <h2 id="results-title">Tested on people it never saw.</h2>
-      <p class="intro">Every signer in these tests was kept out of training, so the scores show how it does with a stranger.</p>
-      <div class="results">
-        <figure class="chart">
-          <div class="chart-scroll">
-            <div class="bars" role="img" aria-label="Top-1 accuracy on 11 ASL Citizen signers it never saw: LSTM baseline 79.58%, Transformer baseline 88.05%, run B 91.60%, run C 92.64%, run D 92.79%, runs B, C and D together 93.93%.">
-              <div class="axis" aria-hidden="true">
-                <div class="tick" style="top: 0"><span>100</span></div>
-                <div class="tick" style="top: 20%"><span>90</span></div>
-                <div class="tick" style="top: 40%"><span>80</span></div>
-                <div class="tick" style="top: 60%"><span>70</span></div>
-                <div class="tick" style="top: 80%"><span>60</span></div>
-                <div class="tick" style="top: 100%"><span>50</span></div>
-              </div>
-              <div class="cols" aria-hidden="true">
-                <div class="col" style="--v: 79.58"><span class="v">79.58</span><div class="prism"><div class="f"></div><div class="s"></div><div class="t"></div></div><span class="n">LSTM<br>baseline</span></div>
-                <div class="col" style="--v: 88.05"><span class="v">88.05</span><div class="prism"><div class="f"></div><div class="s"></div><div class="t"></div></div><span class="n">Transformer<br>baseline</span></div>
-                <div class="col" style="--v: 91.60"><span class="v">91.60</span><div class="prism"><div class="f"></div><div class="s"></div><div class="t"></div></div><span class="n">Run B</span></div>
-                <div class="col" style="--v: 92.64"><span class="v">92.64</span><div class="prism"><div class="f"></div><div class="s"></div><div class="t"></div></div><span class="n">Run C</span></div>
-                <div class="col" style="--v: 92.79"><span class="v">92.79</span><div class="prism"><div class="f"></div><div class="s"></div><div class="t"></div></div><span class="n">Run D</span></div>
-                <div class="col hi" style="--v: 93.93"><span class="v">93.93</span><div class="prism"><div class="f"></div><div class="s"></div><div class="t"></div></div><span class="n">B + C + D</span></div>
-              </div>
-            </div>
-          </div>
-          <figcaption>
-            <span><b>Top-1 accuracy, %</b>, axis starting at 50. ASL Citizen test: 11 signers never seen in training, 2,703 clips.</span>
-            <span>Run B trained on ASL Signs plus 4,121 ASL Citizen clips; the LSTM and Transformer baselines used the same data. Run C trained for 200 epochs with stronger augmentation and 2-frame motion. Run D is run C again from a different random start. B + C + D averages the three models’ answers.</span>
-          </figcaption>
-        </figure>
-        <dl class="figures">
-          <div class="figure hi"><dt><b>Accuracy</b>Three models answering together, on signers it never saw, out of 250 signs</dt><dd><span>93.93<small>%</small></span></dd></div>
-          <div class="figure"><dt><b>F1 score</b>Balance of precision and recall, averaged over the 204 signs in that test</dt><dd>93.97<small>%</small></dd></div>
-          <div class="figure half"><dt><b>Precision</b>When it names a sign, how often that sign is right</dt><dd>94.58<small>%</small></dd></div>
-          <div class="figure half"><dt><b>Recall</b>How often each sign is found when it is made</dt><dd>93.94<small>%</small></dd></div>
-          <div class="figure half"><dt><b>Live accuracy</b>Right through the live app, with ASL Citizen clips played frame by frame</dt><dd>89.9<small>%</small></dd></div>
-          <div class="figure half"><dt><b>Live errors</b>Wrong in that same test; for the rest it says it is not sure</dt><dd>3.8<small>%</small></dd></div>
-          <div class="figure half"><dt><b>PSL accuracy</b>Urdu letters in Pakistan Sign Language, UAlpha40 test set</dt><dd>90.7<small>%</small></dd></div>
-          <div class="figure half"><dt><b>PSL F1 score</b>The same letters, averaged over all 40</dt><dd>89.8<small>%</small></dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
+<section class="back edge" id="back">
+<div class="say">
+<h2>Then it signs back.</h2>
+<p>Type or say something in English. The 3D instructor signs it for you, one sign after another, in a simple ASL word order.</p>
+<p class="quote">“Why is the cat sad today?”</p>
+<p class="signs"><s>today</s><span>CAT</span><span>SAD</span><span>WHY</span></p>
+<p>A word without a sign is crossed out, so you always see what was left out. In “Learn a sign” you can turn the instructor, zoom in, slow down and go step by step.</p>
+</div>
+<img src="{{assets}}instructor.webp" width="1638" height="1440" loading="lazy" decoding="async" alt="The 3D instructor in a yellow knitted jumper with a red heart, making the hand sign for “I love you”.">
+</section>
 
-  <section class="section" id="limits" aria-labelledby="limits-title">
-    <div class="wrap">
-      <h2 id="limits-title">What it can’t do yet.</h2>
-      <ul class="limits">
-        <li><b>One sign at a time</b><span>It knows 250 separate signs. Continuous signing, with no pause between signs, is future work.</span></li>
-        <li><b>Placement matters</b><span>DAD signed at the temple is read as DONKEY, because that is where DONKEY is made.</span></li>
-        <li><b>Letters, not words, in PSL</b><span>For Pakistan Sign Language it reads the 40 Urdu letters only.</span></li>
-        <li><b>New rooms are harder</b><span>A camera, light or background unlike its training video can lower accuracy.</span></li>
-      </ul>
-    </div>
-  </section>
+<section class="urdu edge" id="urdu">
+<h2 lang="ur" dir="rtl">یہ اردو کے حروف بھی پہچانتا ہے</h2>
+<div class="both">
+<div>
+<p class="loud">It recognises Urdu letters too.</p>
+<p>Switch the app to Pakistan Sign Language and it knows the hand signs for these 40 letters. On its test pictures it gets 90.7 percent of them right.</p>
+</div>
+<ul class="letters" lang="ur" dir="rtl"><li>آ</li><li>ا</li><li>ب</li><li>پ</li><li>ت</li><li>ٹ</li><li>ث</li><li>ج</li><li>چ</li><li>ح</li><li>خ</li><li>د</li><li>ڈ</li><li>ذ</li><li>ر</li><li>ڑ</li><li>ز</li><li>ژ</li><li>س</li><li>ش</li><li>ص</li><li>ض</li><li>ط</li><li>ظ</li><li>ع</li><li>غ</li><li>ف</li><li>ق</li><li>ک</li><li>گ</li><li>ل</li><li>م</li><li>ن</li><li>ں</li><li>و</li><li>ہ</li><li>ھ</li><li>ء</li><li>ی</li><li>ے</li></ul>
+</div>
+</section>
 
-  <section class="cta" id="watch" aria-labelledby="watch-title">
-    <div class="wrap">
-      <h2 id="watch-title">See a whole conversation, both ways.</h2>
-      <nav aria-label="Project links">
-        <!--app-link--><a href="https://github.com/abdu11ah11-code/Sign-language#readme">Run it yourself <em>Setup guide</em></a><!--/app-link-->
-        <a href="#watch">Demo video <em>Coming soon</em></a>
-        <a href="#watch">Project report <em>Coming soon</em></a>
-        <a href="https://github.com/abdu11ah11-code/Sign-language">Source code <em>GitHub</em></a>
-      </nav>
-    </div>
-  </section>
+<section class="results edge" id="results">
+<h2>Out of 100 signs, it gets 90 right.</h2>
+<ul class="key"><li style="--c: var(--yellow)"><i></i>90 right</li><li style="--c: var(--coral)"><i></i>4 wrong</li><li style="--c: #f7f1e6"><i></i>6 “not sure”</li></ul>
+<p>Measured with 2,703 clips of 11 signers it had never seen, played through the live app frame by frame: 89.9 percent right, 3.8 percent wrong. For the rest it says it is not sure.</p>
+<div class="crowd" role="img" aria-label="100 raised hands: 90 right, 4 wrong, 6 not sure"></div>
+</section>
+
+<section class="reach edge" id="reach">
+<h2>Every version reached further.</h2>
+<p class="lead">How many of those clips each model gets right when it sees the whole sign at once. The first two are simple models trained on the same data, to compare with.</p>
+<ol class="arms">
+<li style="--v: 79.58"><p class="who"><b>LSTM</b><span>simple model</span></p><div class="arm"><span class="value">79.58%</span></div></li>
+<li style="--v: 88.05"><p class="who"><b>Transformer</b><span>simple model</span></p><div class="arm"><span class="value">88.05%</span></div></li>
+<li style="--v: 91.60"><p class="who"><b>Run B</b><span>our first model</span></p><div class="arm"><span class="value">91.60%</span></div></li>
+<li style="--v: 92.64"><p class="who"><b>Run C</b><span>trained longer, sees motion</span></p><div class="arm"><span class="value">92.64%</span></div></li>
+<li style="--v: 92.79"><p class="who"><b>Run D</b><span>run C with a fresh start</span></p><div class="arm"><span class="value">92.79%</span></div></li>
+<li style="--v: 93.93"><p class="who"><b>All three together</b><span>what the app uses</span></p><div class="arm"><span class="value">93.93%</span></div></li>
+</ol>
+<table class="scores">
+<caption>All the scores</caption>
+<tbody>
+<tr><th scope="row"><b>Accuracy</b></th><td>93.93%</td><td>Clips named correctly, 204 different signs</td></tr>
+<tr><th scope="row"><b>F1 score</b></th><td>93.97%</td><td>Balance of precision and recall, every sign counts the same</td></tr>
+<tr><th scope="row"><b>Precision</b></th><td>94.58%</td><td>When it names a sign, how often that is the right one</td></tr>
+<tr><th scope="row"><b>Recall</b></th><td>93.94%</td><td>How many clips of each sign it finds</td></tr>
+<tr><th scope="row"><b>Live accuracy</b></th><td>89.9%</td><td>The same clips played through the live app, frame by frame</td></tr>
+<tr><th scope="row"><b>Live errors</b></th><td>3.8%</td><td>Wrong answers there. For the rest it says “not sure”</td></tr>
+<tr><th scope="row"><b>PSL accuracy</b></th><td>90.7%</td><td>40 Urdu letters, UAlpha40 test pictures</td></tr>
+<tr><th scope="row"><b>PSL F1 score</b></th><td>89.8%</td><td>The same pictures, every letter counts the same</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="limits edge" id="limits">
+<h2>What it can’t do yet.</h2>
+<ul>
+<li><b>It reads one sign at a time.</b>Pause for a moment between signs. It does not follow fast, flowing signing.</li>
+<li><b>Some signs look alike to it.</b>DAD signed at the temple is read as DONKEY.</li>
+<li><b>Pakistan Sign Language stops at letters.</b>It knows the 40 Urdu letters and no PSL words.</li>
+<li><b>A new room is harder.</b>Dim light, a busy background or an unusual camera angle lower the score.</li>
+<li><b>No fluent signer has checked the signs.</b>That goes for the 3D instructor and for the letters on this page. They follow recordings and published charts.</li>
+<li><b>It is not an interpreter.</b>This is a student research project. Please don’t rely on it at a doctor or in court.</li>
+</ul>
+</section>
+
+<section class="end edge" id="end">
+<h2>Your turn.</h2>
+<!--app--><button class="go" type="button" data-start>Start signing</button><!--/app-->
+<!--web--><a class="go" href="https://github.com/abdu11ah11-code/Sign-language#readme">Get it on GitHub</a><!--/web-->
+<p>This is applause in Deaf culture: hands up, wrists twisting.</p>
+<div class="crowd" aria-hidden="true"></div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p><b>SignBridge</b>By Abdullah, for Dr. Tariq Mahmood’s AI course.</p>
-    <p><b>Data</b>Google ASL Signs (Kaggle), ASL Citizen (non-commercial research use, not redistributed) and UAlpha40.</p>
-    <p><b>Credits</b>3D body from MakeHuman (CC0), drawn with three.js (MIT). Built with an AI assistant; every number comes from a real run. The signer’s face is AI-generated.</p>
-    <p class="copy">© 2026 Abdullah. All rights reserved.</p>
-  </div>
+<footer class="edge">
+<div class="cols">
+<div>
+<a class="name" href="#top">signBRIDGE</a>
+<p>By Abdullah, for Dr. Tariq Mahmood’s AI course.</p>
+<p>© 2026 Abdullah. All rights reserved.</p>
+</div>
+<div>
+<p>Trained on Google’s ASL Signs, ASL Citizen and UAlpha40. ASL Citizen may be used for non-commercial research and is not passed on here.</p>
+</div>
+<div>
+<p>3D body from MakeHuman (CC0), drawn with three.js (MIT). Built with the help of an AI assistant. Every number on this page comes from a real run.</p>
+<p><a href="https://github.com/abdu11ah11-code/Sign-language" target="_blank" rel="noopener">Code on GitHub</a></p>
+</div>
+</div>
 </footer>
 
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-} }
-</script>
-<script type="module">
-import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-
-const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const stageBox = document.getElementById("stage"), stateLab = document.getElementById("stage-state");
-const pointsBox = document.getElementById("points");
-const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-
-// ── two views: the person, and the points the model reads ──
-function makeView(box, fov) {
-  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  r.setPixelRatio(Math.min(2, devicePixelRatio || 1));
-  r.outputColorSpace = THREE.SRGBColorSpace;
-  box.appendChild(r.domElement);
-  const cam = new THREE.PerspectiveCamera(fov, 1, 0.05, 50);
-  const fit = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-  new ResizeObserver(fit).observe(box); fit();
-  return { r, cam, scene: new THREE.Scene() };
-}
-let A, Pv;
-try { A = makeView(stageBox, 24); Pv = makeView(pointsBox, 26); }
-catch (e) { stateLab.textContent = "No 3D in this browser"; throw e; }
-
-A.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 1.15));
-const key = new THREE.DirectionalLight(0xfff3e6, 2.3); key.position.set(1.4, 2.6, 3); A.scene.add(key);
-const rim = new THREE.DirectionalLight(0xffffff, 1.2); rim.position.set(-1.2, 2.4, -2.4); A.scene.add(rim);
-const turn = new THREE.Group(); A.scene.add(turn);
-// a soft contact shadow, drawn once
-const sh = document.createElement("canvas"); sh.width = sh.height = 128;
-{ const g = sh.getContext("2d"), grd = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-  grd.addColorStop(0, "rgba(0,0,0,0.32)"); grd.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = grd; g.fillRect(0, 0, 128, 128); }
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sh), transparent: true, depthWrite: false }));
-floor.rotation.x = -Math.PI / 2; floor.position.y = 0.002; turn.add(floor);
-
-// ── the rig ──
-const B = {}, restPos = {}, restQ = {}, restLocal = {}, dirLocal = {}, L1 = {}, L2 = {}, tipLen = {};
-let face = [], ready = false;
-const _m = new THREE.Matrix4();
-const worldPos = (n, o) => B[n].getWorldPosition(o || V());
-const worldQuat = (n, o) => B[n].getWorldQuaternion(o || Q());
-function setWorldQuat(n, q) { const b = B[n]; b.quaternion.copy(b.parent.getWorldQuaternion(Q()).invert().multiply(q)); b.updateMatrixWorld(true); }
-function aim(n, dir) {
-  if (dir.lengthSq() < 1e-12) return;
-  const wq = worldQuat(n), now = dirLocal[n].clone().applyQuaternion(wq);
-  setWorldQuat(n, Q().setFromUnitVectors(now, dir.clone().normalize()).multiply(wq));
-}
-const FINGERS = [["finger1-1", "finger1-2", "finger1-3"], ["finger2-1", "finger2-2", "finger2-3"], ["finger3-1", "finger3-2", "finger3-3"],
-                 ["finger4-1", "finger4-2", "finger4-3"], ["finger5-1", "finger5-2", "finger5-3"]];
-function setUp(model) {
-  model.traverse(o => {
-    if (o.isBone) B[o.name] = o;
-    if (o.isMesh) {
-      o.frustumCulled = false;
-      const m = o.material;
-      if (m && m.name === "Hair") { m.alphaTest = 0.35; m.transparent = false; m.side = THREE.DoubleSide; m.alphaToCoverage = true; m.roughness = 0.75; }
-      else if (m && /Skin|Mouth/.test(m.name)) m.roughness = 0.62;
-      else if (m && /Shirt|Trousers/.test(m.name)) { m.roughness = 0.9; m.side = THREE.DoubleSide; if (m.name === "Shirt") m.color.setHex(0x2c333d); }
-    }
+<script>
+// Inside the app the page sits in a frame whose address is the app's own: a plain "#results"
+// link would load the whole app into the frame. Scroll to the section instead.
+document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
   });
-  turn.add(model); A.scene.updateMatrixWorld(true);
-  for (const n in B) { restPos[n] = worldPos(n); restQ[n] = worldQuat(n); restLocal[n] = B[n].quaternion.clone(); }
-  const dirTo = (n, to) => { dirLocal[n] = restPos[to].clone().sub(restPos[n]).normalize().applyQuaternion(restQ[n].clone().invert()); };
-  for (const s of ["L", "R"]) {
-    dirTo("upperarm01_" + s, "lowerarm01_" + s); dirTo("lowerarm01_" + s, "wrist_" + s);
-    L1[s] = restPos["upperarm01_" + s].distanceTo(restPos["lowerarm01_" + s]);
-    L2[s] = restPos["lowerarm01_" + s].distanceTo(restPos["wrist_" + s]);
-    for (const ch of FINGERS) { const last = ch[2] + "_" + s, prev = ch[1] + "_" + s; tipLen[last] = restPos[last].distanceTo(restPos[prev]) * 0.85;
-      dirLocal[last] = restPos[last].clone().sub(restPos[prev]).normalize().applyQuaternion(restQ[last].clone().invert()); }
-  }
-}
-function resetPose() { for (const n in B) B[n].quaternion.copy(restLocal[n]); turn.updateMatrixWorld(true); }
-function twoBone(s, W, pole) {
-  const S = worldPos("upperarm01_" + s), l1 = L1[s], l2 = L2[s];
-  const dv = W.clone().sub(S); let d = dv.length(); const dir = dv.normalize();
-  d = Math.min(Math.max(d, Math.abs(l1 - l2) + 1e-4), l1 + l2 - 1e-4);
-  const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(l1 * l1 - a * a, 0));
-  const pp = pole.clone().addScaledVector(dir, -pole.dot(dir)).normalize();
-  const E = S.clone().addScaledVector(dir, a).addScaledVector(pp, h);
-  aim("upperarm01_" + s, E.clone().sub(S));
-  aim("lowerarm01_" + s, S.clone().addScaledVector(dir, d).sub(worldPos("lowerarm01_" + s)));
-}
-function curlHand(s, amount) {
-  if (amount <= 0) return;
-  FINGERS.forEach((ch, f) => ch.forEach((b, k) => {
-    const a = (f === 0 ? 0.12 : [0.22, 0.32, 0.22][k] + 0.04 * f) * amount;
-    B[b + "_" + s].quaternion.multiply(Q().setFromAxisAngle(V().set(1, 0, 0), a));
-  }));
-}
-const turnBy = (n, axis, a) => B[n].quaternion.multiply(Q().setFromAxisAngle(axis, a));
-const X1 = V().set(1, 0, 0), Y1 = V().set(0, 1, 0);
-
-// ── what he does: stands, breathes, blinks, looks at you, waves now and then ──
-let nextBlink = 1500, nextWave = 1800, look = { x: 0, y: 0 }, lookNow = { x: 0, y: 0 };
-const WAVE = 2600;
-const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
-function waveAmount(now) {
-  if (STILL) return 0;
-  if (now > nextWave + WAVE) nextWave = now + 5200 + Math.random() * 2600;
-  const t = now - nextWave;
-  if (t < 0) return 0;
-  return ease(t / 450) * (1 - ease((t - (WAVE - 550)) / 550));
-}
-function pose(now, camLocal) {
-  resetPose();
-  const breathe = STILL ? 0 : Math.sin(now / 820);
-  turnBy("spine03", X1, 0.012 * breathe);
-  // head follows the pointer a little
-  lookNow.x += (look.x - lookNow.x) * 0.06; lookNow.y += (look.y - lookNow.y) * 0.06;
-  turnBy("neck02", Y1, 0.10 * lookNow.x); turnBy("head", Y1, 0.14 * lookNow.x);
-  turnBy("head", X1, 0.10 * lookNow.y);
-  turn.updateMatrixWorld(true);
-  // left arm rests
-  const S = worldPos("upperarm01_L");
-  twoBone("L", S.clone().add(V().set(0.035, -(L1.L + L2.L) * 0.97, 0.05)), V().set(0.3, 0, -1));
-  curlHand("L", 1);
-  // right arm rests, or rises to wave hello
-  const w = waveAmount(now), SR = worldPos("upperarm01_R");
-  const rest = SR.clone().add(V().set(-0.035, -(L1.R + L2.R) * 0.97, 0.05));
-  const sway = Math.sin((now - nextWave) / 150) * 0.06;
-  const up = SR.clone().add(V().set(-0.09 + sway, 0.22, 0.17));
-  twoBone("R", rest.lerp(up, w), V().set(-0.3, 0, -1).lerp(V().set(-0.55, -1, 0.1), w));
-  turn.updateMatrixWorld(true);
-  if (w > 0.01) {
-    // palm toward the viewer: turn the forearm about its own length
-    const axis = worldPos("wrist_R").sub(worldPos("lowerarm01_R")).normalize();
-    setWorldQuat("lowerarm02_R", Q().setFromAxisAngle(axis, -1.25 * w).multiply(worldQuat("lowerarm02_R")));
-    setWorldQuat("wrist_R", Q().setFromAxisAngle(axis, -0.35 * w).multiply(worldQuat("wrist_R")));
-  }
-  curlHand("R", 1 - w);
-  // blink, and eyes on the viewer
-  if (now > nextBlink + 170) nextBlink = now + 2200 + Math.random() * 3200;
-  const p = (now - nextBlink) / 170, close = p >= 0 && p <= 1 ? Math.sin(Math.PI * p) : 0;
-  for (const s of ["L", "R"]) { turnBy("orbicularis03_" + s, X1, -0.36 * close); turnBy("orbicularis04_" + s, X1, 0.12 * close); }
-  turn.updateMatrixWorld(true);
-  const dq = worldQuat("head").multiply(restQ.head.clone().invert());
-  for (const n of ["eye_L", "eye_R"]) {
-    const fwd = Y1.clone().applyQuaternion(restQ[n]).applyQuaternion(dq), to = camLocal.clone().sub(worldPos(n)).normalize();
-    const ang = fwd.angleTo(to); if (ang < 1e-4) continue;
-    setWorldQuat(n, Q().slerp(Q().setFromUnitVectors(fwd, to), Math.min(1, 0.2 / ang) * 0.7).multiply(worldQuat(n)));
-  }
-}
-
-// ── the points view: built from the posed rig every frame ──
-const LIPS = [25,77,16,15,14,0,87,88,89,147,98,56,39,76,36,10,109,146,112,128,32,78,33,34,35,8,108,107,106,148,42,38,75,37,9,110,145,111,114,105];
-const lipSet = new Set(LIPS);
-const solidN = 21 * 2 + 12 + 40;
-const solidGeo = new THREE.BufferGeometry(), faintGeo = new THREE.BufferGeometry(), lineGeo = new THREE.BufferGeometry();
-const solidPos = new Float32Array(solidN * 3), solidCol = new Float32Array(solidN * 3);
-const faintPos = new Float32Array(112 * 3);   // 152 face points less 40 lips
-solidGeo.setAttribute("position", new THREE.BufferAttribute(solidPos, 3)); solidGeo.setAttribute("color", new THREE.BufferAttribute(solidCol, 3));
-faintGeo.setAttribute("position", new THREE.BufferAttribute(faintPos, 3));
-const EDGES = [];   // pairs of solid-point indexes
-for (const h of [0, 21]) {
-  for (let f = 0; f < 5; f++) { const b = h + 1 + 4 * f; EDGES.push([h, b], [b, b + 1], [b + 1, b + 2], [b + 2, b + 3]); }
-  EDGES.push([h + 5, h + 9], [h + 9, h + 13], [h + 13, h + 17]);
-}
-const P0 = 42; EDGES.push([P0 + 4, P0 + 5], [P0 + 4, P0 + 6], [P0 + 6, P0 + 8], [P0 + 5, P0 + 7], [P0 + 7, P0 + 9], [P0 + 4, P0 + 10], [P0 + 5, P0 + 11], [P0 + 10, P0 + 11]);
-const linePos = new Float32Array(EDGES.length * 6);
-lineGeo.setAttribute("position", new THREE.BufferAttribute(linePos, 3));
-const dotTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
-  g.beginPath(); g.arc(32, 32, 28, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill(); return new THREE.CanvasTexture(c); })();
-const solidMat = new THREE.PointsMaterial({ size: 0.028, vertexColors: true, map: dotTex, alphaTest: 0.5, sizeAttenuation: true });
-const faintMat = new THREE.PointsMaterial({ size: 0.014, map: dotTex, alphaTest: 0.5 });
-const lineMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.55 });
-const cloud = new THREE.Group();
-cloud.add(new THREE.LineSegments(lineGeo, lineMat), new THREE.Points(faintGeo, faintMat), new THREE.Points(solidGeo, solidMat));
-cloud.matrixAutoUpdate = false; Pv.scene.add(cloud);
-const invTurn = new THREE.Matrix4();
-function paintColours() {
-  const ink = new THREE.Color(css("--pt")), sig = new THREE.Color(css("--pt-lip")), soft = new THREE.Color(css("--pt-soft"));
-  for (let i = 0; i < solidN; i++) (i >= 54 ? sig : ink).toArray(solidCol, i * 3);
-  solidGeo.attributes.color.needsUpdate = true; faintMat.color.copy(soft); lineMat.color.copy(ink);
-}
-const facePoint = (i, o) => { const f = face[i]; return o.copy(f.local).applyMatrix4(B[f.n].matrixWorld); };
-const tmp = V(), tmp2 = V();
-function updateCloud() {
-  let k = 0;
-  const put = v => { solidPos[k++] = v.x; solidPos[k++] = v.y; solidPos[k++] = v.z; };
-  for (const s of ["L", "R"]) {
-    put(worldPos("wrist_" + s, tmp));
-    for (const ch of FINGERS) {
-      for (const b of ch) put(worldPos(b + "_" + s, tmp));
-      const last = ch[2] + "_" + s, d = dirLocal[last].clone().applyQuaternion(worldQuat(last));
-      put(worldPos(last, tmp).addScaledVector(d, tipLen[last]));
-    }
-  }
-  // body, in the app's order: nose, eyes, mouth corner, shoulders, elbows, wrists, hips
-  put(facePoint(1, tmp));
-  put(facePoint(13, tmp).add(facePoint(52, tmp2)).multiplyScalar(0.5));
-  put(facePoint(86, tmp).add(facePoint(124, tmp2)).multiplyScalar(0.5));
-  put(facePoint(98, tmp));
-  for (const n of ["upperarm01_L", "upperarm01_R", "lowerarm01_L", "lowerarm01_R", "wrist_L", "wrist_R", "upperleg01_L", "upperleg01_R"]) put(worldPos(n, tmp));
-  for (const i of LIPS) put(facePoint(i, tmp));
-  let j = 0;
-  for (let i = 0; i < face.length; i++) if (face[i] && !lipSet.has(i)) { facePoint(i, tmp); faintPos[j++] = tmp.x; faintPos[j++] = tmp.y; faintPos[j++] = tmp.z; }
-  let e = 0;
-  for (const [a, b] of EDGES) { for (const q of [a, b]) { linePos[e++] = solidPos[q * 3]; linePos[e++] = solidPos[q * 3 + 1]; linePos[e++] = solidPos[q * 3 + 2]; } }
-  solidGeo.attributes.position.needsUpdate = true; faintGeo.attributes.position.needsUpdate = true; lineGeo.attributes.position.needsUpdate = true;
-}
-
-// ── dragging to turn ──
-function dragTurn(box, state) {
-  let on = false, lx = 0;
-  box.addEventListener("pointerdown", e => { on = true; lx = e.clientX; box.setPointerCapture(e.pointerId); state.idle = false; });
-  box.addEventListener("pointermove", e => { if (!on) return; state.yaw += (e.clientX - lx) * 0.01; lx = e.clientX; });
-  box.addEventListener("pointerup", () => { on = false; });
-  box.addEventListener("pointercancel", () => { on = false; });
-  box.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") { state.yaw -= 0.25; state.idle = false; e.preventDefault(); }
-    if (e.key === "ArrowRight") { state.yaw += 0.25; state.idle = false; e.preventDefault(); }
-  });
-}
-const person = { yaw: 0, idle: true }, dots = { yaw: 0.5, idle: true };
-dragTurn(stageBox, person); dragTurn(pointsBox, dots);
-addEventListener("pointermove", e => {
-  const r = stageBox.getBoundingClientRect();
-  look.x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
-  look.y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.2)) / (innerHeight / 2)));
 });
-
-// ── load and run ──
-// the model: person.glb, or the same bytes as base64 text where .glb files can't be served
-async function modelBytes() {
-  try { const r = await fetch("person.glb"); if (r.ok) return await r.arrayBuffer(); } catch (e) { /* try the text copy */ }
-  const t = await (await fetch("person.glb.txt")).text(), bin = atob(t.trim()), out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out.buffer;
-}
-modelBytes().then(buf => new GLTFLoader().parse(buf, "", g => {
-  setUp(g.scene);
-  fetch("person_face.json").then(r => r.json()).then(j => {
-    face = j.face.map(f => {
-      if (!f) return null;                     // a few points have no place on this face
-      const inv = new THREE.Matrix4().compose(restPos[f[3]], restQ[f[3]], new THREE.Vector3(1, 1, 1)).invert();
-      return { n: f[3], local: new THREE.Vector3(f[0], f[1], f[2]).applyMatrix4(inv) };
-    });
-    ready = true; stageBox.classList.add("live"); stateLab.textContent = "He waves and blinks";
-    paintColours();
+// The small button shows while no big one is in sight.
+(function () {
+  var near = document.querySelector(".go.near"), seen = new Set();
+  var watch = new IntersectionObserver(function (all) {
+    all.forEach(function (x) { if (x.isIntersecting) seen.add(x.target); else seen.delete(x.target); });
+    near.classList.toggle("on", !seen.size);
+  }, { rootMargin: "-12% 0px" });
+  document.querySelectorAll(".top, .end .go").forEach(function (b) { watch.observe(b); });
+})();
+<!--app-->
+// The page's own buttons press the app's (hidden) Start signing button.
+document.querySelectorAll("[data-start]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    try {
+      parent.document.querySelector(".st-key-start_signing button").click();
+      b.textContent = "Opening…"; b.setAttribute("aria-busy", "true");
+    } catch (err) { b.textContent = "Please reload this page"; }
   });
-}, () => { stateLab.textContent = "Couldn’t load him"; })).catch(() => { stateLab.textContent = "Couldn’t load him"; });
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => ready && paintColours());
-new MutationObserver(() => ready && paintColours()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-
-const camLocal = V(), headW = V(), mid = V();
-let visibleA = true, visibleP = true;
-new IntersectionObserver(es => es.forEach(e => { if (e.target === stageBox) visibleA = e.isIntersecting; else visibleP = e.isIntersecting; }))
-  .observe(stageBox);
-new IntersectionObserver(es => es.forEach(e => { visibleP = e.isIntersecting; })).observe(pointsBox);
-let last = performance.now();
-function frame(now) {
-  requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (!ready) return;
-  if (person.idle && !STILL) person.yaw = Math.sin(now / 5200) * 0.18;
-  if (dots.idle && !STILL) dots.yaw += dt * 0.35;
-  // the person
-  turn.rotation.y = person.yaw;
-  worldPos("head", headW);
-  A.cam.position.set(-0.06, 1.52, 2.3); A.cam.lookAt(-0.06, 1.50, 0);   // hips up, like a presenter
-  turn.updateMatrixWorld(true);
-  camLocal.copy(A.cam.position); turn.worldToLocal(camLocal);
-  pose(now, camLocal);
-  if (visibleA) A.r.render(A.scene, A.cam);
-  // the points, from the same pose
-  if (visibleP && face.length) {
-    updateCloud();
-    // in the person's own frame (his turning is undone), centred on the chest
-    turn.worldToLocal(worldPos("spine03", mid));
-    cloud.matrix.makeTranslation(-mid.x, -mid.y, -mid.z).multiply(invTurn.copy(turn.matrixWorld).invert());
-    const rr = 2.6;
-    Pv.cam.position.set(Math.sin(dots.yaw) * rr, 0.32, Math.cos(dots.yaw) * rr); Pv.cam.lookAt(0, 0.14, 0);
-    Pv.r.render(Pv.scene, Pv.cam);
-  }
-}
-requestAnimationFrame(frame);
+});
+<!--/app-->
 </script>
+{{script}}
+</body>
+</html>

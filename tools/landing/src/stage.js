@@ -57,6 +57,8 @@ export class Stage {
     addEventListener("scroll", () => { this.dirty = 2; }, { passive: true });
     addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") Object.assign(this.pointer, { x: e.clientX, y: e.clientY, on: 1 }); }, { passive: true });
     document.documentElement.addEventListener("pointerleave", () => { this.pointer.on = 0; });
+    // The page can grow after the first look (fonts, pictures): then everything is placed again.
+    let due; new ResizeObserver(() => { cancelAnimationFrame(due); due = requestAnimationFrame(() => this.resize()); }).observe(document.body);
     this.resize();
   }
   resize() {
