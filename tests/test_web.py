@@ -325,3 +325,102 @@ def test_warm_up_loads_speech_too(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(stt.SpeechToText, "transcribe", lambda self, audio: heard.set() or "")
     Engine(load_config()).warm_up()
     assert heard.wait(10)
+
+
+# ── the access code and share links ──────────────────────────────────────────
+def _cfg(root: Path) -> Any:
+    return SimpleNamespace(
+        ai=SimpleNamespace(secrets_file=".streamlit/secrets.toml"),
+        resolve=lambda p: root / p,
+    )
+
+
+def test_access_code_is_kept_between_runs(tmp_path: Path) -> None:
+    pytest.importorskip("starlette")
+    from sign_bridge.web.server import access_token
+
+    first = access_token(_cfg(tmp_path))
+    assert len(first) >= 16
+    assert (tmp_path / ".streamlit" / "web_access_code").read_text(encoding="utf-8") == first
+    assert access_token(_cfg(tmp_path)) == first
+
+
+def test_a_short_saved_code_is_replaced(tmp_path: Path) -> None:
+    pytest.importorskip("starlette")
+    from sign_bridge.web.server import access_token
+
+    (tmp_path / ".streamlit").mkdir()
+    (tmp_path / ".streamlit" / "web_access_code").write_text("short\n", encoding="utf-8")
+    code = access_token(_cfg(tmp_path))
+    assert code != "short" and len(code) >= 16
+
+
+def test_share_links_fall_back_to_wifi_then_to_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
+    pytest.importorskip("starlette")
+    from sign_bridge.web import server as server_module
+
+    monkeypatch.setattr(server_module, "lan_address", lambda: "192.168.1.9")
+    share = server_module.Share("code-1234567890abcdef", 8765)
+    links = share.links()
+    assert links["lan"] == "http://192.168.1.9:8765"
+    assert links["phone"] == "http://192.168.1.9:8765/?k=code-1234567890abcdef"
+    assert links["secure"] is False
+
+    monkeypatch.setattr(server_module, "lan_address", lambda: None)
+    offline = server_module.Share("code-1234567890abcdef", 8765)
+    assert offline.links()["phone"] is None and offline.links()["lan"] is None
+
+
+# ── small engine helpers ─────────────────────────────────────────────────────
+def test_wav_is_mixed_to_mono_and_resampled(tmp_path: Path) -> None:
+    sf = pytest.importorskip("soundfile")
+    pytest.importorskip("scipy")
+    import io
+
+    from sign_bridge.web.engine import wav_to_mono
+
+    stereo = np.zeros((8000, 2), dtype=np.float32)
+    stereo[:, 0] = 0.5
+    buf = io.BytesIO()
+    sf.write(buf, stereo, 8000, format="WAV", subtype="FLOAT")
+    mono = wav_to_mono(buf.getvalue())
+    assert mono.dtype == np.float32 and mono.ndim == 1
+    assert len(mono) == 16000  # one second at 16 kHz
+    assert float(np.median(mono)) == pytest.approx(0.25, abs=1e-3)
+
+
+def test_sign_labels_are_shown_with_spaces() -> None:
+    from sign_bridge.web.engine import display
+
+    assert display("THANK_YOU") == "THANK YOU"
+
+
+def test_a_shared_model_counts_its_members_and_locks_each_call() -> None:
+    import threading
+
+    from sign_bridge.web.engine import LoadedModel, _LockedModel
+
+    class Lock:
+        def __init__(self) -> None:
+            self.held = 0
+            self._lock = threading.Lock()
+
+        def __enter__(self) -> None:
+            self.held += 1
+            self._lock.acquire()
+
+        def __exit__(self, *args: object) -> None:
+            self._lock.release()
+
+    class Model:
+        input_shape = (None, 30, 10)
+
+        def predict_on_batch(self, x: Any) -> Any:
+            return x * 2
+
+    lock = Lock()
+    shared = _LockedModel(Model(), lock)  # type: ignore[arg-type]
+    assert shared.input_shape == (None, 30, 10) and len(shared) == 1
+    assert shared.predict_on_batch(3) == 6 and lock.held == 1
+    assert LoadedModel([Model(), Model()], [], None, {}).count == 2
+    assert LoadedModel(Model(), [], None, {}).count == 1
