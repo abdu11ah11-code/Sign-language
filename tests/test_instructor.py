@@ -263,3 +263,41 @@ def test_sign_review_refuses_bad_requests(
         records_module.main(argv)
     assert exc.value.code == 2
     assert not (folder / "reviews.json").exists()
+
+
+# ── what the viewer is told ──────────────────────────────────────────────────
+def test_library_counts_every_status_including_empty_ones(folder: Path) -> None:
+    counts = InstructorLibrary.load("asl", folder).counts()
+    assert set(counts) == set(Status)
+    assert counts[Status.TECHNICALLY_VALIDATED] == 1
+    assert counts[Status.REQUIRES_CORRECTION] == 1
+    assert counts[Status.UNVERIFIED] == 1
+    assert counts[Status.LINGUISTICALLY_VERIFIED] == 0
+
+
+@pytest.mark.parametrize(
+    ("kw", "expected"),
+    [
+        ({"hands": 1}, "ASL, recording BOOK, one hand"),
+        ({"variant": ""}, "ASL, both hands"),
+        ({"variant": "", "hands": 0}, "ASL"),
+    ],
+)
+def test_about_leaves_out_what_is_not_known(kw: dict[str, Any], expected: str) -> None:
+    assert lib_module.about(_record(**kw)) == expected
+
+
+def test_summary_lists_advisory_checks_as_passed_count_only() -> None:
+    out = lib_module.summary(_record(checks=(GOOD, NOTE)))
+    assert out["checked"] == 2 and out["passed"] == 1
+    assert out["limits"] == ["One signer."]  # an advisory note is not a failure
+    assert out["label"] == "Technically validated"
+
+
+def test_every_status_has_words() -> None:
+    assert [s.label for s in Status] == [
+        "Unverified",
+        "Requires correction",
+        "Technically validated",
+        "Linguistically verified",
+    ]
