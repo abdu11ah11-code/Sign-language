@@ -52,6 +52,7 @@ Changelog = "https://github.com/abdu11ah11-code/sign-language/blob/main/CHANGELO
 dev = [
     "pytest>=8.0",
     "pytest-cov>=4.1",
+    "httpx>=0.24",                  # Starlette's TestClient needs it; without it the web app tests skip
     "mypy>=1.8",
     "ruff>=0.3",
     "types-PyYAML",

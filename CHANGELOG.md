@@ -8,7 +8,7 @@
 ## Unreleased — repository housekeeping
 
 - Added the MIT `LICENSE` file (already declared in `pyproject.toml`) and linked it from the README.
-- GitHub Actions CI runs `ruff check` and the 384-test `pytest` suite on every push and pull request.
+- GitHub Actions CI runs `ruff check` and the 414-test `pytest` suite on every push and pull request.
 - Added `.editorconfig`; `.gitignore` now also covers coverage output and the phone server's access code.
 - CONTRIBUTING's test count is up to date.
 - Added docstrings to every subpackage, every config section and several small public helpers.
@@ -28,6 +28,9 @@
 - The phone link asks Cloudflare again when a request for an address times out.
 - New tests for the fallback logger, speech-to-text, microphone capture, the frame overlay and the evaluator.
 - New tests for the model spec registry, the readout HTML fragments, the threaded camera, the theme CSS and the collector banner.
+- New tests for the `sign-review` command, the instructor library's counts and summaries, the tunnel, the
+  web access code and share links, the ASL Citizen check's model lookup, and the LSTM and transformer builders.
+- The `dev` extras install `httpx`, so the web app tests run in CI instead of being skipped.
 - Streamlit's hint for developers ("Help agents write better apps") no longer covers the opening
   page and the Start button on PCs that have a coding agent installed.
 
