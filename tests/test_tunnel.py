@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import pytest
 
 from sign_bridge.web import tunnel
@@ -79,3 +81,75 @@ def test_start_gives_up_with_a_reason(monkeypatch: pytest.MonkeyPatch) -> None:
     assert t.start(wait=5) is None
     assert t.error is not None and "no link" in t.error
     assert _Cloudflared.runs == []
+
+
+def test_start_reports_a_program_that_will_not_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(*args: object, **kwargs: object) -> None:
+        raise PermissionError("access denied")
+
+    monkeypatch.setattr(tunnel, "find_cloudflared", lambda: "cloudflared")
+    monkeypatch.setattr(tunnel.subprocess, "Popen", refuse)
+    t = tunnel.Tunnel(8501)
+    assert t.start(wait=0) is None
+    assert t.error is not None and "Could not start cloudflared" in t.error
+
+
+def test_stop_ends_only_a_running_tunnel() -> None:
+    class Proc:
+        def __init__(self, code: int | None) -> None:
+            self.code = code
+            self.ended = 0
+
+        def poll(self) -> int | None:
+            return self.code
+
+        def terminate(self) -> None:
+            self.ended += 1
+
+    t = tunnel.Tunnel(8501)
+    t.stop()  # nothing started yet: nothing to end
+    running, finished = Proc(None), Proc(0)
+    t._proc = running
+    t.stop()
+    t._proc = finished
+    t.stop()
+    assert (running.ended, finished.ended) == (1, 0)
+    assert t._stopped
+
+
+def test_find_cloudflared_looks_in_program_files_on_windows(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class Place:
+        def __init__(self, path: str) -> None:
+            self.path = path
+
+        def is_file(self) -> bool:
+            return "x86" not in self.path  # only the 64-bit folder has it
+
+    # Swap the module's own names only: faking os.name for everyone breaks pathlib on Linux.
+    monkeypatch.setattr(tunnel.shutil, "which", lambda name: None)
+    monkeypatch.setattr(tunnel, "os", SimpleNamespace(name="nt"))
+    monkeypatch.setattr(tunnel, "Path", Place)
+    assert tunnel.find_cloudflared() == tunnel._WINDOWS_PLACES[1]
+
+
+def test_lan_address_ignores_loopback(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Loopback:
+        def __init__(self, *args: object) -> None:
+            pass
+
+        def __enter__(self) -> Loopback:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            pass
+
+        def connect(self, address: object) -> None:
+            pass
+
+        def getsockname(self) -> tuple[str, int]:
+            return ("127.0.1.1", 5000)
+
+    monkeypatch.setattr(tunnel.socket, "socket", Loopback)
+    assert tunnel.lan_address() is None
