@@ -8,7 +8,7 @@
 ## Unreleased — repository housekeeping
 
 - Added the MIT `LICENSE` file (already declared in `pyproject.toml`) and linked it from the README.
-- GitHub Actions CI runs `ruff check` and the 384-test `pytest` suite on every push and pull request.
+- GitHub Actions CI runs `ruff check` and the 414-test `pytest` suite on every push and pull request.
 - Added `.editorconfig`; `.gitignore` now also covers coverage output and the phone server's access code.
 - CONTRIBUTING's test count is up to date.
 - Added docstrings to every subpackage, every config section and several small public helpers.
