@@ -107,3 +107,40 @@ def test_aliases_are_real_asl_citizen_glosses_by_shape() -> None:
     for sign, glosses in ac.ALIAS_CANDIDATES.items():
         assert sign == ac.normalize_gloss(sign)
         assert all(g == ac.normalize_gloss(g) for g in glosses)
+
+
+def test_model_meta_reads_metrics_before_spec(tmp_path: Path) -> None:
+    stem = tmp_path / "asl_model"
+    (tmp_path / "asl_model.spec.json").write_text(
+        json.dumps({"feature_mode": "holistic", "window_size": 32}), encoding="utf-8")
+    assert chk._model_meta(stem) == ("holistic", 32)
+    (tmp_path / "asl_model.metrics.json").write_text(
+        json.dumps({"feature_mode": "holistic_lips_clip", "window_size": 64}), encoding="utf-8")
+    assert chk._model_meta(stem) == ("holistic_lips_clip", 64)
+
+
+def test_model_meta_skips_a_file_that_does_not_say(tmp_path: Path) -> None:
+    stem = tmp_path / "asl_model"
+    (tmp_path / "asl_model.metrics.json").write_text(json.dumps({"top1": 0.5}), encoding="utf-8")
+    with pytest.raises(FileNotFoundError, match="feature_mode/window_size"):
+        chk._model_meta(stem)
+    (tmp_path / "asl_model.spec.json").write_text(
+        json.dumps({"feature_mode": "holistic", "window_size": 48}), encoding="utf-8")
+    assert chk._model_meta(stem) == ("holistic", 48)
+
+
+def test_model_stem_given_is_used_as_is(tmp_path: Path) -> None:
+    assert chk._model_stem(tmp_path / "mine", None) == tmp_path / "mine"
+
+
+def test_model_stem_follows_the_latest_pointer(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "config.yaml").write_text("paths:\n  models_dir: models\n", encoding="utf-8")
+    monkeypatch.setenv("SIGN_BRIDGE_CONFIG", str(tmp_path / "config.yaml"))  # the project root
+    models = tmp_path / "models"
+    models.mkdir()
+    with pytest.raises(FileNotFoundError, match="asl_latest.json"):
+        chk._model_stem(None, str(tmp_path / "config.yaml"))
+    (models / "asl_latest.json").write_text(json.dumps({"stem": "asl_v3"}), encoding="utf-8")
+    assert chk._model_stem(None, str(tmp_path / "config.yaml")) == models / "asl_v3"
