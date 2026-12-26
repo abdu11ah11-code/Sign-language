@@ -19,6 +19,7 @@ import numpy as np
 import pytest
 
 from sign_bridge.instructor import library as lib_module
+from sign_bridge.instructor import records as records_module
 from sign_bridge.instructor.library import InstructorLibrary
 from sign_bridge.instructor.phonology import coding, steps
 from sign_bridge.instructor.records import (
@@ -212,3 +213,53 @@ def test_the_app_keeps_one_viewer_open_and_sends_it_the_next_sign() -> None:
     page = (PAGE / "index.html").read_text(encoding="utf-8")
     assert "window.viewer.next({ signs })" in page and "SignInstructor.mount(" in page
     assert "next(" in BUNDLE.read_text(encoding="utf-8")
+
+
+# ── the sign-review command ──────────────────────────────────────────────────
+def test_sign_review_overview_counts_every_status(
+    folder: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(records_module, "FOLDER", folder)
+    assert records_module.main([]) == 0
+    out = capsys.readouterr().out
+    assert "Technically validated" in out and "Requires correction" in out
+    assert "Unverified" in out and "   3  signs" in out
+
+
+def test_sign_review_shows_one_signs_checks(
+    folder: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(records_module, "FOLDER", folder)
+    assert records_module.main(["owl"]) == 0  # the sign's name is not case-sensitive
+    out = capsys.readouterr().out
+    assert "OWL (ASL)" in out and "Requires correction" in out
+    assert "ok   Handshape" in out and "FAIL Palm direction" in out
+    assert "limit: One signer." in out
+
+
+def test_sign_review_writes_an_approval(
+    folder: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(records_module, "FOLDER", folder)
+    argv = ["BOOK", "--approve", "--reviewer", "A. Signer", "--qualification", "fluent"]
+    assert records_module.main(argv) == 0
+    assert "Linguistically verified" in capsys.readouterr().out
+    assert load_records("asl", folder)["BOOK"].review is not None
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["NOTHING"],  # no record
+        ["BOOK", "--approve", "--change", "wider"],  # both at once
+        ["BOOK", "--approve", "--qualification", "teacher"],  # nobody's name
+    ],
+)
+def test_sign_review_refuses_bad_requests(
+    folder: Path, monkeypatch: pytest.MonkeyPatch, argv: list[str]
+) -> None:
+    monkeypatch.setattr(records_module, "FOLDER", folder)
+    with pytest.raises(SystemExit) as exc:
+        records_module.main(argv)
+    assert exc.value.code == 2
+    assert not (folder / "reviews.json").exists()
