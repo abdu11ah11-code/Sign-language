@@ -110,3 +110,34 @@ def test_two_frame_motion_and_old_models() -> None:
     assert np.allclose(y[:, 1, 6:], x[:, 1] - x[:, 0])          # first frames repeat frame 0
     old = TemporalDelta.from_config({"name": "motion"})          # config saved before lags existed
     assert old.lags == (1,) and old(x).shape == (2, 6, 6)
+
+
+def test_english_endings_come_off_until_a_sign_is_found() -> None:
+    from sign_bridge.inference.text_to_motion import _unwrap
+
+    known = {"STUDY", "TRY", "GO", "STOP", "RUN", "HOPE", "BOSS", "DOG"}
+    assert _unwrap("studies", known) == "STUDY"
+    assert _unwrap("tried", known) == "TRY"
+    assert _unwrap("goes", known) == "GO"
+    assert _unwrap("stopped", known) == "STOP"  # doubled consonant before -ed
+    assert _unwrap("running", known) == "RUN"  # doubled consonant before -ing
+    assert _unwrap("hoping", known) == "HOPE"  # the dropped "e" comes back
+    assert _unwrap("bosses", known) == "BOSS"
+    assert _unwrap("class", known) is None  # a final "ss" is not a plural
+
+
+def test_word_order_can_be_left_as_typed() -> None:
+    known = {"DOG", "NOW", "WHERE"}
+    assert plan_motion("where is the dog now", known, use_grammar=False).glosses == [
+        "WHERE",
+        "DOG",
+        "NOW",
+    ]
+    assert plan_motion("where is the dog now", known).glosses == ["NOW", "DOG", "WHERE"]
+
+
+def test_each_clause_is_planned_on_its_own_and_phrases_need_whole_words() -> None:
+    known = {"HAVETO", "GO", "MOM", "STOP", "FRENCHFRIES"}
+    assert plan_motion("I must go. Mom, stop!", known).gloss_line == "(i) HAVETO GO MOM STOP"
+    assert plan_motion("fries", known).glosses == ["FRENCHFRIES"]
+    assert plan_motion("fryer", known).glosses == []
