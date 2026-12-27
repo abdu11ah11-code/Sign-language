@@ -49,6 +49,7 @@ HANDSHAPES = {
     "h": "H (index and middle together)",
     "i": "I (little finger)",
     "l": "L",
+    "n": "N",
     "o": "O",
     "p": "P",
     "v": "V",
