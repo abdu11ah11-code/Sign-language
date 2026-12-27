@@ -33,6 +33,10 @@
 - The `dev` extras install `httpx`, so the web app tests run in CI instead of being skipped.
 - Streamlit's hint for developers ("Help agents write better apps") no longer covers the opening
   page and the Start button on PCs that have a coding agent installed.
+- The instructor's steps name the N handshape (as in HEN) instead of printing the raw code `n`.
+- New tests for the instructor's step text and review wording, planning words for the 3D person,
+  the Speech to Sign caption line, finding `config.yaml`, the importer's helpers and the trainer's
+  augmentation switch.
 
 ## 0.19.1 — the camera is let go, and Speak says every reading
 
