@@ -27,3 +27,19 @@ def test_check_dataset_rejects_too_few_clips() -> None:
     ds = Dataset(x=np.zeros((4, 30, 162)), y=np.array([0, 0, 0, 1]), labels=["A", "B"])
     with pytest.raises(SystemExit, match="B"):
         _check_dataset(ds)
+
+
+def test_augment_follows_the_training_switch() -> None:
+    from sign_bridge.config import AppConfig, AugmentationSection, TrainingSection
+    from sign_bridge.models.trainer import _augment
+
+    rng = np.random.default_rng(0)
+    x = rng.normal(size=(4, 30, 162)).astype(np.float32)
+    y = np.array([0, 1, 0, 1])
+    off = AppConfig(training=TrainingSection(augment=False))
+    x_off, y_off = _augment(x, y, off)
+    assert x_off is x and y_off is y
+    on = AppConfig(augmentation=AugmentationSection(copies_per_sample=2))
+    x_on, y_on = _augment(x, y, on)
+    assert x_on.shape == (12, 30, 162) and len(y_on) == 12
+    assert np.array_equal(x_on[:4], x) and y_on.tolist()[:4] == y.tolist()

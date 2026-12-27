@@ -51,3 +51,39 @@ def test_static_clip_is_a_held_hand_shape() -> None:
     assert np.all(clip[:, :63] == 0) and np.all(clip[:, 126:] == 0)
     shapes = np.stack([hand_shape_frame(f)[RIGHT_HAND_SLICE] for f in clip])
     assert np.max(np.std(shapes, axis=0)) < 0.05  # small tremor only
+
+
+def test_spread_picks_evenly_and_keeps_short_lists() -> None:
+    from sign_bridge.data.importer import _spread
+
+    items = [Path(f"{i}.jpg") for i in range(10)]
+    assert _spread(items, None) == items
+    assert _spread(items[:3], 5) == items[:3]
+    picked = _spread(items, 4)
+    assert picked[0] == items[0] and picked[-1] == items[-1] and len(picked) == 4
+    assert picked == sorted(picked, key=lambda p: int(p.stem))
+
+
+def test_flat_features_are_rescaled_like_points() -> None:
+    from sign_bridge.data.importer import _features_to_frame_units
+
+    feats = np.arange(6, dtype=np.float32)  # two points: (0, 1, 2) and (3, 4, 5)
+    out = _features_to_frame_units(feats, 1080, 1920, 4 / 3)
+    factor = (1080 / 1920) / (4 / 3)
+    assert out.shape == (6,)
+    assert np.allclose(out, [0, 1, 2 * factor, 3 * factor, 4, 5 * factor])
+
+
+def test_read_image_shrinks_photos_and_skips_broken_files(tmp_path: Path) -> None:
+    from PIL import Image
+
+    from sign_bridge.data.importer import read_image
+
+    big = tmp_path / "big.png"
+    Image.new("RGB", (400, 200), (10, 20, 30)).save(big)
+    rgb = read_image(big, max_side=100)
+    assert rgb is not None and rgb.shape == (50, 100, 3)
+    assert tuple(rgb[0, 0]) == (10, 20, 30)
+    broken = tmp_path / "broken.jpg"
+    broken.write_bytes(b"not an image")
+    assert read_image(broken) is None
