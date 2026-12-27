@@ -50,3 +50,31 @@ def test_env_variable_points_at_config_and_resolves_paths(
         assert cfg.resolve(cfg.paths.models_dir) == (tmp_path / "trained").resolve()
     finally:
         load_config.cache_clear()
+
+
+def test_config_is_found_in_a_parent_folder(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from sign_bridge.config import _find_config_path
+
+    cfg_path = _write(tmp_path, "")
+    nested = tmp_path / "notebooks" / "deep"
+    nested.mkdir(parents=True)
+    monkeypatch.delenv("SIGN_BRIDGE_CONFIG", raising=False)
+    monkeypatch.chdir(nested)
+    assert _find_config_path() == cfg_path.resolve()
+    assert AppConfig().resolve(Path("models")) == (tmp_path / "models").resolve()
+
+
+def test_env_variable_wins_over_the_upward_search(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from sign_bridge.config import _find_config_path
+
+    _write(tmp_path, "")
+    other = tmp_path / "elsewhere"
+    other.mkdir()
+    chosen = _write(other, "")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("SIGN_BRIDGE_CONFIG", str(chosen))
+    assert _find_config_path() == chosen.resolve()
