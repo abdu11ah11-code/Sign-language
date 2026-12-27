@@ -69,3 +69,26 @@ def test_render_with_captions_needs_no_imagemagick(library: VideoLibrary, tmp_pa
     pipeline = TextToSignPipeline(library)
     out = pipeline.render(pipeline.plan("Hello Ali"), tmp_path / "out.mp4", add_captions=True)
     assert out.is_file() and out.stat().st_size > 0
+
+
+def test_caption_track_collapses_fingerspelled_words() -> None:
+    from pathlib import Path
+
+    from sign_bridge.inference.text_to_sign import SignClip, SignSequence
+    from sign_bridge.ui.components.sign_player import _caption_track
+
+    clip = Path("x.mp4")
+    seq = SignSequence(
+        clips=[
+            SignClip("HELLO", clip),
+            SignClip("ALI · A", clip, is_fallback=True),
+            SignClip("ALI · L", clip, is_fallback=True),
+            SignClip("ALI · I", clip, is_fallback=True),
+            SignClip(".", None, is_pause=True),
+            SignClip("BO · B", clip, is_fallback=True),
+            SignClip("BO · O", clip, is_fallback=True),
+            SignClip("GO", clip),
+        ]
+    )
+    assert _caption_track(seq) == "HELLO · ALI (A-L-I) · BO (B-O) · GO"
+    assert _caption_track(SignSequence()) == ""
