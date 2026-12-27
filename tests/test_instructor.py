@@ -301,3 +301,21 @@ def test_every_status_has_words() -> None:
         "Technically validated",
         "Linguistically verified",
     ]
+
+
+def test_review_wording_and_status_precedence() -> None:
+    from sign_bridge.instructor.records import Review
+
+    sent_back = Review(
+        "BOOK", "asl", "aa", "A. Signer", "teacher", False, "wider", "2026-12-01T10:00"
+    )
+    record = _record(animation="", review=sent_back)
+    assert record.status is Status.REQUIRES_CORRECTION  # a rejection outranks a missing animation
+    assert (
+        record.reviewer_status
+        == "Change requested by A. Signer (Sign language teacher), 2026-12-01"
+    )
+    stranger = replace(sent_back, qualification="developer", approved=True)
+    assert _record(review=stranger).status is Status.TECHNICALLY_VALIDATED
+    assert _record(animation="").reviewer_status == "Nothing to review yet"
+    assert _record().reviewer_status == "Waiting for a fluent signer"
