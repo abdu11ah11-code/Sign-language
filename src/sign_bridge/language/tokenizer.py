@@ -95,10 +95,8 @@ class Tokenizer:
 
     def _match_phrase(self, words: list[str], start: int) -> tuple[str, int] | None:
         """Try the longest multi-word lexicon phrase starting at ``start``."""
-        upper = max_span = None
         for span in range(min(_MAX_PHRASE_WORDS, len(words) - start), 1, -1):
             chunk = " ".join(words[start : start + span]).upper()
             if chunk in self._known:
-                upper, max_span = chunk, span
-                break
-        return (upper, max_span) if upper is not None and max_span is not None else None
+                return chunk, span
+        return None
