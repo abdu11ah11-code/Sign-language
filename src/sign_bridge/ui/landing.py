@@ -25,7 +25,7 @@ TEMPLATE = Path(__file__).with_name("landing.html")
 BUNDLE = Path(__file__).with_name("landing.min.js")
 ASSETS = Path(__file__).with_name("static") / "landing"
 ASSETS_URL = "/app/static/landing/"
-REPO_URL = "https://github.com/abdu11ah11-code/Sign-language"
+REPO_URL = "https://github.com/thecipher-dev/Sign-language"
 
 Mode = Literal["web", "app"]
 

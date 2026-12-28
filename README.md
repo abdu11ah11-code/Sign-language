@@ -6,9 +6,9 @@ typed or spoken language back into sign (text/voice → sign-video sequence).
 It supports both **American Sign Language (ASL)** and the severely
 under-resourced **Pakistan Sign Language (PSL)** in a single tool.
 
-[![CI](https://github.com/abdu11ah11-code/Sign-language/actions/workflows/ci.yml/badge.svg)](https://github.com/abdu11ah11-code/Sign-language/actions/workflows/ci.yml)
+[![CI](https://github.com/thecipher-dev/Sign-language/actions/workflows/ci.yml/badge.svg)](https://github.com/thecipher-dev/Sign-language/actions/workflows/ci.yml)
 
-**Project page:** https://abdu11ah11-code.github.io/Sign-language/
+**Project page:** https://thecipher-dev.github.io/Sign-language/
 
 > **Status: research prototype.** SignBridge is not a certified interpreter
 > or a medical device. See [Ethics & responsible use](#ethics--responsible-use).
@@ -368,7 +368,7 @@ The app opens on the landing page; press **Start signing** to go in, and **Home 
 sidebar to come back. The sidebar starts closed: press **Settings** at the top left to open it.
 
 The hands on the page are drawn in 3D and spell signBRIDGE in the ASL alphabet, or the name you
-type. The same page is live at **https://abdu11ah11-code.github.io/Sign-language/**, published
+type. The same page is live at **https://thecipher-dev.github.io/Sign-language/**, published
 from `docs/` (GitHub: Settings → Pages → Source: `main`, folder `/docs`).
 
 To change words or colours, edit `src/sign_bridge/ui/landing.html` and rebuild the public copy with

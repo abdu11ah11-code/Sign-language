@@ -7,6 +7,8 @@
 
 ## Unreleased — repository housekeeping
 
+- Links point to the new address of the GitHub account, `thecipher-dev`. The project page is now
+  https://thecipher-dev.github.io/Sign-language/.
 - **New licence.** SignBridge is now Copyright © 2026 Muhammad Abdullah, all rights reserved: it may be
   looked at, downloaded and tried out, but not claimed, handed in or published as someone else's work.
   Versions before 28 December 2026 stay under the MIT License.
