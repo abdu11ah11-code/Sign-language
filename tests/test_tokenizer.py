@@ -52,3 +52,19 @@ def test_grammar_moves_time_to_front() -> None:
 
 def test_grammar_moves_wh_to_end() -> None:
     assert adapt_to_gloss(["you", "what", "want"]) == ["you", "want", "what"]
+
+
+def test_quoted_known_word_is_still_a_sign() -> None:
+    tokens = Tokenizer(known_signs()).tokenize("'water'")
+    assert [(t.kind, t.gloss) for t in tokens] == [(TokenKind.SIGN, "WATER")]
+
+
+def test_lone_apostrophe_makes_no_token() -> None:
+    tokens = Tokenizer(known_signs()).tokenize("' .")
+    assert [t.kind for t in tokens] == [TokenKind.PUNCT]
+
+
+def test_contraction_keeps_its_apostrophe() -> None:
+    tokens = Tokenizer(set()).tokenize("don't")
+    assert tokens[0].text == "DON'T"
+    assert tokens[0].letters == ("D", "O", "N", "T")

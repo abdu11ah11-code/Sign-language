@@ -39,7 +39,9 @@ class SignToken:
     letters: tuple[str, ...] = ()
 
 
-_WORD_RE = re.compile(r"[A-Za-z']+|[.?!,]")
+# Apostrophes only count inside a word ("don't"), so quote marks around a
+# word ('hello') do not hide a known sign or become a letterless token.
+_WORD_RE = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)*|[.?!,]")
 _MAX_PHRASE_WORDS = 3  # longest multi-word phrase to test against the lexicon
 
 
