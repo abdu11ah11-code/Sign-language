@@ -424,3 +424,12 @@ def test_a_shared_model_counts_its_members_and_locks_each_call() -> None:
     assert shared.predict_on_batch(3) == 6 and lock.held == 1
     assert LoadedModel([Model(), Model()], [], None, {}).count == 2
     assert LoadedModel(Model(), [], None, {}).count == 1
+
+
+def test_finish_with_nothing_buffered_sends_no_old_tokens() -> None:
+    pipeline = _Pipeline()
+    pipeline.builder.last_tokens = ["DOG"]  # left over from the last sentence
+    pipeline.force_end_sentence = lambda: None  # type: ignore[method-assign]
+    msg = RecognizerSession(pipeline, "asl").finish()
+    assert msg["sentence"] == ""
+    assert msg["tokens"] == []
