@@ -170,3 +170,4 @@ class WordBuilder:
         self._state = BuilderState()
         self._cooldown = 0
         self._last_committed = None
+        self.last_tokens = []

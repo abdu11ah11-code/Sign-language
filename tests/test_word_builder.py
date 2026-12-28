@@ -96,3 +96,12 @@ def test_hands_lost_allows_same_sign_again() -> None:
     assert wb.commit_sign("HELLO") is False
     wb.hands_lost()
     assert wb.commit_sign("HELLO") is True
+
+
+def test_reset_forgets_last_sentence_tokens() -> None:
+    wb = WordBuilder(cooldown_frames=0)
+    wb.commit_sign("HELLO")
+    wb.end_sentence()
+    wb.reset()
+    assert wb.last_tokens == []
+    assert wb.transcript == ""
