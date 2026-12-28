@@ -60,3 +60,48 @@ def test_same_sign_not_double_counted() -> None:
 def test_empty_sentence_returns_none() -> None:
     wb = WordBuilder(cooldown_frames=0)
     assert wb.end_sentence() is None
+
+
+def test_idle_classes_are_ignored() -> None:
+    wb = WordBuilder(cooldown_frames=0)
+    assert wb.commit_sign("nothing") is False
+    assert wb.commit_sign(" BLANK ") is False
+    assert wb.pending_sentence == ""
+
+
+def test_delete_with_empty_word_removes_last_token() -> None:
+    wb = WordBuilder(cooldown_frames=0)
+    wb.commit_sign("HELLO")
+    wb.commit_sign("DEL")
+    assert wb.pending_sentence == ""
+
+
+def test_letter_map_spells_custom_alphabet() -> None:
+    wb = WordBuilder(cooldown_frames=0, letter_map={"alif": "ا", "bay": "ب"})
+    wb.commit_sign("ALIF")
+    wb.commit_sign("BAY")
+    assert wb.current_word == "اب"
+
+
+def test_allow_repeat_keeps_both_signs_despite_cooldown() -> None:
+    wb = WordBuilder(cooldown_frames=10)
+    assert wb.commit_sign("YES", allow_repeat=True)
+    assert wb.commit_sign("YES", allow_repeat=True)
+    assert wb.pending_sentence == "Yes Yes"
+
+
+def test_hands_lost_allows_same_sign_again() -> None:
+    wb = WordBuilder(cooldown_frames=0)
+    wb.commit_sign("HELLO")
+    assert wb.commit_sign("HELLO") is False
+    wb.hands_lost()
+    assert wb.commit_sign("HELLO") is True
+
+
+def test_reset_forgets_last_sentence_tokens() -> None:
+    wb = WordBuilder(cooldown_frames=0)
+    wb.commit_sign("HELLO")
+    wb.end_sentence()
+    wb.reset()
+    assert wb.last_tokens == []
+    assert wb.transcript == ""

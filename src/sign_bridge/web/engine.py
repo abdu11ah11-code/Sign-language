@@ -376,7 +376,9 @@ class RecognizerSession:
         b = self.pipeline.builder
         sentence = self.pipeline.force_end_sentence()
         return {"type": "state", "event": "sentence", "sentence": sentence or "",
-                "tokens": list(getattr(b, "last_tokens", []) or []),
+                # Nothing was buffered: the builder's tokens are the previous
+                # sentence's, so do not send them again with an empty one.
+                "tokens": list(getattr(b, "last_tokens", []) or []) if sentence else [],
                 "word": b.current_word, "pending": b.pending_sentence}
 
     def reset(self) -> None:
