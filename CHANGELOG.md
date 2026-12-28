@@ -7,7 +7,13 @@
 
 ## Unreleased — repository housekeeping
 
-- Added the MIT `LICENSE` file (already declared in `pyproject.toml`) and linked it from the README.
+- **New licence.** SignBridge is now Copyright © 2026 Muhammad Abdullah, all rights reserved: it may be
+  looked at, downloaded and tried out, but not claimed, handed in or published as someone else's work.
+  Versions before 28 December 2026 stay under the MIT License.
+- `THIRD_PARTY_NOTICES.md` lists the parts made by others, which keep their own licences, and
+  MediaPipe's licence text now lies next to its files.
+- Added the MIT `LICENSE` file (already declared in `pyproject.toml`) and linked it from the README
+  (replaced since, see above).
 - GitHub Actions CI runs `ruff check` and the 439-test `pytest` suite on every push and pull request.
 - Added `.editorconfig`; `.gitignore` now also covers coverage output and the phone server's access code.
 - CONTRIBUTING's test count is up to date.

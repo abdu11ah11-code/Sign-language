@@ -1,21 +1,94 @@
-MIT License
+SignBridge Licence, version 1.0
 
-Copyright (c) 2026 SignBridge contributors
+Copyright (c) 2026 Muhammad Abdullah. All rights reserved.
+https://github.com/abdu11ah11-code/Sign-language
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+In this licence, "SignBridge" means everything in this repository: the source
+code, designs, pages, texts, 3D work, build scripts and documentation. It does
+not include the third-party parts listed in THIRD_PARTY_NOTICES.md (section 5).
+"The copyright holder" is Muhammad Abdullah.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Looking at SignBridge and downloading it is welcome. Presenting it as your own
+work is not allowed.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+
+1. What you may do
+
+You may, free of charge:
+
+  a. read SignBridge and download copies of it;
+  b. run it for private study, for teaching, for marking or reviewing it, or to
+     try it out, as long as no money is made with it;
+  c. show or quote short parts of it when you write or talk about it, if you
+     name the source: "SignBridge by Muhammad Abdullah" and the address above;
+  d. view and fork it on GitHub, as GitHub's Terms of Service allow for every
+     public repository.
+
+Every copy and every fork must keep this file, the copyright line and
+THIRD_PARTY_NOTICES.md unchanged.
+
+
+2. What you may not do
+
+Without written permission from the copyright holder, given beforehand, you may
+not:
+
+  a. claim or suggest that you made SignBridge, or any part of it that you did
+     not write yourself;
+  b. remove, hide or change the copyright holder's name, this licence or any
+     other notice about where SignBridge comes from;
+  c. hand in SignBridge as your own coursework, project, thesis, competition
+     entry, job sample or publication;
+  d. publish, pass on, sell, rent or host SignBridge, except for a fork on
+     GitHub under section 1 d;
+  e. build another project, product or service out of it.
+
+This holds for the whole of SignBridge and for any substantial part of it, and
+also when it has been changed, renamed, translated or rewritten from the
+original.
+
+
+3. Suggested changes
+
+You may change a copy in order to suggest the change to this repository. What
+you wrote yourself stays yours, and by suggesting it you allow the copyright
+holder to use, change, publish and license it as part of SignBridge. Suggesting
+a change gives you no ownership of the rest of SignBridge.
+
+
+4. Permission for anything else
+
+All rights not given here are reserved. To ask for permission, contact the
+copyright holder through https://github.com/abdu11ah11-code. Permission counts
+only if it is in writing.
+
+
+5. Third-party parts
+
+Some parts were made by others and stay under their own licences. They are
+listed in THIRD_PARTY_NOTICES.md. The copyright holder claims no ownership of
+them, and nothing here limits what their licences allow.
+
+
+6. Earlier versions
+
+This licence covers this version of SignBridge and every later one. Versions
+published before 28 December 2026 came with the MIT License, and copies of those
+versions stay under it. The MIT License also requires its copyright and
+permission notice to stay in every copy, and it does not make anyone who copies
+the software its author.
+
+
+7. If these terms are broken
+
+The permissions in section 1 end at once for anyone who breaks these terms. The
+copyright holder may then use every remedy the law gives, including asking a
+website to take the copy down. Rights that the law gives you and that cannot be
+limited by a licence are not affected.
+
+
+8. No warranty
+
+SignBridge is a research prototype. It is provided "as is", without warranty of
+any kind, express or implied. As far as the law allows, the copyright holder is
+not liable for any claim or damage that comes from using it.

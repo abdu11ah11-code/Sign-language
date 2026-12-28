@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77", "wheel"]   # >=77 for the SPDX `license = "MIT"` string
+requires = ["setuptools>=77", "wheel"]   # >=77 for the SPDX `license` string
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,8 +8,9 @@ version = "0.19.1"
 description = "Bidirectional ASL + PSL sign language translator: sign-to-speech and speech-to-sign."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"   # TensorFlow 2.16 ships no 3.13 wheels
-license = "MIT"
-authors = [{ name = "SignBridge contributors" }]
+license = "LicenseRef-SignBridge-1.0"   # all rights reserved, see LICENSE
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Muhammad Abdullah" }]
 keywords = ["sign-language", "ASL", "PSL", "accessibility", "mediapipe", "lstm"]
 classifiers = [
     "Programming Language :: Python :: 3",

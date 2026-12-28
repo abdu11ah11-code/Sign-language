@@ -22,7 +22,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 #: Tracked files the hosted app needs.
-SHIPPED = ("src", "assets/vendor/holistic", "config.yaml", "LICENSE")
+SHIPPED = ("src", "assets/vendor/holistic", "config.yaml", "LICENSE",
+           "THIRD_PARTY_NOTICES.md")
 
 
 def bundle_files(assets: Path) -> list[Path]:

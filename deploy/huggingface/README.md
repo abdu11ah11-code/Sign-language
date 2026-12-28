@@ -8,7 +8,9 @@ sdk_version: 6.34.0
 python_version: 3.12.12
 app_file: app.py
 pinned: false
-license: mit
+license: other
+license_name: signbridge-licence
+license_link: LICENSE
 short_description: Sign language to speech, and speech to sign
 ---
 

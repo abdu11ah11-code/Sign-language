@@ -13,6 +13,10 @@ under-resourced **Pakistan Sign Language (PSL)** in a single tool.
 > **Status: research prototype.** SignBridge is not a certified interpreter
 > or a medical device. See [Ethics & responsible use](#ethics--responsible-use).
 
+**Copyright © 2026 Muhammad Abdullah. All rights reserved.** You may look at SignBridge, download it
+and try it out. You may not present it as your own work or remove the author's name. See
+[License](#license).
+
 ---
 
 ## Contents
@@ -555,5 +559,15 @@ performed.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Note that sign-video assets you record and any third-party datasets you
-add carry their own licenses and community norms — respect them.
+Copyright © 2026 Muhammad Abdullah. All rights reserved. The full terms are in [LICENSE](LICENSE).
+
+- **You may** read and download SignBridge, run it for study, teaching, marking or to try it out, and
+  quote short parts of it with the credit "SignBridge by Muhammad Abdullah" and a link.
+- **You may not**, without written permission, claim it as your own work, remove the author's name,
+  hand it in as your coursework, project or publication, pass it on, sell it, or build another
+  project out of it.
+
+Versions published before 28 December 2026 came with the MIT License, and copies of them stay under it.
+
+Parts made by others keep their own licences: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Sign videos you record and datasets you add carry their own licences and community norms too.

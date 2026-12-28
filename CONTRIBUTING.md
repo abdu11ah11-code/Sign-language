@@ -74,6 +74,12 @@ That's it — the new sign is recognized (Sign→Speech) and playable
   (preprocessing, smoothing, tokenization) over I/O.
 - Run `ruff` and `mypy` before opening a PR.
 
+## Licence of your changes
+
+SignBridge is Copyright © 2026 Muhammad Abdullah, all rights reserved. You may change a copy to suggest
+the change here. What you wrote yourself stays yours, and by suggesting it you allow it to be used and
+licensed as part of SignBridge. It gives you no ownership of the rest. See [LICENSE](LICENSE), section 3.
+
 ## A note on respect
 
 PSL and ASL belong to their communities. When adding signs or languages,
