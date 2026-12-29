@@ -68,3 +68,17 @@ def test_contraction_keeps_its_apostrophe() -> None:
     tokens = Tokenizer(set()).tokenize("don't")
     assert tokens[0].text == "DON'T"
     assert tokens[0].letters == ("D", "O", "N", "T")
+
+
+def test_grammar_keeps_casing_and_the_order_within_each_group() -> None:
+    words = ["Where", "THE", "dog", "went", "Yesterday", "who", "now"]
+    # Every time word comes first and every WH-word last, each group in typed order.
+    assert adapt_to_gloss(words) == ["Yesterday", "now", "dog", "went", "Where", "who"]
+
+
+def test_grammar_gives_a_new_list_and_handles_nothing() -> None:
+    words = ["you", "what", "want"]
+    adapt_to_gloss(words)
+    assert words == ["you", "what", "want"]
+    assert adapt_to_gloss([]) == []
+    assert adapt_to_gloss(["the", "is", "a"]) == []
