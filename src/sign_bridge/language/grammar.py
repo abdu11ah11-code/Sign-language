@@ -56,12 +56,13 @@ def adapt_to_gloss(words: list[str]) -> list[str]:
     Rules, applied in order:
         1. Drop English function words that have no sign equivalent.
         2. Move time words to the front (ASL/PSL time-topic ordering).
-        3. Move a WH-word to the end (common question structure).
+        3. Move WH-words to the end (common question structure).
 
     Args:
         words: English words (no punctuation).
 
     Returns:
-        A new, reordered list of glossable words. Casing is preserved.
+        A new, reordered list of glossable words. Casing is preserved, and
+        words keep their typed order within each group.
     """
     return reorder(words, key=lambda w: w)
