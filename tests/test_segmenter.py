@@ -8,7 +8,12 @@ import numpy as np
 
 from sign_bridge.capture.holistic import RAW_DIM, HolisticResult
 from sign_bridge.config import load_config
-from sign_bridge.inference.segmenter import SegmenterSettings, SignSegmenter, hand_speed
+from sign_bridge.inference.segmenter import (
+    SegmenterSettings,
+    SignSegmenter,
+    hand_speed,
+    shoulder_width,
+)
 from sign_bridge.inference.sign_to_text import SignToTextPipeline
 from sign_bridge.inference.word_builder import WordBuilder
 from sign_bridge.language.asl_lexicon import lookup_url
@@ -328,3 +333,44 @@ def test_readout_shows_the_live_guess_faded() -> None:
     assert "watching your sign" in segment_sign_html(None, False, "signing", True, "asl")
     done = segment_sign_html("MOM", False, "idle", True, "asl", live=None)
     assert "fg-sign locked" in done
+
+
+def test_shoulder_width_falls_back_when_shoulders_are_not_usable() -> None:
+    assert abs(shoulder_width(_frame(None)) - 0.3) < 1e-6
+    untracked = _frame(None)
+    untracked[126:162] = 0
+    assert shoulder_width(untracked) == 0.25
+    same_spot = _frame(None)
+    same_spot[126:162].reshape(12, 3)[5] = same_spot[126:162].reshape(12, 3)[4]
+    assert shoulder_width(same_spot) == 0.25
+
+
+def test_hand_speed_edge_cases() -> None:
+    a, b = _frame((0.40, 0.4)), _frame((0.43, 0.4))
+    assert hand_speed(a, b, 0.0) == 0.0               # no time passed
+    assert hand_speed(a, b, -0.1) == 0.0
+    assert hand_speed(None, _frame(None), 0.1) == 0.0  # nothing to measure
+    assert hand_speed(a, _frame(None), 0.1) == 0.0     # a hand that left is not movement
+
+
+def test_a_twitch_shorter_than_min_seconds_is_dropped() -> None:
+    seg = SignSegmenter(SegmenterSettings(min_seconds=0.3))
+    script = _moving(4) + [(4 / FPS + i / FPS, _frame(None), False) for i in range(int(FPS))]
+    assert [s for t, raw, vis in script if (s := seg.update(t, raw, vis, t))] == []
+    assert seg.phase == "idle"
+
+
+def test_a_sign_is_closed_at_max_seconds() -> None:
+    seg = SignSegmenter(SegmenterSettings(max_seconds=1.0))
+    got = [s for t, raw, vis in _moving(int(3 * FPS)) if (s := seg.update(t, raw, vis, t))]
+    assert len(got) >= 2                              # one long movement, cut up
+    assert all(s.duration <= 1.0 + 1.5 / FPS for s in got)   # within a frame of the limit
+
+
+def test_reset_forgets_a_sign_in_progress() -> None:
+    seg = SignSegmenter()
+    for t, raw, vis in _moving(int(0.4 * FPS)):
+        seg.update(t, raw, vis, t)
+    assert seg.phase == "signing" and seg.current is not None
+    seg.reset()
+    assert seg.phase == "idle" and seg.current is None and seg.speed == 0.0
