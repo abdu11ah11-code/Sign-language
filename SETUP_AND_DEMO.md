@@ -8,11 +8,24 @@ real training run).
 
 ## 1. Install
 
+Use Python 3.11 or 3.12. From the directory where you keep projects, run the two commands below. If you already cloned the repository, open its root directory and skip this block.
+
 ```bash
+git clone https://github.com/thecipher-dev/Sign-language.git sign_bridge
 cd sign_bridge
+```
+
+Check that `python --version` reports a supported version, then create and activate the environment.
+
+```bash
 python -m venv .venv
-source .venv/bin/activate              # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+source .venv/bin/activate
+```
+
+In Windows PowerShell, replace the `source` command with `.\.venv\Scripts\Activate.ps1`. Once activated, install the project and its test tools.
+
+```bash
+python -m pip install -e ".[dev]"
 ```
 
 First install pulls TensorFlow, MediaPipe, and OpenCV, so expect a few
