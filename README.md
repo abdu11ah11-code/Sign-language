@@ -114,7 +114,7 @@ Requires **Python 3.11 or 3.12** (TensorFlow 2.16 has no 3.13 wheels), a webcam 
 (optional, for voice input).
 
 ```bash
-git clone <your-fork-url> sign_bridge
+git clone https://github.com/thecipher-dev/Sign-language.git sign_bridge
 cd sign_bridge
 
 python -m venv .venv
