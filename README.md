@@ -136,13 +136,12 @@ sign-bridge
 
 - **Microphone:** SignBridge uses `sounddevice` (PortAudio) rather than
   PyAudio — pip-installable wheels on all platforms, no system build tools.
-  On Linux you may still need `sudo apt install libportaudio2`.
+  On Ubuntu, the [CI setup](.github/workflows/ci.yml) installs `libportaudio2`, `libsndfile1` and `ffmpeg` with `sudo apt-get install libportaudio2 libsndfile1 ffmpeg`.
 - **Whisper** downloads its model weights on first use (the `base` model is
   ~140 MB). Everything runs locally; no audio leaves your machine.
 - **TensorFlow** is pinned `<2.17` and **NumPy `<2.0`** for MediaPipe/TF ABI
   compatibility. Keep that constraint if you edit dependencies.
-- **MediaPipe** is pinned to `0.10.14`: newer builds removed the
-  `mp.solutions.holistic` API SignBridge uses.
+- **MediaPipe** — `pyproject.toml` pins `0.10.14`. If pip cannot find a matching Linux wheel, see the [Ubuntu test job](.github/workflows/ci.yml). It uses Python 3.11 and substitutes `0.10.21` in the CI checkout before the editable install. Both versions provide `mp.solutions.holistic`.
 - **Video stitching** (Speech→Sign) burns captions with OpenCV, so ImageMagick
   is *not* required.
 - **gTTS** needs network access for speech output; switch to the offline
