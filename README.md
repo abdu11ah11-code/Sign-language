@@ -118,9 +118,18 @@ git clone https://github.com/thecipher-dev/Sign-language.git sign_bridge
 cd sign_bridge
 
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate
 
 pip install -e ".[dev]"            # installs SignBridge + dev tools
+```
+
+**Windows PowerShell** — After cloning and entering `sign_bridge`, use the Python launcher to select a supported interpreter even if your default Python is newer. Use `-3.11` instead of `-3.12` if you have Python 3.11 installed.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+sign-bridge
 ```
 
 **Platform notes**
